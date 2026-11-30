@@ -1,0 +1,31 @@
+{
+  "name": "KestrelLoop",
+  "canvas": 1024,
+  "concept": {
+    "concetto": "Two mirrored curved brackets enclosing a vertical optical channel",
+    "archetype": "interlocked-ribbon",
+    "rejected_alternatives": [
+      "Linked circular chain with narrow overlap gap: gap bleeds shut at 32px",
+      "Outlined bird silhouette with feather notches: feather notches exceed 120 commands"
+    ]
+  },
+  "palette": {
+    "mono_dark": "#0B0D10",
+    "mono_light": "#FFFFFF",
+    "light_surface": "#FFFFFF",
+    "dark_surface": "#0B0D10"
+  },
+  "app_icon": {
+    "enabled": false
+  },
+  "layers": [
+    {
+      "name": "left-bracket",
+      "svg": "<path d=\"M464 208 H336 C250 208 208 256 208 336 V688 C208 768 250 816 336 816 H464 V696 H356 C332 696 320 684 320 660 V364 C320 340 332 328 356 328 H464 Z\" fill=\"#2563EB\"/>"
+    },
+    {
+      "name": "right-bracket",
+      "svg": "<path d=\"M560 208 H688 C774 208 816 256 816 336 V688 C816 768 774 816 688 816 H560 V696 H668 C692 696 704 684 704 660 V364 C704 340 692 328 668 328 H560 Z\" fill=\"#E11D48\"/>"
+    }
+  ]
+}

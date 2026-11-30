@@ -63,6 +63,7 @@ npm run build
 | `universal-video-downloader` | Multi-quality public media and stream downloader for YouTube, Vimeo, Twitch, and direct HLS/DASH streams with REA evidence probing and lossless merging. |
 | `brand-naming` | Strategic brand naming — generate names from a brief or evaluate existing candidates using SMILE & SCRATCH, phonosemantics, Naming Matrix, Neumeier, and Catchword frameworks. |
 | `readable-pdf` | Turn any Markdown document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of equations, definitions, key results and cautions. |
+| `logocraft` | Design, build, optimize, and verify minimalist SVG logos, brand marks, monograms, favicons, and optional app-icon tiles from briefs, sketches, or raster sources. |
 
 ## Cross-Agent Install
 
@@ -92,6 +93,7 @@ npx -y skills add imsovikde/souvik-skills --skill indian-legal-verification --ag
 npx -y skills add imsovikde/souvik-skills --skill universal-video-downloader --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill brand-naming --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent>
 ```
 
 ### Global
@@ -118,6 +120,7 @@ npx -y skills add imsovikde/souvik-skills --skill indian-legal-verification --ag
 npx -y skills add imsovikde/souvik-skills --skill universal-video-downloader --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill brand-naming --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent> -g
 ```
 
 ### Try Once
@@ -144,6 +147,7 @@ npx -y skills use imsovikde/souvik-skills@indian-legal-verification | <agent-cli
 npx -y skills use imsovikde/souvik-skills@universal-video-downloader | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@brand-naming | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@readable-pdf | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@logocraft | <agent-cli>
 ```
 
 ## Claude Code Marketplace
@@ -179,6 +183,7 @@ Then install any skill you want:
 /plugin install universal-video-downloader@souvik-skills
 /plugin install brand-naming@souvik-skills
 /plugin install readable-pdf@souvik-skills
+/plugin install logocraft@souvik-skills
 ```
 
 Refresh to the latest catalog after new skills ship:
@@ -232,6 +237,7 @@ npx @imsovikde/skills install indian-legal-verification
 npx @imsovikde/skills install universal-video-downloader
 npx @imsovikde/skills install brand-naming
 npx @imsovikde/skills install readable-pdf
+npx @imsovikde/skills install logocraft
 ```
 
 Install every skill:
@@ -283,6 +289,7 @@ Use $indian-legal-verification to conduct multi-level verification and draft leg
 Use $universal-video-downloader to inspect, probe, and download this media stream in full high quality.
 Use $brand-naming to generate strategic name candidates from a brief or evaluate and score existing names for this brand.
 Use $readable-pdf to turn this document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of the important things.
+Use $logocraft to design, optimize, and verify a minimalist SVG logo, transparent favicon bundle, and monochrome variants for this brand.
 ```
 
 ## Repository Standard
