@@ -131,6 +131,12 @@
       "path": "skills/brand-naming",
       "manifest": "skills/brand-naming/SKILL.md",
       "agent": "skills/brand-naming/agents/openai.yaml"
+    },
+    {
+      "name": "readable-pdf",
+      "path": "skills/readable-pdf",
+      "manifest": "skills/readable-pdf/SKILL.md",
+      "agent": "skills/readable-pdf/agents/openai.yaml"
     }
   ]
 }

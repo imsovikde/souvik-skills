@@ -1,0 +1,4 @@
+interface:
+  display_name: "Readable PDF"
+  short_description: "Easy-to-read PDFs with Bionic reading, semantic highlighting and perfect math"
+  default_prompt: "Use $readable-pdf to turn this document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of the important things."

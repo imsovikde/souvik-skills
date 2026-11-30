@@ -454,6 +454,27 @@
         "startup-naming",
         "domain-strategy"
       ]
+    },
+    {
+      "name": "readable-pdf",
+      "source": "./skills/readable-pdf",
+      "description": "Turn any Markdown document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of the important things such as equations, definitions, key results and cautions. Use whenever generating a PDF that a reader must understand fast, including explainers, question papers, legal guides, cheat sheets and briefs.",
+      "version": "0.19.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/readable-pdf",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Document Engineering",
+      "tags": [
+        "pdf",
+        "readability",
+        "bionic-reading",
+        "highlighting",
+        "katex"
+      ]
     }
   ]
 }
