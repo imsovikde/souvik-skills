@@ -60,7 +60,8 @@
     "!skills/*/scripts/**/.pytest_cache/**",
     "!skills/*/scripts/**/*.pyc",
     "!skills/*/scripts/**/*.pyo",
-    "skills/*/references/**"
+    "skills/*/references/**",
+    "skills/*/examples/**"
   ],
   "scripts": {
     "dev": "next dev",
@@ -77,11 +78,12 @@
     "test:local-systematic-verification-ocr": "python skills/local-systematic-verification-ocr/scripts/test_skill.py",
     "test:gemini-skill-packager": "python skills/gemini-skill-packager/scripts/test_gemini_skill_packager.py",
     "test:indian-legal-verification": "python skills/indian-legal-verification/scripts/test_verification_gate.py",
+    "test:readable-pdf": "python skills/readable-pdf/scripts/verify-readable-pdf.py --self-test",
     "validate:skills": "node scripts/validate-skills.cjs",
     "audit:presscraft": "node skills/presscraft/scripts/audit-presscraft.cjs",
     "audit:ars": "node skills/ars/scripts/audit-ars.cjs .",
     "audit:wpcraft": "node skills/wpcraft/scripts/audit-wpcraft.cjs .",
-    "test": "npm run validate:skills && npm run test:delink-github && npm run test:score2md && npm run test:claude-md-init && npm run test:skill-ship && npm run test:pdf-vector-engine && npm run test:local-systematic-verification-ocr && npm run test:gemini-skill-packager && npm run test:indian-legal-verification && npm run audit:ars && npm run audit:presscraft && npm run audit:wpcraft && npm run audit:apex-bug-hunter && npm run audit:merge-gate",
+    "test": "npm run validate:skills && npm run test:delink-github && npm run test:score2md && npm run test:claude-md-init && npm run test:skill-ship && npm run test:pdf-vector-engine && npm run test:local-systematic-verification-ocr && npm run test:gemini-skill-packager && npm run test:indian-legal-verification && npm run test:readable-pdf && npm run audit:ars && npm run audit:presscraft && npm run audit:wpcraft && npm run audit:apex-bug-hunter && npm run audit:merge-gate",
     "audit:apex-bug-hunter": "node skills/apex-bug-hunter/scripts/audit-apex-bug-hunter.cjs",
     "audit:merge-gate": "node skills/merge-gate/scripts/validate-skill-md5.js"
   },

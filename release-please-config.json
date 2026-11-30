@@ -205,6 +205,16 @@
           "type": "json",
           "path": "skills/universal-video-downloader/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": ".claude-plugin/marketplace.json",
+          "jsonpath": "$.plugins[20].version"
+        },
+        {
+          "type": "json",
+          "path": "skills/readable-pdf/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }

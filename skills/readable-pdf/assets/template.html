@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{TITLE}}</title>
+  <style>
+    /* readable-pdf template. The build script fills the title, metadata,
+       verdict, footer and body placeholders, and inlines the KaTeX CSS
+       before this block. */
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('fonts/Montserrat-SemiBold.woff2') format('woff2'), local('Montserrat SemiBold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Inter Display SemiBold');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: url('fonts/Montserrat-Bold.woff2') format('woff2'), local('Montserrat Bold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Inter Display Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: url('fonts/Quicksand-Regular.woff2') format('woff2'), local('Quicksand Regular'), local('Quicksand'), local('Inter Regular'), local('Inter');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: url('fonts/Quicksand-Bold.woff2') format('woff2'), local('Quicksand Bold'), local('Inter SemiBold'), local('Inter Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --primary: #114B5F;
+      --accent: #2C5E8A;
+      --text: #1F2937;
+      --bg: #FFFFFF;
+      --muted: #6B7280;
+      --hl: #E6F2F5;
+      --hl-warn: #FDF0E6;
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 17mm 18mm 17mm;
+      background: var(--bg);
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Quicksand', 'Inter', sans-serif;
+        font-size: 8.5pt;
+        color: #4B5563;
+      }
+      @bottom-left {
+        content: "{{FOOTER_LEFT}}";
+        font-family: 'Quicksand', 'Inter', sans-serif;
+        font-size: 8.5pt;
+        color: #4B5563;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    body {
+      font-family: 'Quicksand', 'Inter', sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.60;
+      color: var(--text);
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 900px; margin: 0 auto; padding: 32px 40px; }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+
+    /* Universal flat-canvas reset */
+    * { border: none; border-radius: 0; box-shadow: none; background: transparent; outline: none; }
+
+    b, strong {
+      font-family: 'Quicksand', 'Inter', sans-serif;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* Bionic lead-in: 1 to 3 bolded leading letters of a key word. */
+    b.bio {
+      font-family: 'Quicksand', 'Inter', sans-serif;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    h1 {
+      font-family: 'Montserrat', 'URW Gothic', 'Inter Display', sans-serif;
+      font-size: 15.8pt;
+      font-weight: 700;
+      line-height: 1.24;
+      margin: 0 0 6px 0;
+      color: #FFFFFF;
+      letter-spacing: -0.2px;
+    }
+    h2 {
+      font-family: 'Montserrat', 'URW Gothic', 'Inter Display', sans-serif;
+      font-size: 11.6pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 15px 0 6px 0;
+      color: var(--primary);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: 'Montserrat', 'URW Gothic', 'Inter Display', sans-serif;
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 12px 0 4px 0;
+      color: var(--accent);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h2 + p, h3 + p { break-after: avoid; page-break-after: avoid; }
+    p { margin: 0 0 7px 0; }
+    ul, ol { margin: 0 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    a { color: var(--accent); text-decoration: underline; }
+
+    section { margin-bottom: 11px; }
+
+    .full-bleed-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .full-bleed-header p, .full-bleed-header b {
+      margin: 0 0 4px 0;
+      font-family: 'Quicksand', 'Inter', sans-serif;
+      font-size: 9.0pt;
+      line-height: 1.45;
+      color: #F9FAFB;
+    }
+    .metadata-bar { color: #D1E3EA; }
+    .muted { color: var(--muted); font-size: 8.2pt; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 11px 0;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 5.5px 8px;
+      font-size: 9.0pt;
+      line-height: 1.40;
+    }
+    th {
+      font-family: 'Montserrat', 'URW Gothic', 'Inter Display', sans-serif;
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--hl);
+    }
+    td {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+    }
+    hr {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      margin: 14px 0;
+    }
+
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+
+    .katex { font-size: 1em; }
+    .math-display {
+      text-align: center;
+      margin: 8px 0;
+      padding: 8px 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .math-display .katex { font-size: 0.95em; }
+    .math-inline .katex { font-size: 0.98em; }
+
+    /* Documented flat-canvas exception (see references/readable-pdf.md
+       sections 5 and 7): the pale highlighter is used ONLY on .hl and
+       .hl-warn blocks (display equations, definition and key-result callouts,
+       highlighted table rows) and on th header cells. No other selector
+       declares a background. */
+    .hl { background: var(--hl); }
+    .hl-warn { background: var(--hl-warn); }
+    tr.hl td { background: var(--hl); font-weight: 700; color: #111827; }
+    tr.hl-warn td { background: var(--hl-warn); font-weight: 700; color: #111827; }
+    .callout { padding: 8px 10px; margin: 8px 0; break-inside: avoid; page-break-inside: avoid; }
+    .callout p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+    <div class="full-bleed-header">
+      <h1>{{TITLE}}</h1>
+      <p class="metadata-bar">{{METADATA}}</p>
+      <p><b>EXECUTIVE VERDICT:</b> {{VERDICT}}</p>
+    </div>
+
+    {{BODY}}
+
+  </main>
+</body>
+</html>

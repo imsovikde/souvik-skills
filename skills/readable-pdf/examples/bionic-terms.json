@@ -1,0 +1,15 @@
+{"terms": [
+  ["Repeat counting", "<b class=\"bio\">Rep</b>eat counting"],
+  ["Blueprint matching", "<b class=\"bio\">Blu</b>eprint matching"],
+  ["Similarity checking", "<b class=\"bio\">Sim</b>ilarity checking"],
+  ["Past-paper weighting", "<b class=\"bio\">Pas</b>t-paper weighting"],
+  ["Mark value and depth", "<b class=\"bio\">Mar</b>k value and depth"],
+  ["Uncertainty allowance", "<b class=\"bio\">Unc</b>ertainty allowance"],
+  ["Number-change safety", "<b class=\"bio\">Num</b>ber-change safety"],
+  ["Step-mark matching", "<b class=\"bio\">Ste</b>p-mark matching"],
+  ["Trap spotting", "<b class=\"bio\">Tra</b>p spotting"],
+  ["Coverage balancing", "<b class=\"bio\">Cov</b>erage balancing"],
+  ["<strong>score out of 100</strong>", "<b class=\"bio\">Sco</b>re out of 100"],
+  ["The biggest weight (25)", "The biggest <b class=\"bio\">wei</b>ght (25)"],
+  ["Rank 1 is the most likely", "<b class=\"bio\">Ran</b>k 1 is the most likely"]
+]}
