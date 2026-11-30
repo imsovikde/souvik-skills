@@ -1,0 +1,30 @@
+{
+  "name": "NorthStarMonolith",
+  "canvas": 1024,
+  "concept": {
+    "concetto": "Stepped architectural monolith split by a clean diagonal light notch",
+    "archetype": "geometric-monolith",
+    "rejected_alternatives": [
+      "Five-point compass star with thin radiating rays: rays erode below 50 percent mass at 16px",
+      "Gradient shield with inner border: loses silhouette clarity in 1-bit monochrome stamps"
+    ]
+  },
+  "palette": {
+    "mono_dark": "#0B0D10",
+    "mono_light": "#FFFFFF",
+    "light_surface": "#FFFFFF",
+    "dark_surface": "#0B0D10"
+  },
+  "app_icon": {
+    "enabled": true,
+    "background": "#0B0D10",
+    "radius": 224,
+    "padding_pct": 10.0
+  },
+  "layers": [
+    {
+      "name": "monolith-cut",
+      "svg": "<path d=\"M240 192 H784 V832 H240 Z M384 336 V688 H640 V336 Z\" fill=\"#2563EB\" fill-rule=\"evenodd\"/>"
+    }
+  ]
+}

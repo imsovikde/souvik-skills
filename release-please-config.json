@@ -215,6 +215,16 @@
           "type": "json",
           "path": "skills/readable-pdf/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": ".claude-plugin/marketplace.json",
+          "jsonpath": "$.plugins[21].version"
+        },
+        {
+          "type": "json",
+          "path": "skills/logocraft/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }

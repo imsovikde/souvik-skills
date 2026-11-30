@@ -1,0 +1,4 @@
+interface:
+  display_name: "Logocraft"
+  short_description: "Minimalist SVG logos, monochrome marks, favicons, and verified icon packages"
+  default_prompt: "Use $logocraft to design, author, optimize, and verify a minimalist SVG logo package with monochrome variants, favicons, proof sheet, and optional app-icon tiles."

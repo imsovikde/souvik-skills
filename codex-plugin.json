@@ -137,6 +137,12 @@
       "path": "skills/readable-pdf",
       "manifest": "skills/readable-pdf/SKILL.md",
       "agent": "skills/readable-pdf/agents/openai.yaml"
+    },
+    {
+      "name": "logocraft",
+      "path": "skills/logocraft",
+      "manifest": "skills/logocraft/SKILL.md",
+      "agent": "skills/logocraft/agents/openai.yaml"
     }
   ]
 }
