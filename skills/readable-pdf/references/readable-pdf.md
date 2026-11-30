@@ -309,6 +309,11 @@ other maths path in this skill.
 - If the woff2 files are absent, the build still runs and falls back to
   system fonts, but the build log must say so and the PDF is not called
   final typography until the fonts are present.
+- The verifier asserts the families, not just embedding: a built PDF must
+  embed Montserrat and Quicksand, and KaTeX_Main when the document contains
+  rendered maths. A fallback-font build fails the fonts check, even if every
+  font in it is embedded. This is what stops a silently wrong-looking PDF
+  from passing as a finished one.
 - Never vendor font binaries into the skill repository. The skill ships the
   `@font-face` rules; the builder supplies the files.
 

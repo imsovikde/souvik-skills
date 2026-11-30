@@ -186,7 +186,18 @@ def check_highlights(html):
     return n_hl, n_warn
 
 
-def check_fonts(pdf_path):
+def missing_families(names, html):
+    """Required embedded font families for a readable-pdf build. Montserrat
+    and Quicksand are always required; KaTeX_Main is required only when the
+    HTML actually contains rendered maths. Names arrive with the subset
+    prefix stripped (e.g. 'HDGQXH+Montserrat-Bold' -> 'Montserrat-Bold')."""
+    required = ["Montserrat", "Quicksand"]
+    if "katex" in html.lower() or "math-display" in html or "math-inline" in html:
+        required.append("KaTeX_Main")
+    return [f for f in required if not any(f in n for n in names)]
+
+
+def check_fonts(pdf_path, html=""):
     out = run(["pdffonts", pdf_path])
     if out is None:
         skip("fonts", "pdffonts not available")
@@ -206,8 +217,14 @@ def check_fonts(pdf_path):
             unembedded.append(l.split()[0])
     if unembedded:
         fail("fonts", "not embedded: %s" % unembedded)
+        return
+    names = [l.split()[0].split("+", 1)[-1] for l in rows]
+    missing = missing_families(names, html)
+    if missing:
+        fail("fonts", "missing expected families (fallback fonts?): %s" % ", ".join(missing))
     else:
-        ok("fonts", "%d fonts embedded" % len(rows))
+        ok("fonts", "%d fonts embedded, families present: %s" % (
+            len(rows), ", ".join(sorted(set(names)))))
 
 
 def pdf_page_size(pdf_path):
@@ -306,7 +323,7 @@ def verify(html_path, pdf_path, fill_report=None, allow=()):
     check_urls(html, allow)
     check_bionic(html)
     check_highlights(html)
-    check_fonts(pdf_path)
+    check_fonts(pdf_path, html)
     check_pages(pdf_path)
     check_fills(pdf_path, fill_report)
     failed = [r for r in RESULTS if r[1] == "FAIL"]
@@ -403,6 +420,17 @@ def self_test():
         RESULTS.clear()
         check_highlights('<p class="hl">a whole paragraph highlighted</p>')
         expect(any(r[1] == "FAIL" for r in RESULTS), "highlight check must fail on a <p> highlight")
+        # font-family rule: a fallback-font build must be caught, a correct
+        # build must pass, and KaTeX is required only when maths is present
+        expect(missing_families(
+            ["Montserrat-Bold", "Quicksand", "Quicksand-Bold"], "") == [],
+            "correct document fonts must pass")
+        expect(missing_families(
+            ["Noto-Sans", "Liberation-Serif"], "") == ["Montserrat", "Quicksand"],
+            "fallback fonts must be flagged as missing Montserrat and Quicksand")
+        expect(missing_families(
+            ["Montserrat-Bold", "Quicksand"], '<span class="katex">x</span>') == ["KaTeX_Main"],
+            "maths without KaTeX_Main must be flagged")
 
     if errors:
         print("\nSELF-TEST FAILED: %d problem(s)" % len(errors))
