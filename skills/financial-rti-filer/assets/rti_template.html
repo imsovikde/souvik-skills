@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{DOC_TITLE}}</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: local('Montserrat SemiBold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Segoe UI Semibold');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: local('Montserrat Bold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Segoe UI Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: local('Quicksand Regular'), local('Quicksand'), local('Segoe UI'), local('Arial');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: local('Quicksand Bold'), local('Segoe UI Bold'), local('Arial Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --primary: #7A1C24;
+      --accent:  #1E3A5F;
+      --text:    #1F2937;
+      --bg:      #FFFFFF;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm 16mm 16mm 16mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "{{FOOTER_LEFT}}";
+        font-family: 'Quicksand', 'Segoe UI', sans-serif;
+        font-size: 8.2pt;
+        color: #4B5563;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Quicksand', 'Segoe UI', sans-serif;
+        font-size: 8.2pt;
+        color: #4B5563;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    body {
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.50;
+      color: var(--text);
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 900px; margin: 0 auto; padding: 28px 36px; }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+
+    * { border: none; border-radius: 0; box-shadow: none; background: transparent; outline: none; }
+
+    b, strong {
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    h1 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.24;
+      margin: 0 0 6px 0;
+      color: #FFFFFF;
+      letter-spacing: -0.2px;
+    }
+    h2 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 11.2pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 13px 0 5px 0;
+      color: var(--primary);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 9px 0 4px 0;
+      color: var(--accent);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 6px 0; }
+    ul, ol { margin: 0 0 7px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    a { color: var(--accent); text-decoration: underline; }
+
+    section { margin-bottom: 10px; }
+
+    .full-bleed-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+    }
+    .full-bleed-header p, .full-bleed-header b {
+      margin: 0 0 4px 0;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      color: #F9FAFB;
+    }
+    .full-bleed-header p:last-child { margin-bottom: 0; }
+
+    .portal-text-box {
+      border-left: 2.5px solid var(--primary);
+      padding-left: 11px;
+      margin: 6px 0 10px 0;
+      font-size: 8.9pt;
+      line-height: 1.44;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 5px 7px;
+      font-size: 8.7pt;
+      line-height: 1.38;
+    }
+    th {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    td {
+      border-bottom: 1px solid rgba(0,0,0,0.10);
+    }
+
+    .sig-block {
+      margin-top: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sig-img {
+      display: block;
+      max-height: 44px;
+      width: auto;
+      margin: 4px 0 4px 0;
+    }
+
+    tr, figure { break-inside: avoid; page-break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+    <div class="full-bleed-header">
+      <h1>{{HEADER_TITLE}}</h1>
+      <p><b>Public Authority:</b> {{PUBLIC_AUTHORITY}} | <b>Reference:</b> {{CASE_REF}} | <b>Date:</b> {{FILING_DATE}}</p>
+      <p><b>Filing Scope:</b> {{FILING_SCOPE}}</p>
+      <p><b>Summary of Record:</b> {{RECORD_SUMMARY}}</p>
+    </div>
+
+    <section>
+      <h2>1. {{SECTION_1_TITLE}}</h2>
+      <p>{{SECTION_1_INTRO}}</p>
+      <div class="portal-text-box">{{VERBATIM_PORTAL_TEXT}}</div>
+    </section>
+
+    <section>
+      <h2>2. {{SECTION_2_TITLE}}</h2>
+      <p>{{SECTION_2_INTRO}}</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 20%;">{{S2_COL1}}</th>
+            <th style="width: 22%;">{{S2_COL2}}</th>
+            <th style="width: 18%;">{{S2_COL3}}</th>
+            <th style="width: 40%;">{{S2_COL4}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{SECTION_2_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. {{SECTION_3_TITLE}}</h2>
+      <p>{{SECTION_3_INTRO}}</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Statutory Issue</th>
+            <th style="width: 34%;">Controlling Statute &amp; Precedent</th>
+            <th style="width: 42%;">Mandatory Legal Effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{SECTION_3_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sig-block">
+      <h2>4. Certificate Under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023 &amp; Execution</h2>
+      <p>I, <b>{{APPLICANT_NAME}}</b>{{APPLICANT_PARENT_CLAUSE}}, residing at {{APPLICANT_CITY_STATE}}, hereby certify under <b>Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023</b> that the electronic records, portal printouts, correspondence PDFs, timestamps, and SHA-256 hashes annexed in the exhibits below were produced and maintained on computing and mobile devices under my lawful control in the ordinary course of regular activity, that the said devices operated properly at all material times, and that the attached electronic outputs are true, unaltered reproductions of the original electronic records.</p>
+      {{SIGNATURE_IMG_TAG}}
+      <p><b>{{APPLICANT_NAME}}</b> | <b>Date:</b> {{FILING_DATE}} | <b>Place:</b> {{FILING_PLACE}}</p>
+      <p><b>Contact &amp; Masked Particulars:</b> {{MASKED_CONTACT_BLOCK}}</p>
+    </section>
+
+    <section>
+      <h2>5. Schedule of Annexed Primary Exhibits</h2>
+      <p>{{SECTION_5_INTRO}}</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 12%;">Exhibit</th>
+            <th style="width: 60%;">Document Description &amp; Primary Source</th>
+            <th style="width: 14%;">Pages</th>
+            <th style="width: 14%;">SHA-256</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{SECTION_5_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</body>
+</html>

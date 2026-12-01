@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial RTI Filer"
+  short_description: "Initial RTI and First Appeal drafting, verification, and under-1-MB PDF packaging for RBI and PSU banks"
+  default_prompt: "Use $financial-rti-filer to verify case records across Second Brain, Gmail, and Google Drive, draft a portal-ready Initial RTI or First Appeal within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF."

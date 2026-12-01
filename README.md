@@ -64,6 +64,8 @@ npm run build
 | `brand-naming` | Strategic brand naming — generate names from a brief or evaluate existing candidates using SMILE & SCRATCH, phonosemantics, Naming Matrix, Neumeier, and Catchword frameworks. |
 | `readable-pdf` | Turn any Markdown document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of equations, definitions, key results and cautions. |
 | `logocraft` | Design, build, optimize, and verify minimalist SVG logos, brand marks, monograms, favicons, and optional app-icon tiles from briefs, sketches, or raster sources. |
+| `financial-rti-filer` | Draft, verify, and compile filing-ready Initial RTI applications (Section 6(1)) and First Appeals (Section 19(1)) on `rtionline.gov.in` against RBI and PSU banks with Second Brain tracking, Gmail `view=pt` print links, signature flattening, and signed under-1-MB vector PDFs. |
+| `cic-second-appeal` | Draft, verify, and package CIC Second Appeals (Section 19(3)) and concurrent Complaints (Section 18(1)) under Rule 8 on `dss.cic.gov.in` with auto-fetch portal copy, strict PDF 1.4 `Sec_Appl.pdf` signature split, and advance-service emails. |
 
 ## Cross-Agent Install
 
@@ -94,6 +96,8 @@ npx -y skills add imsovikde/souvik-skills --skill universal-video-downloader --a
 npx -y skills add imsovikde/souvik-skills --skill brand-naming --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill financial-rti-filer --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill cic-second-appeal --agent <agent>
 ```
 
 ### Global
@@ -121,6 +125,8 @@ npx -y skills add imsovikde/souvik-skills --skill universal-video-downloader --a
 npx -y skills add imsovikde/souvik-skills --skill brand-naming --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill financial-rti-filer --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill cic-second-appeal --agent <agent> -g
 ```
 
 ### Try Once
@@ -148,6 +154,8 @@ npx -y skills use imsovikde/souvik-skills@universal-video-downloader | <agent-cl
 npx -y skills use imsovikde/souvik-skills@brand-naming | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@readable-pdf | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@logocraft | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@financial-rti-filer | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@cic-second-appeal | <agent-cli>
 ```
 
 ## Claude Code Marketplace
@@ -184,6 +192,8 @@ Then install any skill you want:
 /plugin install brand-naming@souvik-skills
 /plugin install readable-pdf@souvik-skills
 /plugin install logocraft@souvik-skills
+/plugin install financial-rti-filer@souvik-skills
+/plugin install cic-second-appeal@souvik-skills
 ```
 
 Refresh to the latest catalog after new skills ship:
@@ -238,6 +248,8 @@ npx @imsovikde/skills install universal-video-downloader
 npx @imsovikde/skills install brand-naming
 npx @imsovikde/skills install readable-pdf
 npx @imsovikde/skills install logocraft
+npx @imsovikde/skills install financial-rti-filer
+npx @imsovikde/skills install cic-second-appeal
 ```
 
 Install every skill:
@@ -290,6 +302,8 @@ Use $universal-video-downloader to inspect, probe, and download this media strea
 Use $brand-naming to generate strategic name candidates from a brief or evaluate and score existing names for this brand.
 Use $readable-pdf to turn this document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of the important things.
 Use $logocraft to design, optimize, and verify a minimalist SVG logo, transparent favicon bundle, and monochrome variants for this brand.
+Use $financial-rti-filer to verify case records across Second Brain, Gmail, and Google Drive, draft a portal-ready Initial RTI or First Appeal within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF.
+Use $cic-second-appeal with the Disposed First Appeal Registration Number to audit all prior RTI stages, verify 460 to 490 word NIC-safe copy, build compliant Sec_Appl.pdf (PDF 1.4), and draft the Rule 8 advance-service email.
 ```
 
 ## Repository Standard
