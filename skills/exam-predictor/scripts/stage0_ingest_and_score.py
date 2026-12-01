@@ -1,4 +1,4 @@
-r"""Stage 0: ingest, hash, build the pool, score with SETTER, select.
+r"""Stage 0: ingest, hash, build the pool, score with SETTER v2, select.
 
 Shared core for the exam-predictor and cbse-exam-predictor skills. The two
 skill folders carry an identical copy of this file by design, so each skill
@@ -6,32 +6,37 @@ is self contained and never imports the other skill.
 
 Pipeline: hash every input (SHA-256, logged), build the candidate pool
 (NCERT inventory plus past-paper questions plus the question bank as an
-anchor), classify every candidate twice, compute all seven SETTER signal
-values in Python, select one primary per blueprint cell (largest marks
-first) plus sibling parts by topical similarity, and write the manifest
-JSON, the candidate audit CSV, the sensitivity report, and the Monte
-Carlo fuzz report. Every number in the PDF comes from the manifest.
-Nothing is hand typed.
+anchor), classify every candidate twice, compute the SETTER v2 signal
+values in Python, select one primary per blueprint cell by constrained
+optimization (greedy construction plus swap local search) plus sibling
+parts by topical similarity, and write the manifest JSON, the candidate
+audit CSV, the sensitivity report, and the Monte Carlo fuzz report.
+Every number in the PDF comes from the manifest. Nothing is hand typed.
 
-SETTER mechanism (weights sum to exactly 100.00):
+SETTER v2 mechanism (base weights sum to exactly 100.00):
   setter_score = sum of round(W_s * s_s, 2) over s = S1..S7,
-  never round(unrounded, 2).
+  plus round(2.00 * n1, 2), never round(unrounded, 2).
   S1 NCERT source 30.00, S2 freshness 20.00, S3 format fit 15.00,
   S4 setter rotation 5.00, S5 bank anchor 10.00, S6 fact kind 10.00
   (1M slots only; for other slots the weight moves to S1, so S1 is
   40.00 and S6 is 0.00), S7 task completeness 10.00.
-  A diversity bonus of 5.00 is added at selection time when a question
-  is the first from its NCERT section in its chapter. The final score
-  is min(100.00, setter_score + diversity bonus). The bonus is printed
-  per question, so the SETTER score itself always equals the sum of
-  its rounded signal points.
+  N1 cluster richness 2.00: min(items sharing the candidate's
+  (chapter, NCERT section), 8) / 8. N1 is a tie-breaker, not a driver:
+  at most 2 points, below every base signal. The slate terms are frozen
+  at zero: diversity D 0.0, OR complement O 0.0. The final score is
+  min(100.00, setter_score). The SETTER score itself always equals the
+  sum of its rounded signal points, base plus N1.
 
-Backtest (30 Nov 2026, actual CBSE Class 11 Physics Half-Yearly paper,
-frozen ground truth): global coverage 11/41 = 26.8% (primaries plus
-siblings; primaries only 9/41 = 22.0%), per-(chapter, section) coverage
-5/41 = 12.2%, ceiling 32/41 = 78.0%. Target 50% (21/41) not reached.
-The backtest number is an upper bound, not a guarantee for a future
-paper, because the signal weights were tuned on this paper.
+Backtest (1 Dec 2026, actual CBSE Class 11 Physics Half-Yearly paper,
+frozen ground truth): global coverage 12/41 = 29.3% (primaries plus
+siblings; primaries only 11/41 = 26.8%), per-(chapter, section) coverage
+6/41 = 14.6% on the v1 pool (624 items) and 4/41 = 9.8% on the widened
+pool (698 items), marks 26/97, ceiling 32/41 = 78.0% (v1 pool) and
+39/41 = 95.1% (widened pool, extended truth). Target 75% (31/41) not
+reached. The backtest number is an upper bound, not a guarantee for a
+future paper, because the signals and weights were selected using this
+paper. A future paper set by a different teacher, or the same teacher
+with different emphasis, will score lower.
 
 Generalisation rules: chapters become syllabus units, NCERT sources
 become book sources in the book's own categories (solved example,
@@ -64,7 +69,29 @@ from collections import defaultdict
 
 RNG_SEED = 20261126
 MIN_RANKED = 50
-DIVERSITY_BONUS = 5.0
+# SETTER v2 frozen signals (set by the Phase 1 ablation on the frozen
+# backtest; see mechanism_v2.md for the ablation table). Only N1 earned
+# its keep, as a 2-point tie-breaker. The slate terms D and O are frozen
+# at 0.0. Do not change these without a fresh ablation.
+FROZEN_SIGNALS = {"N1": 2.0}
+FROZEN_D = 0.0
+FROZEN_O = 0.0
+# Tested and dropped in Phase 1 (see mechanism_v2.md for numbers):
+# N2 neighbours, N3 conciseness, N4 early-page, N5 prominence,
+# N6 number fidelity, N7 AR-pair ref, N8 AR availability,
+# N9 rotation-hard, N10 rotation-soft, D diversity, O complement.
+# Sibling mode stays at the v1 Jaccard rule.
+DROPPED_SIGNALS = {"N2": "passes alone at weights 1 and 2 but fails at 3 and 6 and destroys the N1 gain in combination; not robust",
+                   "N3": "hurts at every weight tested (1, 2, 3, 6); task length is confounded by type",
+                   "N4": "hurts at weight 6",
+                   "N5": "hurts at weight 6; 0 of 49 true items carry the prominence flag",
+                   "N6": "hurts at weight 6; true items carry numbers at the pool base rate",
+                   "N7": "hurts at weight 6; 0 of 49 true items carry an AR-pair ref",
+                   "N8": "hurts at weight 6",
+                   "N9": "neutral at weight 1, hurts at 2, 3, 6; Paper-3 same-cell subtopic agreement is 1/32",
+                   "N10": "hurts at weight 6",
+                   "D": "neutral alone on slot counts; hurts in combination with N1",
+                   "O": "neutral at every weight tested; D6+O6 together hurt"}
 
 # ------------------------------------------------------------------ signals
 # Final SETTER weights (tuned by the RALF loop on the 30 Nov 2026 paper;
@@ -219,15 +246,17 @@ DEFAULT_UNIT_TITLES = {
 
 BACKTEST = {
     "paper": "CBSE Class 11 Physics Half-Yearly 2026-27, actual paper 30 Nov 2026",
-    "global_primaries_and_siblings": "11/41 = 26.8%",
-    "global_primaries_only": "9/41 = 22.0%",
-    "per_section": "5/41 = 12.2%",
+    "global_primaries_and_siblings": "12/41 = 29.3%",
+    "global_primaries_only": "11/41 = 26.8%",
+    "per_section": "6/41 = 14.6% (v1 pool, 624 items); 4/41 = 9.8% (widened pool, 698 items)",
     "marks_global": "26/97 = 26.8%",
-    "ceiling": "32/41 = 78.0%",
-    "target_50_percent": "not reached",
+    "ceiling": "32/41 = 78.0% (v1 pool); 39/41 = 95.1% (widened pool, extended truth)",
+    "target_75_percent": "not reached",
     "calibration": "The backtest number is an upper bound, not a guarantee "
-                   "for a future paper, because the signal weights were "
-                   "tuned on this paper.",
+                   "for a future paper, because the signals and weights were "
+                   "selected using this paper. A future paper set by a "
+                   "different teacher, or the same teacher with different "
+                   "emphasis, will score lower.",
 }
 
 HONEST_STATEMENT = (
@@ -263,13 +292,21 @@ def hash_file(path):
 
 
 def hash_inputs(paths):
-    """SHA-256 for every input path. Returns {path: hex digest}."""
+    """SHA-256 for every input path. Returns {basename: hex digest}.
+    Keys are basenames, not full paths: a manifest must stay portable
+    and must never leak a local directory name (an input path can
+    contain a forbidden token such as 'tab10' even when the file
+    contents are clean). On a basename collision the parent directory
+    name is prepended to disambiguate."""
     out = {}
     for p in paths:
         if not os.path.isfile(p):
             fail("input file not found: %s" % p)
-        out[p] = hash_file(p)
-        print("input sha256 %s  %s" % (out[p][:16], p))
+        key = os.path.basename(p)
+        if key in out:
+            key = os.path.basename(os.path.dirname(p)) + "/" + key
+        out[key] = hash_file(p)
+        print("input sha256 %s  %s" % (out[key][:16], p))
     return out
 
 
@@ -710,27 +747,45 @@ def effective_weights(section, weights=None):
     return w
 
 
-def setter_points(s_values, section, weights=None):
+def setter_points(s_values, section, weights=None, n1_weight=None):
     """Points per signal: pts_s = round(W_s * s_s, 2). The score is the
-    sum of the rounded points, never round(unrounded, 2)."""
+    sum of the rounded points, never round(unrounded, 2). The base
+    signals S1 to S7 are always present; N1 is included when the s
+    values carry it, at the frozen weight 2.00 unless overridden
+    (sensitivity only)."""
     w = effective_weights(section, weights)
-    return {k: round(w[k] * _clip(s_values[k]), 2) for k in SIGNAL_KEYS}
+    pts = {k: round(w[k] * _clip(s_values[k]), 2) for k in SIGNAL_KEYS}
+    if "N1" in s_values:
+        nw = FROZEN_SIGNALS["N1"] if n1_weight is None else n1_weight
+        pts["N1"] = round(nw * _clip(s_values["N1"]), 2)
+    return pts
 
 
-def setter_score(s_values, section, weights=None):
-    """setter_score = sum of round(W_s * s_s, 2)."""
-    return round(sum(setter_points(s_values, section, weights).values()), 2)
+def setter_score(s_values, section, weights=None, n1_weight=None):
+    """setter_score = sum of round(W_s * s_s, 2) over the base signals,
+    plus the N1 points when the s values carry N1."""
+    return round(sum(setter_points(s_values, section, weights, n1_weight).values()), 2)
 
 
-def unrounded_setter(s_values, section, weights=None):
+def unrounded_setter(s_values, section, weights=None, n1_weight=None):
     w = effective_weights(section, weights)
-    return sum(w[k] * _clip(s_values[k]) for k in SIGNAL_KEYS)
+    total = sum(w[k] * _clip(s_values[k]) for k in SIGNAL_KEYS)
+    if "N1" in s_values:
+        nw = FROZEN_SIGNALS["N1"] if n1_weight is None else n1_weight
+        total += nw * _clip(s_values["N1"])
+    return total
 
 
-def score_item(item, section, paper_refs, bank_ids, jitter=None, weights=None):
-    """Return (setter_score, points dict, s-values dict). jitter is an
-    optional {signal: delta} applied to the s values before weighting
-    (sensitivity and fuzz only; the base run passes none)."""
+def score_item(item, section, ctx, jitter=None, weights=None, n1_weight=None):
+    """Return (setter_score, points dict, s-values dict). The score is
+    the v2 total: base signals S1 to S7 plus N1 cluster richness at the
+    frozen weight 2.00. ctx is a Context (paper refs, bank ranks, N1
+    clusters). jitter is an optional {signal: delta} applied to the
+    base s values before weighting (sensitivity and fuzz only; the base
+    run passes none). N1 is a deterministic cluster feature and is
+    never jittered."""
+    paper_refs = ctx.refs.get(item.get("id"), [])
+    bank_ids = ctx.bank_ids
     src = item.get("type", "")
     # map inventory type to S1 source key
     src_key = {"solved_example": "ncert_solved_example",
@@ -771,13 +826,15 @@ def score_item(item, section, paper_refs, bank_ids, jitter=None, weights=None):
                 "S5": s5, "S6": s6, "S7": s7}
     if jitter:
         s_values = {k: _clip(v + jitter.get(k, 0.0)) for k, v in s_values.items()}
-    pts = setter_points(s_values, section, weights)
+    s_values["N1"] = ctx.n1_value(item)
+    pts = setter_points(s_values, section, weights, n1_weight)
     total = round(sum(pts.values()), 2)
     return total, pts, s_values
 
 
 def section_key(item):
-    """NCERT section an item belongs to, for the diversity bonus.
+    """NCERT section an item belongs to. It defines the N1 cluster:
+    items sharing a (chapter, section key) form one cluster.
     '5.6' -> '5.6'; 'Example 5.21' -> '5.21'; 'Fig. 5.1' -> '5.1';
     'Summary 2' -> 'Summary'; 'Points to Ponder 6' -> 'Points to Ponder'."""
     ref = (item.get("ref") or "").strip()
@@ -788,6 +845,37 @@ def section_key(item):
     if m:
         return m.group(1)
     return ref.split(" ")[0] if ref else "?"
+
+
+class Context:
+    """Feature context for the v2 signals, computed once per run from
+    the pool plus the paper refs and bank ranks. Only N1 (cluster
+    richness) is active in the frozen mechanism; the dropped signals
+    are documented in DROPPED_SIGNALS with their ablation reasons.
+    The bank is an input (bank_ids), never a hard-coded path: v1 lost
+    its S5 bank signal silently whenever /tmp/kvbank.txt was wiped,
+    because the standalone scorer read the bank only from /tmp."""
+
+    def __init__(self, pool, refs, bank_ids):
+        self.pool = pool
+        self.by_id = {it["id"]: it for it in pool}
+        self.toks = {it["id"]: tokens(it.get("task", "")) for it in pool}
+        self.refs = refs
+        self.bank_ids = bank_ids
+        self.subtopic = {it["id"]: section_key(it) for it in pool}
+        # N1 cluster size: NCERT items sharing (chapter, subtopic).
+        # Past-paper questions are not NCERT items and do not cluster.
+        cluster = defaultdict(list)
+        for it in pool:
+            if it["type"] == "past_paper":
+                continue
+            cluster[(it["chapter"], self.subtopic[it["id"]])].append(it["id"])
+        self.cluster_size = {i: len(v) for (ch, sk), v in cluster.items()
+                             for i in v}
+
+    def n1_value(self, item):
+        """Cluster richness in [0, 1]: min(cluster size, 8) / 8."""
+        return min(self.cluster_size.get(item["id"], 1), 8) / 8.0
 
 # ------------------------------------------------------------ classification
 CLASSIFICATION_FIELDS = (
@@ -908,29 +996,184 @@ def display_format(item, section):
     return "case study" if "4M_case" in SECTION_FORMAT[section] else "long answer"
 
 
-def select(pool, refs, bank_ids, blueprint, unit_titles=None,
-           weights=None, jitter=None, quiet=False):
-    """Select one primary per blueprint cell, then attach sibling parts.
+# ------------------------------------------------------------ selection (v2)
+def blueprint_cells(blueprint):
+    """Blueprint as {chapter: {section: (main_slots, or_slots)}}.
+    The tier-keyed blueprint maps through TIER_SECTION, so the cbse
+    section pattern (D 5M LA, E 4M case) is honoured here too."""
+    cells = {}
+    for ch, tiers in blueprint.items():
+        cells[ch] = {}
+        for tier, (b, o) in tiers.items():
+            cells[ch][TIER_SECTION[tier]] = (b, o)
+    return cells
 
-    Primary pass, largest marks first: E, D, C, B, A. A setter builds
-    the paper from the long questions down to the 1M facts. For an OR
-    cell, take the top candidate whose archetype differs from the MAIN
-    pick in the same chapter and section (enforced because the MAIN
-    archetype is already used). A candidate is used once overall
-    (primary or sibling). The diversity bonus (+5.00 when a question
-    is the first from its NCERT section in its chapter) ranks the pick
-    but is stored apart from the SETTER score, so the score always
-    equals the sum of its rounded signal points. Returns the ranked
-    record list (dicts carry classification fields, points,
-    setter_score, diversity bonus, selection score, final score, rank,
-    slot_role)."""
+
+def cell_list(blueprint):
+    """All blueprint cells in construction order: section E, D, C, B,
+    A, chapter ascending, MAIN before OR. A setter builds the paper
+    from the long questions down to the 1M facts."""
+    cells = blueprint_cells(blueprint)
+    out = []
+    for section in "EDCBA":
+        for ch in sorted(cells):
+            main_n, or_n = cells[ch].get(section, (0, 0))
+            for role, count in (("MAIN", main_n), ("OR_TWIN", or_n)):
+                for _ in range(count):
+                    out.append({"chapter": ch, "section": section,
+                                "slot_role": role,
+                                "marks": SECTION_MARKS[section]})
+    return out
+
+
+def objective(records, ctx, scores, div_bonus, or_bonus):
+    """Total objective of a slate of primary records.
+    F = sum of item scores + D * (distinct subtopics covered per
+    chapter) + O * (OR picks complementary to their MAIN twin).
+    records: lightweight dicts with chapter, section, slot_role,
+    candidate_id. scores: {(id, section): total}. D and O are frozen
+    at 0.0, so the objective is the sum of the item scores; the terms
+    stay in the code so a future ablation can re-open them without
+    rewriting selection."""
+    total = sum(scores[(r["candidate_id"], r["section"])] for r in records)
+    if div_bonus:
+        seen = defaultdict(set)
+        for r in records:
+            seen[r["chapter"]].add(ctx.subtopic[r["candidate_id"]])
+        total += div_bonus * sum(len(v) for v in seen.values())
+    if or_bonus:
+        mains = {(r["chapter"], r["section"]): r for r in records
+                 if r["slot_role"] == "MAIN"}
+        for r in records:
+            if r["slot_role"] != "OR_TWIN":
+                continue
+            m = mains.get((r["chapter"], r["section"]))
+            if m is None:
+                continue
+            mi = ctx.by_id[m["candidate_id"]]
+            oi = ctx.by_id[r["candidate_id"]]
+            if oi.get("type") == mi.get("type"):
+                continue
+            if abs(scores[(r["candidate_id"], r["section"])]
+                   - scores[(m["candidate_id"], m["section"])]) <= 15.0:
+                total += or_bonus
+    return round(total, 2)
+
+
+def _local_search(records, pool, ctx, scores, s3map, div_bonus, or_bonus):
+    """Swap improvement: for each cell in fixed order, try every eligible
+    unused candidate as a replacement; accept the best swap that raises
+    the objective; repeat until no improving swap exists (local optimum)
+    or 10 passes. Deterministic. On the frozen physics pool the greedy
+    slate is already a local optimum, so this changes nothing there;
+    it stays as a guarantee, not as a source of gain. A swap clears
+    the format_fallback flag, because every swap-in is format-eligible."""
+    by_chapter = defaultdict(list)
+    for it in pool:
+        by_chapter[it["chapter"]].append(it)
+    for _pass in range(10):
+        improved = False
+        cur_obj = objective(records, ctx, scores, div_bonus, or_bonus)
+        for idx, rec in enumerate(records):
+            ch, section = rec["chapter"], rec["section"]
+            used_arch = {r["archetype_id"] for j, r in enumerate(records)
+                         if j != idx}
+            used_ids = {r["candidate_id"] for j, r in enumerate(records)
+                        if j != idx}
+            best = None
+            for it in by_chapter[ch]:
+                arch = it.get("archetype_id", it["id"])
+                if arch in used_arch or it["id"] in used_ids:
+                    continue
+                if it["id"] == rec["candidate_id"]:
+                    continue
+                if s3map[(it["id"], section)] <= 0:
+                    continue
+                trial = list(records)
+                new_rec = dict(rec)
+                new_rec.update({"candidate_id": it["id"],
+                                "archetype_id": arch,
+                                "setter_score": scores[(it["id"], section)],
+                                "source": it.get("type"),
+                                "task": it.get("task"),
+                                "paper_refs": ctx.refs.get(it["id"], []),
+                                "format_fallback": False})
+                trial[idx] = new_rec
+                val = objective(trial, ctx, scores, div_bonus, or_bonus)
+                if best is None or val > best[0] or (
+                        val == best[0] and it["id"] < best[1]["id"]):
+                    best = (val, it, new_rec)
+            if best is not None and best[0] > cur_obj + 1e-9:
+                records[idx] = best[2]
+                cur_obj = best[0]
+                improved = True
+        if not improved:
+            break
+    return records
+
+
+def attach_siblings_v2(records, pool, ctx, used):
+    """Fill multi-part questions: for a primary of m marks, PARTS[m]-1
+    siblings from the same chapter, different archetype, topically
+    closest to the primary by task-token Jaccard (the v1 rule, held
+    fixed through the v2 ablation). used already holds every primary
+    id and archetype; siblings are added to it as they are picked."""
+    by_id = ctx.by_id
+    for rec in records:
+        need = PARTS.get(rec["marks"], 1) - 1
+        if need <= 0:
+            continue
+        primary = by_id[rec["candidate_id"]]
+        pt = ctx.toks[primary["id"]]
+        cands = []
+        for it in pool:
+            if it.get("chapter") != rec["chapter"]:
+                continue
+            arch = it.get("archetype_id", it["id"])
+            if arch in used or it["id"] in used:
+                continue
+            j = jaccard(pt, ctx.toks[it["id"]])
+            cands.append((j, it))
+        cands.sort(key=lambda r: (-r[0], r[1]["id"]))
+        for _j, it in cands[:need]:
+            arch = it.get("archetype_id", it["id"])
+            used.add(it["id"])
+            used.add(arch)
+            rec["sibling_ids"].append(it["id"])
+            rec["sibling_tasks"].append(it.get("task"))
+    return records
+
+
+def select(pool, ctx, blueprint, unit_titles=None,
+           weights=None, jitter=None, n1_weight=None, quiet=False):
+    """Select one primary per blueprint cell by constrained optimization,
+    then attach sibling parts, then RESERVE ranks to the minimum.
+
+    The optimization (SETTER v2): maximize F(slate) = sum of item
+    scores + D * distinct subtopics per chapter + O * complementary OR
+    picks, subject to C1 exactly one primary per blueprint cell (so
+    chapter marks equal the blueprint exactly), C2 no archetype twice
+    across primaries and siblings, C3 an OR pick's archetype differs
+    from its MAIN twin (implied by C2), C4 a primary must be
+    format-eligible (S3 > 0) unless no eligible candidate exists in
+    the chapter (that fallback is flagged in the record as
+    format_fallback), C5 chapter marks equal the blueprint exactly
+    (implied by C1). Solved by deterministic greedy construction in
+    cell order E, D, C, B, A, chapter ascending, MAIN before OR, each
+    pick maximizing the marginal objective gain, tie-broken by (score
+    desc, id asc); then swap local search to a local optimum. No
+    randomness. D and O are frozen at 0.0, so the greedy pick is the
+    highest-scoring eligible candidate in the cell.
+
+    Returns the ranked record list (dicts carry classification fields,
+    points, setter_score, selection score, final score, rank,
+    slot_role). The final score is min(100.00, setter_score)."""
     totals = validate_blueprint(blueprint, quiet=quiet)
     if weights is None:
         assert abs(sum(WEIGHTS.values()) - 100.0) < 1e-9, "weights must sum to 100.00"
     titles = unit_titles or {}
     pool_index = {it["id"]: i for i, it in enumerate(pool)}
     by_id = {it["id"]: it for it in pool}
-    task_toks = {it["id"]: tokens(it.get("task", "")) for it in pool}
     # score every candidate once per section it could serve; resolve the
     # jitter spec to per-candidate dicts once, not once per candidate
     if jitter and any(isinstance(k, tuple) for k in jitter):
@@ -942,20 +1185,84 @@ def select(pool, refs, bank_ids, blueprint, unit_titles=None,
     else:
         jit_by_id = {}
     scored = {}
+    s3map = {}
     for it in pool:
         jit = jit_by_id.get(it["id"])
         for section in "ABCDE":
             scored[(it["id"], section)] = score_item(
-                it, section, refs.get(it["id"], []), bank_ids,
-                jitter=jit, weights=weights)
-    used = set()
-    used_sections = defaultdict(set)
-    selected = []
+                it, section, ctx, jitter=jit, weights=weights,
+                n1_weight=n1_weight)
+            s3map[(it["id"], section)] = s3_value(it, section)
+    scores = {(cid, sec): tot
+              for (cid, sec), (tot, _pts, _svals) in scored.items()}
+    by_chapter = defaultdict(list)
+    for it in pool:
+        by_chapter[it["chapter"]].append(it)
+    # greedy construction in cell order
+    used_arch = set()
+    used_ids = set()
+    primaries = []
     main_idx_by_cell = {}
+    for cell in cell_list(blueprint):
+        ch, section, role = cell["chapter"], cell["section"], cell["slot_role"]
+        cands = []
+        for it in by_chapter[ch]:
+            arch = it.get("archetype_id", it["id"])
+            if arch in used_arch or it["id"] in used_ids:
+                continue
+            if s3map[(it["id"], section)] <= 0:
+                continue
+            cands.append(it)
+        fallback = False
+        if not cands:
+            # no format-eligible candidate: take the best of the
+            # chapter regardless of format and flag it
+            for it in by_chapter[ch]:
+                arch = it.get("archetype_id", it["id"])
+                if arch in used_arch or it["id"] in used_ids:
+                    continue
+                cands.append(it)
+            fallback = True
+        if not cands:
+            continue
+        best = None
+        for it in cands:
+            trial = primaries + [{"chapter": ch, "section": section,
+                                  "slot_role": role,
+                                  "candidate_id": it["id"]}]
+            gain = objective(trial, ctx, scores, FROZEN_D, FROZEN_O)
+            gain -= objective(primaries, ctx, scores, FROZEN_D, FROZEN_O)
+            key = (gain, scores[(it["id"], section)])
+            if best is None or key > best[0] or (
+                    key == best[0] and it["id"] < best[1]["id"]):
+                best = (key, it)
+        it = best[1]
+        arch = it.get("archetype_id", it["id"])
+        used_arch.add(arch)
+        used_ids.add(it["id"])
+        tier = SECTION_TIER[section]
+        paired = main_idx_by_cell.get((ch, tier)) if role == "OR_TWIN" else None
+        primaries.append({"chapter": ch, "section": section,
+                          "slot_role": role,
+                          "marks": SECTION_MARKS[section],
+                          "candidate_id": it["id"], "archetype_id": arch,
+                          "setter_score": scores[(it["id"], section)],
+                          "source": it.get("type"), "task": it.get("task"),
+                          "paper_refs": ctx.refs.get(it["id"], []),
+                          "sibling_ids": [], "sibling_tasks": [],
+                          "format_fallback": fallback,
+                          "paired_main_cand_idx": paired})
+        if role == "MAIN":
+            main_idx_by_cell[(ch, tier)] = pool_index[it["id"]]
+    primaries = _local_search(primaries, pool, ctx, scores, s3map,
+                              FROZEN_D, FROZEN_O)
+    used = set(used_ids) | set(used_arch)
+    primaries = attach_siblings_v2(primaries, pool, ctx, used)
 
-    def _record(it, section, role, tot, pts, svals, bonus, sel_score,
-                fallback, paired_main):
+    def _record(lite, tot, pts, svals, paired_main):
+        it = by_id[lite["candidate_id"]]
         ch = it["chapter"]
+        section = lite["section"]
         return {
             "cand_idx": pool_index[it["id"]],
             "candidate_id": it["id"],
@@ -967,7 +1274,7 @@ def select(pool, refs, bank_ids, blueprint, unit_titles=None,
             "exam_section": section,
             "marks": SECTION_MARKS[section],
             "target_m": SECTION_MARKS[section],
-            "slot_role": role,
+            "slot_role": lite["slot_role"],
             "format": display_format(it, section),
             "source": it.get("type", ""),
             "task": it.get("task", ""),
@@ -977,107 +1284,24 @@ def select(pool, refs, bank_ids, blueprint, unit_titles=None,
             "completeness": completeness_of(it),
             "format_fit": list(it.get("format_fit") or []),
             "archetype_id": it.get("archetype_id", it["id"]),
-            "paper_refs": refs.get(it["id"], []),
+            "paper_refs": ctx.refs.get(it["id"], []),
             "s_values": {k: round(float(v), 4) for k, v in svals.items()},
             "points_breakdown": pts,
             "setter_score": tot,
-            "unrounded_setter": round(unrounded_setter(svals, section, weights), 4),
-            "diversity_bonus": bonus,
-            "selection_score": round(sel_score, 2),
-            "final_score": round(min(100.0, sel_score), 2),
-            "sibling_ids": [],
-            "sibling_tasks": [],
-            "format_fallback": fallback,
+            "unrounded_setter": round(unrounded_setter(svals, section, weights, n1_weight), 4),
+            "selection_score": round(tot, 2),
+            "final_score": round(min(100.0, tot), 2),
+            "sibling_ids": list(lite["sibling_ids"]),
+            "sibling_tasks": list(lite["sibling_tasks"]),
+            "format_fallback": lite["format_fallback"],
             "paired_main_cand_idx": paired_main,
         }
 
-    for section in "EDCBA":
-        tier = SECTION_TIER[section]
-        for ch in sorted(blueprint):
-            main_n, or_n = blueprint[ch][tier]
-            for role, count in (("MAIN", main_n), ("OR_TWIN", or_n)):
-                for _ in range(count):
-                    cands = []
-                    for it in pool:
-                        if it.get("chapter") != ch:
-                            continue
-                        arch = it.get("archetype_id", it["id"])
-                        if arch in used or it["id"] in used:
-                            continue
-                        tot, pts, svals = scored[(it["id"], section)]
-                        if pts["S3"] <= 0:
-                            continue
-                        bonus = (DIVERSITY_BONUS
-                                 if section_key(it) not in used_sections.get(ch, set())
-                                 else 0.0)
-                        cands.append((tot + bonus, bonus, it, pts, svals))
-                    fallback = False
-                    if not cands:
-                        # no format-eligible candidate: take the best of
-                        # the chapter regardless of format and flag it
-                        for it in pool:
-                            if it.get("chapter") != ch:
-                                continue
-                            arch = it.get("archetype_id", it["id"])
-                            if arch in used or it["id"] in used:
-                                continue
-                            tot, pts, svals = scored[(it["id"], section)]
-                            bonus = (DIVERSITY_BONUS
-                                     if section_key(it) not in used_sections.get(ch, set())
-                                     else 0.0)
-                            cands.append((tot + bonus, bonus, it, pts, svals))
-                        fallback = True
-                    if not cands:
-                        continue
-                    cands.sort(key=lambda r: (-r[0], -r[3]["S2"], -r[3]["S5"], r[2]["id"]))
-                    sel_score, bonus, it, pts, svals = cands[0]
-                    tot = round(sum(pts.values()), 2)
-                    arch = it.get("archetype_id", it["id"])
-                    used.add(it["id"])
-                    used.add(arch)
-                    used_sections[ch].add(section_key(it))
-                    paired = main_idx_by_cell.get((ch, tier)) if role == "OR_TWIN" else None
-                    selected.append(_record(it, section, role, tot, pts, svals,
-                                            bonus, sel_score, fallback, paired))
-                    if role == "MAIN":
-                        main_idx_by_cell[(ch, tier)] = pool_index[it["id"]]
-
-    # sibling pass: fill multi-part questions from items topically
-    # closest to the primary (token Jaccard on the task), same chapter,
-    # different archetype. A setter builds a multi-part question from
-    # related items, not from the highest-scoring unrelated ones.
-    by_cell = {}
-    for rec in selected:
-        by_cell.setdefault((rec["chapter"], rec["section"]), []).append(rec)
-    for (ch, section), recs in by_cell.items():
-        for rec in recs:
-            need = PARTS.get(rec["marks"], 1) - 1
-            if need <= 0:
-                continue
-            primary = by_id[rec["candidate_id"]]
-            pt = task_toks[primary["id"]]
-            cands = []
-            for it in pool:
-                if it.get("chapter") != ch:
-                    continue
-                arch = it.get("archetype_id", it["id"])
-                if arch in used or it["id"] in used:
-                    continue
-                j = jaccard(pt, task_toks[it["id"]])
-                cands.append((j, it))
-            cands.sort(key=lambda r: (-r[0], r[1]["id"]))
-            added = 0
-            for j, it in cands:
-                if added >= need:
-                    break
-                arch = it.get("archetype_id", it["id"])
-                if arch in used or it["id"] in used:
-                    continue
-                used.add(it["id"])
-                used.add(arch)
-                rec["sibling_ids"].append(it["id"])
-                rec["sibling_tasks"].append(it.get("task"))
-                added += 1
+    selected = []
+    for lite in primaries:
+        tot, pts, svals = scored[(lite["candidate_id"], lite["section"])]
+        selected.append(_record(lite, tot, pts, svals,
+                                lite["paired_main_cand_idx"]))
 
     # RESERVE ranks to reach the minimum ranked count. Reserves are the
     # highest-scoring next candidates by best-section SETTER score, with
@@ -1090,7 +1314,7 @@ def select(pool, refs, bank_ids, blueprint, unit_titles=None,
         best = None
         for section in "ABCDE":
             tot, pts, svals = scored[(it["id"], section)]
-            unr = unrounded_setter(svals, section, weights)
+            unr = unrounded_setter(svals, section, weights, n1_weight)
             key = (tot, unr)
             if best is None or key > best[0]:
                 best = (key, section, tot, pts, svals)
@@ -1102,8 +1326,13 @@ def select(pool, refs, bank_ids, blueprint, unit_titles=None,
         if it["id"] in used or it.get("archetype_id", it["id"]) in used:
             continue
         _, section, tot, pts, svals = best
-        rec = _record(it, section, "RESERVE", tot, pts, svals, 0.0, tot,
-                      False, None)
+        lite = {"chapter": it["chapter"], "section": section,
+                "slot_role": "RESERVE", "marks": SECTION_MARKS[section],
+                "candidate_id": it["id"],
+                "archetype_id": it.get("archetype_id", it["id"]),
+                "sibling_ids": [], "sibling_tasks": [],
+                "format_fallback": False, "paired_main_cand_idx": None}
+        rec = _record(lite, tot, pts, svals, None)
         rec["precedence_rank"] = len(selected) + 1
         rec["exam_q_label"] = "RESERVE-%02d" % rec["precedence_rank"]
         rec["paired_rank"] = None
@@ -1172,13 +1401,17 @@ def write_manifest(records, path, meta):
     Deterministic key order."""
     totals = blueprint_totals(meta["blueprint"])
     manifest = {
-        "schema": "exam-predictor-manifest/2",
+        "schema": "exam-predictor-manifest/3",
         "meta": {
             "exam": meta.get("exam", ""),
             "subject": meta.get("subject", ""),
             "class": meta.get("class", ""),
             "year": meta.get("year", 0),
             "mechanism": "SETTER",
+            "mechanism_version": "v2",
+            "frozen_signals": [[k, FROZEN_SIGNALS[k]] for k in sorted(FROZEN_SIGNALS)],
+            "frozen_diversity_D": FROZEN_D,
+            "frozen_or_complement_O": FROZEN_O,
             "section_pattern": meta.get("section_pattern", SECTION_PATTERN),
             "input_sha256": meta.get("input_sha256", {}),
             "blueprint": {str(u): {str(t): list(c) for t, c in tiers.items()}
@@ -1190,7 +1423,6 @@ def write_manifest(records, path, meta):
                          for sec, tbl in S2_TABLE.items()},
             "s6_table": S6_TABLE,
             "recast": RECAST,
-            "diversity_bonus": DIVERSITY_BONUS,
             "backtest": BACKTEST,
             "rng_seed": RNG_SEED,
             "min_ranked": MIN_RANKED,
@@ -1207,14 +1439,13 @@ def write_manifest(records, path, meta):
 
 def write_audit_csv(records, path):
     """Candidate audit CSV: one row per ranked record with every s value,
-    every point value, SETTER score, diversity bonus, selection score,
-    and final score."""
+    every point value, SETTER score, selection score, and final score."""
     fields = ["precedence_rank", "exam_q_label", "slot_role", "unit", "unit_title",
               "topic", "source", "fact_kind", "task_type", "archetype_id",
               "format", "mark_tier", "exam_section", "completeness", "ref"]
-    fields += ["s_%s" % k for k in SIGNAL_KEYS]
-    fields += ["pts_%s" % k for k in SIGNAL_KEYS]
-    fields += ["setter_score", "diversity_bonus", "selection_score",
+    fields += ["s_%s" % k for k in SIGNAL_KEYS] + ["s_N1"]
+    fields += ["pts_%s" % k for k in SIGNAL_KEYS] + ["pts_N1"]
+    fields += ["setter_score", "selection_score",
                "final_score", "paired_rank", "sibling_ids"]
     with open(path, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
@@ -1225,8 +1456,9 @@ def write_audit_csv(records, path):
             for k in SIGNAL_KEYS:
                 row["s_%s" % k] = r["s_values"].get(k, "")
                 row["pts_%s" % k] = r["points_breakdown"].get(k, "")
+            row["s_N1"] = r["s_values"].get("N1", "")
+            row["pts_N1"] = r["points_breakdown"].get("N1", "")
             row["setter_score"] = r["setter_score"]
-            row["diversity_bonus"] = r["diversity_bonus"]
             row["selection_score"] = r["selection_score"]
             row["final_score"] = r["final_score"]
             row["paired_rank"] = r.get("paired_rank", "")
@@ -1250,6 +1482,9 @@ def check_manifest_conservation(manifest):
     weights = dict(manifest["meta"].get("weights", []))
     if weights and abs(sum(weights.values()) - 100.0) > 1e-9:
         defects.append("weights do not sum to 100.00")
+    frozen = dict(manifest["meta"].get("frozen_signals", []))
+    if frozen != FROZEN_SIGNALS:
+        defects.append("frozen signals are not %s" % FROZEN_SIGNALS)
     if manifest["meta"].get("mechanism") != "SETTER":
         defects.append("manifest mechanism is not SETTER")
     if "tab10" in json.dumps(manifest).lower():
@@ -1261,15 +1496,19 @@ def check_manifest_conservation(manifest):
         if abs(pts_sum - r["setter_score"]) > 1e-6:
             defects.append("rank %s points sum %s != setter %s"
                            % (r.get("precedence_rank"), pts_sum, r["setter_score"]))
+        if set(r["points_breakdown"]) != set(SIGNAL_KEYS) | {"N1"}:
+            defects.append("rank %s points are not the seven base signals plus N1"
+                           % r.get("precedence_rank"))
+        if "N1" not in r["s_values"]:
+            defects.append("rank %s has no N1 value" % r.get("precedence_rank"))
         for k, v in r["s_values"].items():
             if not 0.0 <= v <= 1.0:
                 defects.append("rank %s s %s out of [0, 1]: %s" % (r.get("precedence_rank"), k, v))
-        if r["diversity_bonus"] not in (0.0, 5.0):
-            defects.append("rank %s diversity bonus %s is not 0.00 or 5.00"
-                           % (r.get("precedence_rank"), r["diversity_bonus"]))
-        expect_final = round(min(100.0, r["setter_score"] + r["diversity_bonus"]), 2)
+        if not isinstance(r.get("format_fallback"), bool):
+            defects.append("rank %s format_fallback is not a bool" % r.get("precedence_rank"))
+        expect_final = round(min(100.0, r["setter_score"]), 2)
         if abs(r["final_score"] - expect_final) > 1e-6:
-            defects.append("rank %s final %s != min(100, setter + bonus) %s"
+            defects.append("rank %s final %s != min(100, setter) %s"
                            % (r.get("precedence_rank"), r["final_score"], expect_final))
     ordered = sorted(records, key=lambda r: r["precedence_rank"])
     keys = [(r["selection_score"], r["unrounded_setter"]) for r in ordered]
@@ -1291,15 +1530,16 @@ def check_manifest_conservation(manifest):
 
 
 # ------------------------------------------------------------ sensitivity
-def sensitivity_report(pool, refs, bank_ids, blueprint, base_records,
+def sensitivity_report(pool, ctx, blueprint, base_records,
                        unit_titles=None):
-    """Perturb every s value by +0.01, -0.01, +0.02, -0.02, one signal
-    at a time, and re-run selection. Halve and double each signal
-    weight and re-run selection. Any rank that moves by more than 2
-    positions is FRAGILE. Re-running selection (not re-sorting) is what
-    makes the result meaningful: the rank scheme is blueprint slots
-    first, then RESERVE ranks, so a pure score re-sort would report
-    false moves at the slot boundary. Returns a report dict."""
+    """Perturb every base s value by +0.01, -0.01, +0.02, -0.02, one signal
+    at a time, and re-run selection. Halve and double each base signal
+    weight and the N1 weight and re-run selection. Any rank that moves
+    by more than 2 positions is FRAGILE. Re-running selection (not
+    re-sorting) is what makes the result meaningful: the rank scheme is
+    blueprint slots first, then RESERVE ranks, so a pure score re-sort
+    would report false moves at the slot boundary. Returns a report
+    dict."""
     base_rank = {r["cand_idx"]: r["precedence_rank"] for r in base_records}
     fragile = {}
 
@@ -1314,16 +1554,20 @@ def sensitivity_report(pool, refs, bank_ids, blueprint, base_records,
 
     for sig in SIGNAL_KEYS:
         for delta in (0.01, -0.01, 0.02, -0.02):
-            recs = select(pool, refs, bank_ids, blueprint, unit_titles=unit_titles,
+            recs = select(pool, ctx, blueprint, unit_titles=unit_titles,
                           jitter={sig: delta}, quiet=True)
             compare(recs, "%s %+0.2f" % (sig, delta))
     for sig in SIGNAL_KEYS:
         for factor, label in ((0.5, "halved"), (2.0, "doubled")):
             w2 = dict(WEIGHTS)
             w2[sig] = w2[sig] * factor
-            recs = select(pool, refs, bank_ids, blueprint, unit_titles=unit_titles,
+            recs = select(pool, ctx, blueprint, unit_titles=unit_titles,
                           weights=w2, quiet=True)
             compare(recs, "%s %s" % (sig, label))
+    for factor, label in ((0.5, "halved"), (2.0, "doubled")):
+        recs = select(pool, ctx, blueprint, unit_titles=unit_titles,
+                      n1_weight=FROZEN_SIGNALS["N1"] * factor, quiet=True)
+        compare(recs, "N1 %s" % label)
     fragile_list = [{"cand_idx": idx,
                      "precedence_rank": base_rank[idx],
                      "notes": sorted(set(notes))}
@@ -1333,12 +1577,13 @@ def sensitivity_report(pool, refs, bank_ids, blueprint, base_records,
 
 
 # ------------------------------------------------------------ Monte Carlo fuzz
-def monte_carlo_fuzz(pool, refs, bank_ids, blueprint, unit_titles=None,
+def monte_carlo_fuzz(pool, ctx, blueprint, unit_titles=None,
                      seeds=500, jitter=0.005):
     """500-seed Monte Carlo fuzz over the signal inputs. Each seed jitters
-    every candidate s value by uniform(-jitter, +jitter), re-runs
+    every candidate base s value by uniform(-jitter, +jitter), re-runs
     selection, and checks blueprint conservation, rank order, OR
-    archetype separation, and score conservation. Returns (violations,
+    archetype separation, and score conservation. N1 is a deterministic
+    cluster feature and is never jittered. Returns (violations,
     details). The demo data must report 0 violations."""
     violations = 0
     details = []
@@ -1351,7 +1596,7 @@ def monte_carlo_fuzz(pool, refs, bank_ids, blueprint, unit_titles=None,
                 if d:
                     jit[(it["id"], sig)] = d
         try:
-            recs = select(pool, refs, bank_ids, blueprint, unit_titles=unit_titles,
+            recs = select(pool, ctx, blueprint, unit_titles=unit_titles,
                           jitter=jit, quiet=True)
         except Exception as exc:  # selection stall or assertion
             violations += 1
@@ -1391,47 +1636,65 @@ def monte_carlo_fuzz(pool, refs, bank_ids, blueprint, unit_titles=None,
 
 # ------------------------------------------------------------ backtest
 def backtest(selected, match_path):
-    """Coverage against a frozen ground truth (match_sets).
-    Per-section metric: a slot is a hit when the union of its
-    (chapter, section) cells' outputs (primaries + siblings) contains
-    every id of at least one match set. Same-role metric: the set is
+    """Coverage against a frozen ground truth (match_sets). Four
+    metrics, all computed here so the report and the code cannot drift
+    apart (v1 computed only the cell-level number and never the
+    anywhere-global one). Global metric: a slot is a hit when some
+    match set is fully contained anywhere in the whole slate
+    (primaries + siblings), regardless of chapter and section.
+    Primaries-only metric: the same, primaries only. Per-section
+    metric: the set is contained in the union of the slot's
+    (chapter, section) cells' outputs. Same-role metric: the set is
     contained in the output of the cell with the slot's own role (MAIN
-    or OR). Global metric: the set is contained anywhere in the whole
-    slate (primaries + siblings), regardless of chapter and section.
-    The global number is the headline; the per-section number is the
-    stricter one a usable prediction paper needs."""
+    or OR). The global number is the headline; the per-section number
+    is the stricter one a usable prediction paper needs."""
     m = json.load(open(match_path, encoding="utf-8"))
     union = defaultdict(set)      # (chapter, section) -> ids
+    union_p = defaultdict(set)    # (chapter, section) -> primary ids
     by_role = defaultdict(set)    # (chapter, section, role) -> ids
     whole = set()
+    prim = set()
     for r in selected:
         ids = {r["candidate_id"]} | set(r.get("sibling_ids", []))
         union[(r["unit"], r["exam_section"])] |= ids
+        union_p[(r["unit"], r["exam_section"])].add(r["candidate_id"])
         role = "OR" if r["slot_role"] == "OR_TWIN" else "MAIN"
         by_role[(r["unit"], r["exam_section"], role)] |= ids
         whole |= ids
-    hits, role_hits, global_hits, rows = [], [], [], []
+        prim.add(r["candidate_id"])
+    hits, role_hits, global_hits, prim_hits, cell_prim_hits = [], [], [], [], []
+    rows = []
     for slot, info in m.items():
         key = (info["chapter"], info["section"])
         role = "OR" if slot.endswith("-OR") else "MAIN"
         got = union.get(key, set())
+        got_p = union_p.get(key, set())
         got_role = by_role.get(key + (role,), set())
         hit = any(set(st) <= got for st in info.get("match_sets", []))
+        cphit = any(set(st) <= got_p for st in info.get("match_sets", []))
         rhit = any(set(st) <= got_role for st in info.get("match_sets", []))
         ghit = any(set(st) <= whole for st in info.get("match_sets", []))
+        phit = any(set(st) <= prim for st in info.get("match_sets", []))
         if hit:
             hits.append(slot)
+        if cphit:
+            cell_prim_hits.append(slot)
         if rhit:
             role_hits.append(slot)
         if ghit:
             global_hits.append(slot)
+        if phit:
+            prim_hits.append(slot)
         rows.append({"slot": slot, "section": info["section"],
                      "marks": info["marks"], "chapter": info["chapter"],
-                     "hit": hit, "same_role_hit": rhit, "global_hit": ghit,
+                     "hit": hit, "cell_primaries_hit": cphit,
+                     "same_role_hit": rhit, "global_hit": ghit,
+                     "primaries_hit": phit,
                      "sets_available": len(info.get("match_sets", []))})
     marks_hit = sum(r["marks"] for r in rows if r["hit"])
     marks_tot = sum(r["marks"] for r in rows)
     global_marks_hit = sum(r["marks"] for r in rows if r["global_hit"])
+    prim_marks_hit = sum(r["marks"] for r in rows if r["primaries_hit"])
     by_section = defaultdict(lambda: [0, 0, 0, 0])
     for r in rows:
         v = by_section[r["section"]]
@@ -1448,6 +1711,10 @@ def backtest(selected, match_path):
             "global_marks_hit": global_marks_hit, "global_marks_total": marks_tot,
             "global_marks_pct": round(100.0 * global_marks_hit / max(marks_tot, 1), 1),
             "global_hit_slots": sorted(global_hits),
+            "primaries_only": len(prim_hits),
+            "primaries_slots": sorted(prim_hits),
+            "primaries_marks_hit": prim_marks_hit,
+            "cell_primaries_only": len(cell_prim_hits),
             "marks_hit": marks_hit, "marks_total": marks_tot,
             "marks_pct": round(100.0 * marks_hit / max(marks_tot, 1), 1),
             "by_section": {k: {"slots": "%d/%d" % (v[0], v[1]),
@@ -1672,7 +1939,8 @@ def finish_run(pool, refs, bank_ids, blueprint, unit_titles, out_dir, meta,
     """Shared tail of every run mode: select, classify, two-pass check,
     write manifest + audit CSV + sensitivity + fuzz, assert conservation.
     Returns (records, manifest)."""
-    records = select(pool, refs, bank_ids, blueprint, unit_titles=unit_titles)
+    ctx = Context(pool, refs, bank_ids)
+    records = select(pool, ctx, blueprint, unit_titles=unit_titles)
     attach_classification(records, pool, refs, unit_titles)
     rate, disagreements = two_pass_check(records, pool)
     print("two-pass classification agreement: %.4f, disagreements: %d" % (rate, len(disagreements)))
@@ -1684,10 +1952,10 @@ def finish_run(pool, refs, bank_ids, blueprint, unit_titles, out_dir, meta,
     print("manifest conservation defects: %d %s" % (len(defects), defects))
     if defects:
         fail("manifest conservation failed: %s" % defects)
-    sens = sensitivity_report(pool, refs, bank_ids, blueprint, records, unit_titles)
+    sens = sensitivity_report(pool, ctx, blueprint, records, unit_titles)
     with open(os.path.join(out_dir, "sensitivity.json"), "w", encoding="utf-8") as f:
         json.dump(sens, f, indent=2, sort_keys=True)
-    violations, details = monte_carlo_fuzz(pool, refs, bank_ids, blueprint, unit_titles)
+    violations, details = monte_carlo_fuzz(pool, ctx, blueprint, unit_titles)
     with open(os.path.join(out_dir, "fuzz.json"), "w", encoding="utf-8") as f:
         json.dump({"seeds": 500, "violations": violations, "details": details},
                   f, indent=2)
@@ -1820,8 +2088,10 @@ def run_candidates(pool_path, blueprint_path, paper_paths, bank_path,
         bank_ids = bank_ids_for(pool, bank)
         print("bank: %d questions, %d pool items anchored" % (len(bank), len(bank_ids)))
     refs = {it["id"]: paper_refs_for(it, papers) for it in pool} if papers else {}
+    input_files = [p for p in [pool_path, blueprint_path, bank_path]
+                   if p and os.path.isfile(p)] + list(paper_paths or [])
     meta = {"exam": "", "subject": "", "class": "", "year": 0,
-            "input_sha256": {}, "blueprint": blueprint}
+            "input_sha256": hash_inputs(input_files), "blueprint": blueprint}
     if meta_extra:
         meta.update({k: v for k, v in meta_extra.items() if v})
     return finish_run(pool, refs, bank_ids, blueprint, unit_titles,
@@ -1829,7 +2099,7 @@ def run_candidates(pool_path, blueprint_path, paper_paths, bank_path,
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Stage 0: ingest, classify, score, select (SETTER).")
+    ap = argparse.ArgumentParser(description="Stage 0: ingest, classify, score, select (SETTER v2).")
     ap.add_argument("--demo", action="store_true", help="run the synthetic demo pipeline")
     ap.add_argument("--inputs-dir", default=None, help="inputs dir (blueprint.json, papers/*.txt, ncert inventory or book, bank.txt)")
     ap.add_argument("--candidates", default=None, help="candidate pool JSON file")

@@ -14,6 +14,87 @@
   ],
   "questions": [
     {
+      "stem": "The point of intersection of the line $\\vec{r} = (3\\hat{i} + \\hat{k}) + \\mu(\\hat{i} + \\hat{j} + \\hat{k})$ and the line through $(2, -1, 1)$ parallel to the $z$-axis is at a distance of ___ from the $z$-axis.",
+      "options": [
+        "$2$ units",
+        "$3$ units",
+        "$\\sqrt{5}$ units",
+        "$\\sqrt{3}$ units"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 41,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 11 Section A cell on NCERT ch11_line (SQP 2025-26 Q29B) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_line (SQP 2025-26 Q29B) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "The two lines $\\frac{x - 1}{3} = -y$, $z + 1 = 0$ and $\\frac{-x}{2} = \\frac{y + 1}{2} = z + 2$ intersect at a point whose $y$-coordinate is $1$. The coordinates of their point of intersection are:",
+      "options": [
+        "$(2, 1, -1)$",
+        "$(-2, 1, 1)$",
+        "$(1, -2, -1)$",
+        "$(-2, 1, -1)$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 42,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 11 Section A cell on NCERT ch11_line (SQP 2025-26 Q35) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_line (SQP 2025-26 Q35) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "If $\\cot^{-1}(3x + 5) > \\frac{\\pi}{4}$, find the range of the values of $x$.",
+      "options": [],
+      "subparts": [
+        "Find the range of the function $f(x) = 2\\sin^{-1} x + \\frac{3\\pi}{2}$, where $x \\in [-1, 1]$."
+      ],
+      "figure_svg": "",
+      "rank": 43,
+      "point_basis": "Final score 63.75 (SETTER 63.75, N1 cluster +0.25). Won the Chapter 2 Section B cell on NCERT ch2_principal (SQP 2024-25 Q21) (past_paper); closest past-paper item Board 2024 Q5 (token similarity 0.25).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 2 Inverse Trigonometric Functions, ch2_principal (SQP 2024-25 Q21) | [2 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q5 (0.25)"
+    },
+    {
+      "stem": "If $|A| = 2$, where $A$ is a $2 \\times 2$ matrix, then $|4A^{-1}|$ equals:",
+      "options": [
+        "$4$",
+        "$\\frac{1}{2}$",
+        "$8$",
+        "$32$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 44,
+      "point_basis": "Final score 62.75 (SETTER 62.75, N1 cluster +0.25). Won the Chapter 4 Section A cell on NCERT ch4_determinant (Board 2023 Q02) (past_paper); closest past-paper item Board 2023 Q2 (token similarity 1.00).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 4 Determinants, ch4_determinant (Board 2023 Q02) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q2 (1.00)"
+    },
+    {
+      "stem": "The value of $p$ for which the vectors $2\\hat{i} + p\\hat{j} + \\hat{k}$ and $4\\hat{i} - 6\\hat{j} + 2\\hat{k}$ are perpendicular to each other, is:",
+      "options": [
+        "$\\frac{10}{3}$",
+        "$\\frac{5}{3}$",
+        "$-\\frac{5}{3}$",
+        "$\\frac{17}{3}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 45,
+      "point_basis": "Final score 62.75 (SETTER 62.75, N1 cluster +0.25). Won the Chapter 10 Section A cell on NCERT ch10_dot (Board 2023 Q08) (past_paper); closest past-paper item Board 2023 Q8 (token similarity 1.00).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_dot (Board 2023 Q08) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q8 (1.00)"
+    },
+    {
+      "stem": "If $\\vec{a} + \\vec{b} = \\hat{i}$ and $\\vec{a} = 2\\hat{i} - 2\\hat{j} + 2\\hat{k}$, then $|\\vec{b}|$ equals:",
+      "options": [
+        "$\\sqrt{14}$",
+        "$3$",
+        "$\\sqrt{12}$",
+        "$\\sqrt{17}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 46,
+      "point_basis": "Final score 62.75 (SETTER 62.75, N1 cluster +0.25). Won the Chapter 10 Section A cell on NCERT ch10_addition (Board 2023 Q10) (past_paper); closest past-paper item Board 2023 Q5 (token similarity 0.67).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_addition (Board 2023 Q10) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q5 (0.67)"
+    },
+    {
       "stem": "If a matrix has 36 elements, the number of possible orders it can have, is:",
       "options": [
         "13",
@@ -23,37 +104,9 @@
       ],
       "subparts": [],
       "figure_svg": "",
-      "rank": 41,
-      "point_basis": "Final score 67.50 (SETTER 62.50, diversity bonus +5.00). Won the Chapter 3 Section A cell on NCERT ch3_types (Board 2024 Q02) (past_paper); closest past-paper item Board 2024 Q2 (token similarity 1.00).",
+      "rank": 47,
+      "point_basis": "Final score 62.75 (SETTER 62.75, N1 cluster +0.25). Won the Chapter 3 Section A cell on NCERT ch3_types (Board 2024 Q02) (past_paper); closest past-paper item Board 2024 Q2 (token similarity 1.00).",
       "provenance": "NCERT Class 12 Mathematics, Chapter 3 Matrices, ch3_types (Board 2024 Q02) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q2 (1.00)"
-    },
-    {
-      "stem": "Which of the following statements is true for the function $f(x) = \\begin{cases} x^2 + 3, & x \\neq 0 \\\\ 1, & x = 0 \\end{cases}$?",
-      "options": [
-        "$f(x)$ is continuous and differentiable for all $x \\in \\mathbb{R}$",
-        "$f(x)$ is continuous for all $x \\in \\mathbb{R}$",
-        "$f(x)$ is continuous and differentiable for all $x \\in \\mathbb{R} - \\{0\\}$",
-        "$f(x)$ is discontinuous at infinitely many points"
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 42,
-      "point_basis": "Final score 67.50 (SETTER 62.50, diversity bonus +5.00). Won the Chapter 5 Section A cell on NCERT ch5_continuity (Board 2024 Q03) (past_paper); closest past-paper item Board 2024 Q3 (token similarity 0.86).",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 5 Continuity and Differentiability, ch5_continuity (Board 2024 Q03) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q3 (0.86)"
-    },
-    {
-      "stem": "The distance of point $P(a, b, c)$ from $y$-axis is:",
-      "options": [
-        "$b$",
-        "$b^2$",
-        "$\\sqrt{a^2 + c^2}$",
-        "$a^2 + c^2$"
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 43,
-      "point_basis": "Final score 67.50 (SETTER 62.50, diversity bonus +5.00). Won the Chapter 11 Section A cell on NCERT ch11_distance (Board 2024 Q16) (past_paper); closest past-paper item Board 2024 Q16 (token similarity 0.75).",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_distance (Board 2024 Q16) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q16 (0.75)"
     },
     {
       "stem": "If $A$ and $B$ are two non-zero square matrices of the same order such that $(A + B)^2 = A^2 + B^2$, then:",
@@ -65,79 +118,9 @@
       ],
       "subparts": [],
       "figure_svg": "",
-      "rank": 44,
-      "point_basis": "Final score 67.50 (SETTER 62.50, diversity bonus +5.00). Won the Chapter 3 Section A cell on NCERT ch3_operations (Board 2024 Q18) (past_paper); closest past-paper item Board 2024 Q18 (token similarity 0.87).",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 3 Matrices, ch3_operations (Board 2024 Q18) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q18 (0.87)"
-    },
-    {
-      "stem": "Assertion (A): A line in space cannot be drawn perpendicular to $x$, $y$ and $z$ axes simultaneously. Reason (R): For any line making angles $\\alpha$, $\\beta$, $\\gamma$ with the positive directions of $x$, $y$ and $z$ axes respectively, $\\cos^2 \\alpha + \\cos^2 \\beta + \\cos^2 \\gamma = 1$. Select the correct answer from the codes (A), (B), (C) and (D) as given below.",
-      "options": [
-        "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
-        "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
-        "Assertion (A) is true, but Reason (R) is false.",
-        "Assertion (A) is false, but Reason (R) is true."
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 45,
-      "point_basis": "Final score 67.50 (SETTER 62.50, diversity bonus +5.00). Won the Chapter 11 Section A cell on NCERT ch11_dc (Board 2024 Q20) (past_paper); closest past-paper item Board 2024 Q20 (token similarity 0.88).",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_dc (Board 2024 Q20) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q20 (0.88)"
-    },
-    {
-      "stem": "If $A = \\begin{bmatrix} 1 & 2 & -2 \\\\ -1 & 3 & 0 \\\\ 0 & -2 & 1 \\end{bmatrix}$ and $B^{-1} = \\begin{bmatrix} 3 & -1 & 1 \\\\ -15 & 6 & -5 \\\\ 5 & -2 & 2 \\end{bmatrix}$, then $(AB)^{-1}$ equals:",
-      "options": [
-        "$\\begin{bmatrix} 10 & -49 & 17 \\\\ 7 & -34 & 12 \\\\ 21 & -103 & 36 \\end{bmatrix}$",
-        "$\\begin{bmatrix} 10 & 7 & 21 \\\\ -49 & -34 & -103 \\\\ 17 & 12 & 36 \\end{bmatrix}$",
-        "$\\begin{bmatrix} 10 & 7 & 21 \\\\ 49 & 34 & 103 \\\\ 17 & 12 & 36 \\end{bmatrix}$",
-        "$\\begin{bmatrix} 10 & 7 & 21 \\\\ -49 & -34 & -103 \\\\ 17 & 12 & 35 \\end{bmatrix}$"
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 46,
-      "point_basis": "Final score 65.00 (SETTER 65.00, no diversity bonus). Won the Chapter 3 Section A cell on NCERT ch3_invertible (Board 2023 Q33) (past_paper); absent from all three Board papers.",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 3 Matrices, ch3_invertible (Board 2023 Q33) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "If $\\sqrt{1 - x^2} + \\sqrt{1 - y^2} = a(x - y)$, then $\\frac{dy}{dx}$ equals:",
-      "options": [
-        "$\\sqrt{\\frac{1 - y^2}{1 - x^2}}$",
-        "$\\sqrt{\\frac{1 - x^2}{1 - y^2}}$",
-        "$-\\sqrt{\\frac{1 - y^2}{1 - x^2}}$",
-        "$\\frac{1 - y^2}{1 - x^2}$"
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 47,
-      "point_basis": "Final score 65.00 (SETTER 65.00, no diversity bonus). Won the Chapter 5 Section A cell on NCERT ch5_logdiff (Board 2024 Q27) (past_paper); absent from all three Board papers.",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 5 Continuity and Differentiability, ch5_logdiff (Board 2024 Q27) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "The lines $\\vec{r} = 2\\hat{i} + \\hat{j} - 3\\hat{k} + \\lambda(\\hat{i} + 2\\hat{j} + 5\\hat{k})$ and $\\vec{r} = 3\\hat{i} + 3\\hat{j} - 7\\hat{k} + \\mu(3\\hat{i} - 2\\hat{j} + 5\\hat{k})$ are both perpendicular to a line through $(-1, 2, 7)$. Find the direction ratios of that line.",
-      "options": [
-        "$(10, 5, -4)$",
-        "$(10, -5, -4)$",
-        "$(5, 10, -4)$",
-        "$(10, 5, 4)$"
-      ],
-      "subparts": [],
-      "figure_svg": "",
       "rank": 48,
-      "point_basis": "Final score 65.00 (SETTER 65.00, no diversity bonus). Won the Chapter 11 Section A cell on NCERT ch11_line (SQP 2024-25 Q28(b)) (past_paper); absent from all three Board papers.",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_line (SQP 2024-25 Q28(b)) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "A linear programming problem deals with the optimization of a/an:",
-      "options": [
-        "logarithmic function",
-        "linear function",
-        "quadratic function",
-        "exponential function"
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 49,
-      "point_basis": "Final score 63.50 (SETTER 58.50, diversity bonus +5.00). Won the Chapter 12 Section A cell on NCERT ch12_formulation (Board 2024 Q10) (past_paper); closest past-paper item Board 2024 Q10 (token similarity 0.90).",
-      "provenance": "NCERT Class 12 Mathematics, Chapter 12 Linear Programming, ch12_formulation (Board 2024 Q10) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q10 (0.90)"
+      "point_basis": "Final score 62.75 (SETTER 62.75, N1 cluster +0.25). Won the Chapter 3 Section A cell on NCERT ch3_operations (Board 2024 Q18) (past_paper); closest past-paper item Board 2024 Q18 (token similarity 0.87).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 3 Matrices, ch3_operations (Board 2024 Q18) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q18 (0.87)"
     },
     {
       "stem": "The graph of a trigonometric function is as shown. Which of the following will represent graph of its inverse?",
@@ -149,9 +132,23 @@
       ],
       "subparts": [],
       "figure_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 220' width='560' height='220' fill='none' stroke='#111827' stroke-width='1.5' font-family='sans-serif' font-size='13'><line x1='40' y1='150' x2='520' y2='150' stroke='#111827'/><line x1='280' y1='20' x2='280' y2='200' stroke='#111827'/><text x='525' y='145' fill='#111827' stroke='none'>x</text><text x='285' y='18' fill='#111827' stroke='none'>Y</text><path d='M 80 210 Q 130 210 160 150 Q 200 60 280 60 Q 360 60 400 150 Q 430 210 480 210' stroke='#111827' stroke-width='2'/><text x='150' y='168' fill='#111827' stroke='none'>-pi/2</text><text x='395' y='168' fill='#111827' stroke='none'>pi/2</text><text x='470' y='168' fill='#111827' stroke='none'>pi</text><text x='270' y='55' fill='#111827' stroke='none'>1</text></svg>",
-      "rank": 50,
-      "point_basis": "Final score 62.50 (SETTER 62.50, no diversity bonus). Won the Chapter 2 Section A cell on NCERT ch2_principal (Board 2025 Q18) (past_paper); closest past-paper item Board 2025 Q18 (token similarity 0.92).",
+      "rank": 49,
+      "point_basis": "Final score 62.75 (SETTER 62.75, N1 cluster +0.25). Won the Chapter 2 Section A cell on NCERT ch2_principal (Board 2025 Q18) (past_paper); closest past-paper item Board 2025 Q18 (token similarity 0.92).",
       "provenance": "NCERT Class 12 Mathematics, Chapter 2 Inverse Trigonometric Functions, ch2_principal (Board 2025 Q18) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q18 (0.92)"
+    },
+    {
+      "stem": "A linear programming problem deals with the optimization of a/an:",
+      "options": [
+        "logarithmic function",
+        "linear function",
+        "quadratic function",
+        "exponential function"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 50,
+      "point_basis": "Final score 58.75 (SETTER 58.75, N1 cluster +0.25). Won the Chapter 12 Section A cell on NCERT ch12_formulation (Board 2024 Q10) (past_paper); closest past-paper item Board 2024 Q10 (token similarity 0.90).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 12 Linear Programming, ch12_formulation (Board 2024 Q10) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q10 (0.90)"
     }
   ]
 }

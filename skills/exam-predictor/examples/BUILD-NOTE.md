@@ -1,11 +1,15 @@
 # Demo 2 build note: CBSE Class 12 Mathematics (041), Precedence-Ranked 50 Predicted Questions
 
-Rebuilt 30 November 2026 (Phase 3) with the universal `exam-predictor` skill's own scripts
-(no other skill invoked), through the rewritten SETTER mechanism. This is the second proof demo
-for PR #73: a full run on a second subject, Class 12 Mathematics (CBSE), through the universal skill,
-using real previous year papers found by the RALF loop.
+Rebuilt 1 December 2026 (SETTER v2) with the universal `exam-predictor` skill's own scripts
+(no other skill invoked), through the SETTER v2 mechanism (7 base signals S1-S7 plus the
+frozen N1 cluster-richness tie-breaker at 2.00; the 5.00 diversity bonus is dropped, D and O
+frozen at 0.00). This is the second proof demo for PR #74: a full run on a second subject,
+Class 12 Mathematics (CBSE), through the universal skill, using real previous year papers
+found by the RALF loop. The SETTER v1 numbers (36 pp, 253,736 bytes, SHA
+3d9c87e0ab838bfb4ef473090cc5d1a764fc071fdf78eef0914a7c70f775b779) are superseded; they
+remain in git history.
 
-Demo PDF: 36 pp A4, 253,736 bytes, SHA-256 `3d9c87e0ab838bfb4ef473090cc5d1a764fc071fdf78eef0914a7c70f775b779` (recorded here; the binary is NOT in this repo).
+Demo PDF: 35 pp A4, 247,887 bytes, SHA-256 `6749ed722dd3d6335dd22e247ff3f5998e35c4c85a25e0ffad885d867d8ac80d` (recorded here; the binary is NOT in this repo).
 
 ## Inputs (all real, all recorded)
 
@@ -19,6 +23,14 @@ Demo PDF: 36 pp A4, 253,736 bytes, SHA-256 `3d9c87e0ab838bfb4ef473090cc5d1a764fc
   Part II pp 225-438).
 - Full research log, manifest and sources: `~/workspace/skill-build/maths-demo/`
   (`RESEARCH_LOG.md`, `MANIFEST.md`, `sources/`).
+- Pool minus-sign normalisation (1 Dec 2026, SETTER v2 rebuild): 41 of the
+  171 pool task texts carried U+2013 en dashes where the Board papers print
+  a minus sign (an extraction artefact). They were normalised to hyphen-minus
+  in `setter-inputs/pool_maths.json` (pre-fix copy kept as
+  `pool_maths.json.bak-v2-dashfix`) and the manifest regenerated with the
+  skill's own stage0; the slate, scores, audit, sensitivity, and fuzz are
+  byte-identical to the pre-fix run (verified by diff: only task and
+  sibling_tasks text and the pool input hash changed).
 - Known gaps: NCERT Answers key (Part I book pp 208-224) and Supplementary
   Material are not in the set (merged-book ids return HTTP 404); SQP marking
   schemes were not downloaded; the 2025 Board paper is scanned-image only
@@ -51,7 +63,7 @@ Ch12 {1:2, 3:1}, Ch13 {1:1, 3:1, 4:1}. The 2 AR slots go to Ch11 and Ch5.
 The only blueprint cell short of Board questions is Ch6 tier-3 (need 2,
 Board has 1: 2025 Q26); it is filled by SQP 2024-25 Q27.
 
-## Pool and scoring (SETTER)
+## Pool and scoring (SETTER v2)
 
 171 candidates (114 Board, 54 SQP-only, 3 NCERT), 170 archetypes after one
 similarity merge. The pool was rebuilt for SETTER by `build_maths_pool.py`:
@@ -63,35 +75,40 @@ conservation 0 defects. Monte Carlo 500 seeds, 0 violations.
 Section pattern `cbse` (stage0 `--section-pattern cbse`): Section D is the
 5M long answer and Section E is the 4M case study; the S1 and S2 table D/E
 rows are swapped together, and exam labels put the long answers at Q32-Q35
-and the case studies at Q36-Q38. The previous-mechanism build scored
-80.33 to 57.07; the SETTER build scores 84.00 to 62.50.
+and the case studies at Q36-Q38. N1 cluster richness enters at 2.00; the
+v1 diversity bonus is gone and the final score is min(100.00, setter_score).
+The previous-mechanism build scored 80.33 to 57.07; the SETTER v1 build
+scored 84.00 to 62.50; the SETTER v2 build scores 79.25 to 58.75.
 
 ## Slate
 
-50 records: 38 MAIN, 0 OR, 12 RESERVE. MAIN sections A 20 (18 MCQ + 2 AR),
-B 5, C 6, D 4 long answers, E 3 case studies. Final scores 84.00 to 62.50;
-SETTER scores 79.00 to 58.50. Rank 1 is n08a (area under y = 3x + 2,
-final 84.00); rank 50 is m25q18 (inverse trig graph, final 62.50).
-Reserves: ranks 10 (n02a), 20 (s25q23a), 21 (s25q24), 22 (m23q37),
-23 (m24q36), 24 (m24q37), 25 (m25q29), 26 (m25q30), 27 (m25q36),
-28 (s24q29), 29 (s25q28b), 31 (s24q18). 50 distinct archetypes,
-0 format fallbacks, no blueprint cell short of native candidates.
-Sensitivity: 40 fragile ranks (SETTER scores span only 21.5 points and
-9 records tie at 71.50, so a 0.01 perturbation reorders neighbours).
-15 of the 50 picks overlap the previous-mechanism slate; 35 are new.
-10 picks are format recasts (S3 0.6-0.8): ranks 10, 13, 14, 15 (1M to 3M)
-and ranks 34, 35, 36, 46, 47, 48 (to 1M or 2M). The recast penalty
+50 records: 38 MAIN, 0 OR, 12 RESERVE. MAIN sections A 20 (19 MCQ + 1 AR),
+B 5, C 6, D 4 long answers, E 3 case studies. Final scores 79.25 to 58.75;
+SETTER scores 79.25 to 58.75. Rank 1 is n08a (area under y = 3x + 2,
+final 79.25); rank 50 is m24q10 (MCQ, final 58.75).
+Reserves: ranks 3 (n02a), 6 (s25q23a), 9 (m23q37), 11 (m24q36),
+12 (m24q37), 15 (m25q29), 16 (m25q30), 17 (m25q36), 19 (s24q29),
+20 (s25q28b), 22 (s24q18), 26 (m23q05, the one new reserve).
+50 distinct archetypes, 0 format fallbacks, no blueprint cell short of
+native candidates. Sensitivity: 47 fragile ranks (SETTER scores span only
+20.5 points, so a 0.01 perturbation reorders neighbours).
+45 of the 50 picks are shared with the SETTER v1 slate; 5 are new
+(m23q05, m23q08, s24q26, s25q29b, s25q35) and 5 dropped
+(m23q22, m24q03, m24q16, m24q20, s24q36). Two shared candidates changed
+format: s25q15 was MCQ in v1 and is a 2M short answer in v2 (rank 34),
+s25q24 was a 2M short answer in v1 and is an MCQ in v2 (rank 40).
+15 picks are format recasts (S3 0.6-0.8): ranks 3, 26, 27, 28, 29
+(1M to 3M) and ranks 33-42 (to 1M or 2M). The recast penalty
 (3 points at weight 15) was outweighed by freshness S2 (up to 10 points
 at weight 20); this is the mechanism as designed, not a gate failure.
-Past-paper refs are token-similarity matches at threshold 0.25:
-55 exact against the old appearance years, 14 undercounted, 45 with
-extra weak cross-matches (Board candidates only). The threshold was
-calibrated on physics and does not transfer cleanly to short maths MCQs
-sharing formula vocabulary, and the 2025 OCR garble hides recurrences;
-the threshold was deliberately not changed, because it would break the
-physics backtest reproduction. There is no backtest for this demo:
-no frozen ground truth exists for the 2026 Board paper, so no coverage
-number is claimed.
+Past-paper refs are token-similarity matches at threshold 0.25: the v1
+audit counted 55 exact against the old appearance years, 14 undercounted,
+45 with extra weak cross-matches (Board candidates only). The audit was
+NOT re-run for the v2 slate; the threshold was calibrated on physics and
+does not transfer cleanly to short maths MCQs sharing formula vocabulary,
+and the 2025 OCR garble hides recurrences. There is no backtest for this
+demo: no frozen ground truth exists for the 2026 Board paper, so no
+coverage number is claimed.
 
 ## Skill changes made for this demo
 
@@ -136,6 +153,22 @@ by `cmp`, grep-clean of em and en dashes):
    ("the audit counted Board candidates only") to changelog entry 6,
    a true statement about the refs audit; page 35 now fills 82.8%.
 
+## Defects found and fixed in the 1 Dec 2026 SETTER v2 rebuild
+
+4. SQP extraction error, rank 42 (s25q35): the extraction reads the first
+   line as (x-1)/5 = -y, but the official SQP 2025-26 gives (x-1)/3 = -y,
+   confirmed by two independent sources and by consistency (only 3 makes
+   the lines meet at the verified intersection point (-2, 1, -1)).
+   The stem was authored with the correct denominator 3.
+5. Two shared candidates changed format and were re-authored: s25q15 was
+   MCQ in v1 and is a 2M short answer in v2 (rank 34, stem reworded,
+   options dropped, sibling m23q22 as subpart); s25q24 was a 2M short
+   answer in v1 and is an MCQ in v2 (rank 40, options authored around
+   the verified answer f'(5) = 6). The four new MCQs (ranks 38, 41, 42,
+   45) were all verified numerically in the author script before the
+   options were written. No page-fill or overflow defect in this rebuild:
+   the first v2 build passed the fill gate (flowing 91.0-99.8%).
+
 ## Older defects, still fixed
 
 - Ledger overflow (30 Nov 2026 rebuild): the 14-column ledger at default
@@ -156,39 +189,41 @@ by `cmp`, grep-clean of em and en dashes):
 ## Stems
 
 All 50 stems were re-authored from the Board, SQP and NCERT task texts
-(`author_batches_maths_setter.py`); 15 stems were reused from the old
-batches where the pick overlaps. 2025 stems were verified by visual
-reading of the paper pages (OCR is too garbled to trust). 21 MCQ/AR
-option sets: 16 native MCQ options verbatim from the papers, 5 recast
-MCQ sets authored around numerically verified correct answers, 2 AR sets
-with the standard four options. Two figures are drawn as SVG from the
-paper figures: the cos x graph (rank 50) and the Yoga Venn diagram
-(rank 5). The cos-graph axis labels read "pi/2" and "pi" as literal text;
-the curve itself is correct. Case studies carry their own sub-questions,
-not their sibling tasks (a SETTER-convention deviation, documented in the
-author script); reserve case studies do the same so they are complete
-questions. Where a primary's own sub-demands would otherwise be lost
-(ranks 4 and 26), they are carried in the stem. Rank 19 is the LED case
-part I only (derive P(x) from C(x) and R(x)).
+(`author_batches_maths_setter.py` for v1, `author_batches_maths_setter_v2.py`
+for v2); 45 stems carried over from the v1 batches at their new ranks, 5
+fresh stems authored for the new candidates. 2025 stems were verified by
+visual reading of the paper pages (OCR is too garbled to trust). 21 MCQ/AR
+option sets (20 MCQ + 1 AR): 5 MCQ sets authored around numerically
+verified correct answers (ranks 38, 40, 41, 42, 45); the other MCQ sets
+are the v1 sets, verbatim or authored as recorded in the v1 build note.
+Two figures are drawn as SVG from the paper figures: the cos x graph
+(rank 49, was rank 50) and the Yoga Venn diagram (rank 8, was rank 5).
+The cos-graph axis labels read "pi/2" and "pi" as literal text; the curve
+itself is correct. Case studies carry their own sub-questions, not their
+sibling tasks (a SETTER-convention deviation, documented in the author
+script); reserve case studies do the same so they are complete questions.
+Where a primary's own sub-demands would otherwise be lost (ranks 4 and
+26), they are carried in the stem. Rank 19 is the LED case part I only
+(derive P(x) from C(x) and R(x)).
 
 ## Output
 
-- PDF: 36 pp A4, 253,736 bytes,
-  SHA-256 `3d9c87e0ab838bfb4ef473090cc5d1a764fc071fdf78eef0914a7c70f775b779`
-- HTML: SHA-256 `e4b64ede7d92fceef3b21dd1c1dd283f24e7f4fb1ab8f60e52d2e61b5a0f871b`
+- PDF: 35 pp A4, 247,887 bytes,
+  SHA-256 `6749ed722dd3d6335dd22e247ff3f5998e35c4c85a25e0ffad885d867d8ac80d`
+- HTML: SHA-256 `1cbae93eef56f03d727ecb29be813d958e53aa20077670f3662803d65b742042`
 - Verifier: 17 checks, 0 failed, 0 skipped (the 17th is manifest-setter).
-  327 KaTeX spans (8 display, 322 inline), 0 leaks. 12 fonts embedded
+  325 KaTeX spans (8 display, 320 inline), 0 leaks. 12 fonts embedded
   (Montserrat-Bold, Quicksand, Quicksand-Bold, KaTeX). Page fills flowing
-  81.7-99.8%, final 59.5%.
-- Raster inspection: pages 1, 6, 7, 18, 30, 31, 36 read after the rebuild
-  (title/trust/blueprint, rank 5 Venn case, rank 6 roller-coaster case,
-  ranks 26-27, rank 48, rank 50 cos graph, changelog tail).
+  91.0-99.8%, final 91.6%.
+- Raster inspection: pages 1 and 35 read after the rebuild
+  (title/trust/blueprint, changelog tail).
 
 ## Files in this example
 
-- `examples/demo/manifest50.json` (50 records; the physics `backtest` block
-  that stage0 copies into every manifest meta was stripped from this copy,
-  because it describes the Class 11 Physics backtest, not this demo)
+- `examples/demo/manifest50.json` (50 records; an exact copy of the stage0
+  output. Its meta carries the physics `backtest` block that stage0 copies
+  into every manifest meta, because the block is a module constant, not this
+  demo's backtest: there is no backtest for this demo)
 - `examples/demo/audit50.csv` (50 rows)
 - `examples/demo/sensitivity.json`
 - `examples/demo/changelog50.json` (8 entries)

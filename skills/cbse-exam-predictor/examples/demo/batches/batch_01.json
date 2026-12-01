@@ -14,25 +14,34 @@
   ],
   "questions": [
     {
+      "stem": "Derive the maximum speed of a car on a level road, $v_{max} = \\sqrt{\\mu_s R g}$, from the condition that static friction provides the centripetal force, $\\frac{mv^2}{R} \\le \\mu_s N$, and show that it is independent of the mass of the car.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 1,
+      "point_basis": "Final score 100.00 (SETTER 101.75, N1 cluster +1.75). Reserve rank: top reserve by best-section SETTER score. NCERT 4.10 (derivation); absent from all three past papers; KV bank rank 18.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.10 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
       "stem": "Derive the potential energy of a spring as $V(x) = \\frac{1}{2} k x^2$ and find the work done in stretching it.",
       "options": [],
       "subparts": [
-        "State that the spring force is $F = -kx$, where $k$ is the spring constant, and that the potential energy of a stretched spring is $\\frac{1}{2} k x^2$."
+        "Find the maximum compression of the spring in Example 5.8 when the coefficient of friction is $0.5$, using the work-energy theorem instead of energy conservation."
       ],
       "figure_svg": "",
-      "rank": 1,
-      "point_basis": "Final score 100.00 (SETTER 100.00, diversity bonus +5.00). Won the Unit 5 Section B cell on NCERT 5.9 (derivation); absent from all three past papers; KV bank rank 7.",
+      "rank": 2,
+      "point_basis": "Final score 100.00 (SETTER 101.00, N1 cluster +1.00). Won the Unit 5 Section B cell on NCERT 5.9 (derivation); absent from all three past papers; KV bank rank 7.",
       "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.9 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
     },
     {
       "stem": "Derive the law of conservation of linear momentum for a system of particles when the net external force is zero.",
       "options": [],
       "subparts": [
-        "State the law of conservation of linear momentum: the total momentum of an isolated system of particles is conserved."
+        "State that a body is in mechanical equilibrium when the net external force and the net external torque on it are both zero."
       ],
       "figure_svg": "",
-      "rank": 2,
-      "point_basis": "Final score 100.00 (SETTER 100.00, diversity bonus +5.00). Won the Unit 6 Section B cell on NCERT 6.4 (derivation); absent from all three past papers; KV bank rank 19.",
+      "rank": 3,
+      "point_basis": "Final score 100.00 (SETTER 101.00, N1 cluster +1.00). Won the Unit 6 Section B cell on NCERT 6.4 (derivation); absent from all three past papers; KV bank rank 19.",
       "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.4 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
     },
     {
@@ -43,9 +52,23 @@
         "State and prove the work-energy theorem for a variable force."
       ],
       "figure_svg": "",
-      "rank": 3,
-      "point_basis": "Final score 100.00 (SETTER 99.50, diversity bonus +5.00). Won the Unit 5 Section C cell on NCERT 5.6 (derivation); closest past-paper item Paper 3 Q27 (token similarity 0.36); KV bank rank 9.",
+      "rank": 4,
+      "point_basis": "Final score 100.00 (SETTER 100.75, N1 cluster +1.25). Won the Unit 5 Section C cell on NCERT 5.6 (derivation); closest past-paper item Paper 3 Q27 (token similarity 0.36); KV bank rank 9.",
       "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.6 | [3 Marks] | derivation | Closest past-paper item by token similarity: Paper 3 Q27 (0.36)"
+    },
+    {
+      "stem": "Which of the following statements about the acceleration due to gravity at the Earth's surface is correct?",
+      "options": [
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ and all bodies fall with the same acceleration in the absence of air resistance.",
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ and heavier bodies fall faster than lighter bodies even in the absence of air resistance.",
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ at the equator only, and bodies fall with the same acceleration only in air.",
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ and the acceleration of a falling body depends on its mass."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 5,
+      "point_basis": "Final score 100.00 (SETTER 100.50, N1 cluster +1.50). Won the Unit 7 Section A cell on NCERT 7.5 (text_fact); absent from all three past papers; KV bank rank 4.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.5 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
     },
     {
       "stem": "Which of the following statements about the conservation of momentum is correct?",
@@ -57,9 +80,37 @@
       ],
       "subparts": [],
       "figure_svg": "",
-      "rank": 4,
-      "point_basis": "Final score 100.00 (SETTER 99.00, diversity bonus +5.00). Won the Unit 4 Section A cell on NCERT 4.7 (text_fact); absent from all three past papers; KV bank rank 19.",
+      "rank": 6,
+      "point_basis": "Final score 100.00 (SETTER 100.25, N1 cluster +1.25). Won the Unit 4 Section A cell on NCERT 4.7 (text_fact); absent from all three past papers; KV bank rank 19.",
       "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.7 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following statements about the law of conservation of linear momentum is correct?",
+      "options": [
+        "The total momentum of an isolated system is conserved only when the collision is elastic.",
+        "The total momentum of an isolated system of particles is conserved, whether the collision is elastic or inelastic.",
+        "The total momentum of a system increases whenever the colliding bodies stick together after impact.",
+        "Momentum is conserved only when no external force acts and the bodies move with the same velocity after impact."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 7,
+      "point_basis": "Final score 100.00 (SETTER 100.00, N1 cluster +1.00). Won the Unit 6 Section A cell on NCERT 6.4 (text_fact); absent from all three past papers; KV bank rank 19.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.4 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "How does the acceleration due to gravity vary with height above the Earth's surface?",
+      "options": [
+        "It increases with height as the square of the distance from the centre.",
+        "It decreases with height as the inverse square of the distance from the centre.",
+        "It stays constant with height up to the top of the atmosphere.",
+        "It decreases with height linearly with the distance from the centre."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 8,
+      "point_basis": "Final score 100.00 (SETTER 100.00, N1 cluster +1.00). Won the Unit 7 Section A cell on NCERT 7.7 (text_fact); absent from all three past papers; KV bank rank 4.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.7 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
     },
     {
       "stem": "The elastic potential energy stored per unit volume of a stretched wire is:",
@@ -71,71 +122,18 @@
       ],
       "subparts": [],
       "figure_svg": "",
-      "rank": 5,
-      "point_basis": "Final score 100.00 (SETTER 99.00, diversity bonus +5.00). Won the Unit 8 Section A cell on NCERT 8.5.5 (text_fact); absent from all three past papers; KV bank rank 14.",
+      "rank": 9,
+      "point_basis": "Final score 99.50 (SETTER 99.50, N1 cluster +0.50). Won the Unit 8 Section A cell on NCERT 8.5.5 (text_fact); absent from all three past papers; KV bank rank 14.",
       "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.5.5 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
     },
     {
-      "stem": "Derive the work done by a constant force as $W = \\mathbf{F} \\cdot \\mathbf{d} = F d \\cos \\theta$ and explain when work is positive, negative or zero.",
+      "stem": "Find the recoil speed of a gun of mass $100\\ \\mathrm{kg}$ when a shell of mass $0.020\\ \\mathrm{kg}$ is fired with a muzzle speed of $80\\ \\mathrm{m\\,s^{-1}}$.",
       "options": [],
-      "subparts": [
-        "Statement 1: Force of friction is a conservative force. Statement 2: Work done against friction is not zero when the initial and final points are the same. State, with reasons, whether each statement is true or false."
-      ],
-      "figure_svg": "",
-      "rank": 6,
-      "point_basis": "Final score 100.00 (SETTER 98.00, diversity bonus +5.00). Won the Unit 5 Section B cell on NCERT 5.3 (derivation); absent from all three past papers; KV bank rank 85.",
-      "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.3 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "State whether the escape speed of a body from the Earth depends on (i) the mass of the body, (ii) the location of projection, (iii) the direction of projection, and (iv) the height of the launch location. Give reasons.",
-      "options": [],
-      "subparts": [
-        "Derive the escape speed of a body from the Earth as $v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}$ and evaluate it as $11.2\\ \\mathrm{km\\,s^{-1}}$."
-      ],
-      "figure_svg": "",
-      "rank": 7,
-      "point_basis": "Final score 100.00 (SETTER 98.00, diversity bonus +5.00). Won the Unit 7 Section B cell on NCERT 7.7 (exercise); absent from all three past papers; KV bank rank 56.",
-      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.7 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "Assertion (A): A particle thrown up has zero velocity at its uppermost point but non-zero acceleration at that instant. Reason (R): The acceleration at that instant continues to be the acceleration due to gravity.",
-      "options": [
-        "Both A and R are true and R is the correct explanation of A.",
-        "Both A and R are true but R is not the correct explanation of A.",
-        "A is true but R is false.",
-        "A is false but R is true."
-      ],
       "subparts": [],
-      "figure_svg": "",
-      "rank": 8,
-      "point_basis": "Final score 100.00 (SETTER 98.00, diversity bonus +5.00). Won the Unit 2 Section A cell on NCERT Points to Ponder 4 / AR pair (text_fact); absent from all three past papers; KV bank rank 44.",
-      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, Points to Ponder 4 / AR pair | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "Assertion (A): A ball thrown upward has zero velocity at its maximum height but its acceleration is not zero. Reason (R): The force on the ball continues to be its weight $mg$ and the acceleration is $g$.",
-      "options": [
-        "Both A and R are true and R is the correct explanation of A.",
-        "Both A and R are true but R is not the correct explanation of A.",
-        "A is true but R is false.",
-        "A is false but R is true."
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 9,
-      "point_basis": "Final score 100.00 (SETTER 98.00, diversity bonus +5.00). Won the Unit 4 Section A cell on NCERT Points to Ponder 2 / AR pair (text_fact); absent from all three past papers; KV bank rank 44.",
-      "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, Points to Ponder 2 / AR pair | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "A stone of mass $0.25\\ \\mathrm{kg}$ tied to the end of a string is whirled in a circle of radius $1.5\\ \\mathrm{m}$ at $40\\ \\mathrm{rev/min}$ in a horizontal plane. Find the tension in the string, and the maximum speed with which the stone can be whirled if the string can withstand a maximum tension of $200\\ \\mathrm{N}$.",
-      "options": [],
-      "subparts": [
-        "A particle of mass $m$ moves in a circle with speed $v$ on a smooth horizontal table, tied by a string of length $l$ to a peg. Choose the correct alternative for the net force on the particle, directed towards the centre: (i) $T$ (ii) $T - \\frac{mv^2}{l}$ (iii) $T + \\frac{mv^2}{l}$ (iv) $0$, where $T$ is the tension in the string.",
-        "Explain why a force is needed to change the direction of momentum even when its magnitude is constant, for a stone rotated in a horizontal circle by a string."
-      ],
       "figure_svg": "",
       "rank": 10,
-      "point_basis": "Final score 100.00 (SETTER 97.50, diversity bonus +5.00). Won the Unit 4 Section C cell on NCERT 4.21 (exercise); closest past-paper item Paper 3 Q18 (token similarity 0.27); KV bank rank 57.",
-      "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.21 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 3 Q18 (0.27)"
+      "point_basis": "Final score 99.25 (SETTER 99.25, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT 4.19 (exercise); absent from all three past papers; KV bank rank 46.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.19 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
     }
   ]
 }

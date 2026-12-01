@@ -1,14 +1,14 @@
 {
   "meta": {
     "backtest": {
-      "calibration": "The backtest number is an upper bound, not a guarantee for a future paper, because the signal weights were tuned on this paper.",
-      "ceiling": "32/41 = 78.0%",
-      "global_primaries_and_siblings": "11/41 = 26.8%",
-      "global_primaries_only": "9/41 = 22.0%",
+      "calibration": "The backtest number is an upper bound, not a guarantee for a future paper, because the signals and weights were selected using this paper. A future paper set by a different teacher, or the same teacher with different emphasis, will score lower.",
+      "ceiling": "32/41 = 78.0% (v1 pool); 39/41 = 95.1% (widened pool, extended truth)",
+      "global_primaries_and_siblings": "12/41 = 29.3%",
+      "global_primaries_only": "11/41 = 26.8%",
       "marks_global": "26/97 = 26.8%",
       "paper": "CBSE Class 11 Physics Half-Yearly 2026-27, actual paper 30 Nov 2026",
-      "per_section": "5/41 = 12.2%",
-      "target_50_percent": "not reached"
+      "per_section": "6/41 = 14.6% (v1 pool, 624 items); 4/41 = 9.8% (widened pool, 698 items)",
+      "target_75_percent": "not reached"
     },
     "blueprint": {
       "1": {
@@ -197,11 +197,26 @@
       "total_slots": 41
     },
     "class": "11",
-    "diversity_bonus": 5.0,
     "exam": "Half-Yearly 2026-27, PM SHRI KV Gole Market",
+    "frozen_diversity_D": 0.0,
+    "frozen_or_complement_O": 0.0,
+    "frozen_signals": [
+      [
+        "N1",
+        2.0
+      ]
+    ],
     "honest_statement": "This is a precedence prediction, not a guarantee. What was verified to 100% is: 100% of blueprint slots covered, 100% of scores recomputed and conserved, 100% of stems checked against sources, 100% of classifications double-checked. No method can guarantee that all 50 stems will appear verbatim on the private exam paper.",
-    "input_sha256": {},
+    "input_sha256": {
+      "CBSE_Class_11_Physics_KV_Gole_Market_Nov26_Predicted_Master_Question_Bank.txt": "fef90d326227bf9320b3975b3546f1e1fecb5b7680eba4fff6c040f77826f558",
+      "Paper-1-Corrected.txt": "36ca716692115baab4c8c0864d33aff868a56693a755ec0d76da377cbc2658bd",
+      "Paper-2-Corrected.txt": "6a4015457f53022a8989ae4558e5816314c40df9b135f6487bee75e2212ce2e9",
+      "Paper-3-Corrected.txt": "01a8fd47f3032ccffe065069112cddad465fcb8754c2bb0eef8cec71a8d8df27",
+      "blueprint_setter.json": "6f3eec3280dc7070b4e21d1c8fcc25f9865ee2741b502760f3220b53d3415185",
+      "pool.json": "c699f34177078c475eed5926daf5263992d14f7b1f446adbb9b386c63e1be6be"
+    },
     "mechanism": "SETTER",
+    "mechanism_version": "v2",
     "min_ranked": 50,
     "recast": {
       "1M_AR": {
@@ -369,6 +384,79 @@
   },
   "records": [
     {
+      "archetype_id": "N4-DER-005",
+      "cand_idx": 224,
+      "candidate_id": "N4-DER-005",
+      "chapter": 4,
+      "classification": {
+        "archetype_id": "N4-DER-005",
+        "chapter": 4,
+        "chapter_title": "Laws of Motion",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M",
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "4.10",
+        "section_key": "4.10",
+        "source": "derivation",
+        "task_type": "derivation"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-01",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 100.0,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M",
+        "3M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.75,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 10.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 1,
+      "ref": "4.10",
+      "s_values": {
+        "N1": 0.875,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 1.0,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 101.75,
+      "setter_score": 101.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "derivation",
+      "target_m": 2,
+      "task": "Derive the maximum speed of a car on a level road v_max = sqrt(mu_s R g) from the condition that static friction provides the centripetal force, m v^2 / R <= mu_s N, and show it is independent of the mass of the car",
+      "task_type": "derivation",
+      "topic": "4.10",
+      "unit": 4,
+      "unit_title": "Laws of Motion",
+      "unrounded_setter": 101.75
+    },
+    {
       "archetype_id": "N5-DER-007",
       "cand_idx": 315,
       "candidate_id": "N5-DER-007",
@@ -390,7 +478,6 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q18",
       "exam_section": "B",
       "fact_kind": "not_applicable",
@@ -403,9 +490,10 @@
       ],
       "marks": 2,
       "paired_main_cand_idx": null,
-      "paired_rank": 6,
+      "paired_rank": 11,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.0,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -414,9 +502,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 1,
+      "precedence_rank": 2,
       "ref": "5.9",
       "s_values": {
+        "N1": 0.5,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -426,13 +515,13 @@
         "S7": 1.0
       },
       "section": "B",
-      "selection_score": 105.0,
-      "setter_score": 100.0,
+      "selection_score": 101.0,
+      "setter_score": 101.0,
       "sibling_ids": [
-        "N5-TEXT-011"
+        "N5-SOLVED-009"
       ],
       "sibling_tasks": [
-        "State that the spring force is F = -k x, where k is the spring constant, and that the potential energy of a stretched spring is (1/2) k x^2."
+        "Find the maximum compression of the spring in Example 5.8 when the coefficient of friction is 0.5, using the work-energy theorem instead of energy conservation."
       ],
       "slot_role": "MAIN",
       "source": "derivation",
@@ -442,7 +531,7 @@
       "topic": "5.9",
       "unit": 5,
       "unit_title": "Work, Energy and Power",
-      "unrounded_setter": 100.0
+      "unrounded_setter": 101.0
     },
     {
       "archetype_id": "N6-DER-003",
@@ -466,7 +555,6 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q19",
       "exam_section": "B",
       "fact_kind": "not_applicable",
@@ -482,6 +570,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.0,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -490,9 +579,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 2,
+      "precedence_rank": 3,
       "ref": "6.4",
       "s_values": {
+        "N1": 0.5,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -502,13 +592,13 @@
         "S7": 1.0
       },
       "section": "B",
-      "selection_score": 105.0,
-      "setter_score": 100.0,
+      "selection_score": 101.0,
+      "setter_score": 101.0,
       "sibling_ids": [
-        "N6-TEXT-006"
+        "N6-TEXT-011"
       ],
       "sibling_tasks": [
-        "State the law of conservation of linear momentum: the total momentum of an isolated system of particles is conserved."
+        "State that a body is in mechanical equilibrium when the net external force and the net external torque on it are both zero."
       ],
       "slot_role": "MAIN",
       "source": "derivation",
@@ -518,7 +608,7 @@
       "topic": "6.4",
       "unit": 6,
       "unit_title": "System of Particles and Rotational Motion",
-      "unrounded_setter": 100.0
+      "unrounded_setter": 101.0
     },
     {
       "archetype_id": "N5-DER-004",
@@ -548,7 +638,6 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q25",
       "exam_section": "C",
       "fact_kind": "not_applicable",
@@ -570,6 +659,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 1.25,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -578,9 +668,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 3,
+      "precedence_rank": 4,
       "ref": "5.6",
       "s_values": {
+        "N1": 0.625,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -590,8 +681,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 104.5,
-      "setter_score": 99.5,
+      "selection_score": 100.75,
+      "setter_score": 100.75,
       "sibling_ids": [
         "N5-EX-002",
         "P3-Q27"
@@ -608,7 +699,78 @@
       "topic": "5.6",
       "unit": 5,
       "unit_title": "Work, Energy and Power",
-      "unrounded_setter": 99.5
+      "unrounded_setter": 100.75
+    },
+    {
+      "archetype_id": "N7-TEXT-009",
+      "cand_idx": 458,
+      "candidate_id": "N7-TEXT-009",
+      "chapter": 7,
+      "classification": {
+        "archetype_id": "N7-TEXT-009",
+        "chapter": 7,
+        "chapter_title": "Gravitation",
+        "completeness": "complete",
+        "fact_kind": "property",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [],
+        "ref": "7.5",
+        "section_key": "7.5",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q08",
+      "exam_section": "A",
+      "fact_kind": "property",
+      "final_score": 100.0,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.5,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 10.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 5,
+      "ref": "7.5",
+      "s_values": {
+        "N1": 0.75,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 1.0,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 100.5,
+      "setter_score": 100.5,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State that the acceleration due to gravity at the Earth's surface is g = 9.8 m s-2 and that all bodies fall with the same acceleration in the absence of air resistance.",
+      "task_type": "definition",
+      "topic": "7.5",
+      "unit": 7,
+      "unit_title": "Gravitation",
+      "unrounded_setter": 100.5
     },
     {
       "archetype_id": "N4-TEXT-019",
@@ -632,8 +794,7 @@
         "task_type": "definition"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q05",
+      "exam_q_label": "Q03",
       "exam_section": "A",
       "fact_kind": "law",
       "final_score": 100.0,
@@ -648,6 +809,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.25,
         "S1": 30.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -656,9 +818,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 4,
+      "precedence_rank": 6,
       "ref": "4.7",
       "s_values": {
+        "N1": 0.625,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -668,8 +831,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 104.0,
-      "setter_score": 99.0,
+      "selection_score": 100.25,
+      "setter_score": 100.25,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -680,7 +843,153 @@
       "topic": "4.7",
       "unit": 4,
       "unit_title": "Laws of Motion",
-      "unrounded_setter": 99.0
+      "unrounded_setter": 100.25
+    },
+    {
+      "archetype_id": "N6-TEXT-006",
+      "cand_idx": 389,
+      "candidate_id": "N6-TEXT-006",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "N6-TEXT-006",
+        "chapter": 6,
+        "chapter_title": "System of Particles and Rotational Motion",
+        "completeness": "complete",
+        "fact_kind": "law",
+        "format_fit": [
+          "1M_MCQ",
+          "1M_AR"
+        ],
+        "paper_refs": [],
+        "ref": "6.4",
+        "section_key": "6.4",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q06",
+      "exam_section": "A",
+      "fact_kind": "law",
+      "final_score": 100.0,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "1M_AR"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.0,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 10.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 7,
+      "ref": "6.4",
+      "s_values": {
+        "N1": 0.5,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 1.0,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 100.0,
+      "setter_score": 100.0,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State the law of conservation of linear momentum: the total momentum of an isolated system of particles is conserved.",
+      "task_type": "definition",
+      "topic": "6.4",
+      "unit": 6,
+      "unit_title": "System of Particles and Rotational Motion",
+      "unrounded_setter": 100.0
+    },
+    {
+      "archetype_id": "N7-TEXT-012",
+      "cand_idx": 461,
+      "candidate_id": "N7-TEXT-012",
+      "chapter": 7,
+      "classification": {
+        "archetype_id": "N7-TEXT-012",
+        "chapter": 7,
+        "chapter_title": "Gravitation",
+        "completeness": "complete",
+        "fact_kind": "limiting_value",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "7.7",
+        "section_key": "7.7",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q09",
+      "exam_section": "A",
+      "fact_kind": "limiting_value",
+      "final_score": 100.0,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.0,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 10.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 8,
+      "ref": "7.7",
+      "s_values": {
+        "N1": 0.5,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 1.0,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 100.0,
+      "setter_score": 100.0,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State that the acceleration due to gravity decreases with height above the Earth's surface as the inverse square of the distance from the centre.",
+      "task_type": "definition",
+      "topic": "7.7",
+      "unit": 7,
+      "unit_title": "Gravitation",
+      "unrounded_setter": 100.0
     },
     {
       "archetype_id": "N8-DER-006",
@@ -704,11 +1013,10 @@
         "task_type": "definition"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q13",
+      "exam_q_label": "Q11",
       "exam_section": "A",
       "fact_kind": "property",
-      "final_score": 100.0,
+      "final_score": 99.5,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -720,6 +1028,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 0.5,
         "S1": 30.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -728,9 +1037,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 5,
+      "precedence_rank": 9,
       "ref": "8.5.5",
       "s_values": {
+        "N1": 0.25,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -740,8 +1050,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 104.0,
-      "setter_score": 99.0,
+      "selection_score": 99.5,
+      "setter_score": 99.5,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -752,7 +1062,78 @@
       "topic": "8.5.5",
       "unit": 8,
       "unit_title": "Mechanical Properties of Solids",
-      "unrounded_setter": 99.0
+      "unrounded_setter": 99.5
+    },
+    {
+      "archetype_id": "N4-EX-019",
+      "cand_idx": 215,
+      "candidate_id": "N4-EX-019",
+      "chapter": 4,
+      "classification": {
+        "archetype_id": "N4-EX-019",
+        "chapter": 4,
+        "chapter_title": "Laws of Motion",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "4.19",
+        "section_key": "4.19",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-10",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 99.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 9.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 10,
+      "ref": "4.19",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.9,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 99.25,
+      "setter_score": 99.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "exercise",
+      "target_m": 2,
+      "task": "Find the recoil speed of a gun of mass 100 kg when a shell of mass 0.020 kg is fired with a muzzle speed of 80 m s-1",
+      "task_type": "numerical",
+      "topic": "4.19",
+      "unit": 4,
+      "unit_title": "Laws of Motion",
+      "unrounded_setter": 99.25
     },
     {
       "archetype_id": "N5-DER-001",
@@ -776,11 +1157,10 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q18 (OR)",
       "exam_section": "B",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 99.25,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -789,9 +1169,10 @@
       ],
       "marks": 2,
       "paired_main_cand_idx": 315,
-      "paired_rank": 1,
+      "paired_rank": 2,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.25,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -800,9 +1181,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 6,
+      "precedence_rank": 11,
       "ref": "5.3",
       "s_values": {
+        "N1": 0.625,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -812,8 +1194,8 @@
         "S7": 1.0
       },
       "section": "B",
-      "selection_score": 103.0,
-      "setter_score": 98.0,
+      "selection_score": 99.25,
+      "setter_score": 99.25,
       "sibling_ids": [
         "P3-Q14"
       ],
@@ -828,7 +1210,222 @@
       "topic": "5.3",
       "unit": 5,
       "unit_title": "Work, Energy and Power",
-      "unrounded_setter": 98.0
+      "unrounded_setter": 99.25
+    },
+    {
+      "archetype_id": "N6-DER-001",
+      "cand_idx": 372,
+      "candidate_id": "N6-DER-001",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "N6-DER-001",
+        "chapter": 6,
+        "chapter_title": "System of Particles and Rotational Motion",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M",
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "6.2",
+        "section_key": "6.2",
+        "source": "derivation",
+        "task_type": "derivation"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-12",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 99.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M",
+        "3M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 8.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 12,
+      "ref": "6.2",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.8,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 99.25,
+      "setter_score": 99.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "derivation",
+      "target_m": 2,
+      "task": "Derive the position of the centre of mass of a system of particles as R = (m1 r1 + m2 r2 + ...)/(m1 + m2 + ...).",
+      "task_type": "derivation",
+      "topic": "6.2",
+      "unit": 6,
+      "unit_title": "System of Particles and Rotational Motion",
+      "unrounded_setter": 99.25
+    },
+    {
+      "archetype_id": "N2-TEXT-015",
+      "cand_idx": 92,
+      "candidate_id": "N2-TEXT-015",
+      "chapter": 2,
+      "classification": {
+        "archetype_id": "N2-TEXT-015",
+        "chapter": 2,
+        "chapter_title": "Motion in a Straight Line",
+        "completeness": "complete",
+        "fact_kind": "limiting_value",
+        "format_fit": [
+          "1M_AR"
+        ],
+        "paper_refs": [],
+        "ref": "Points to Ponder 4 / AR pair",
+        "section_key": "Points",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q14",
+      "exam_section": "A",
+      "fact_kind": "limiting_value",
+      "final_score": 99.25,
+      "format": "Assertion-Reason",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_AR"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 9.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 13,
+      "ref": "Points to Ponder 4 / AR pair",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.9,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 99.25,
+      "setter_score": 99.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "Assertion: A particle thrown up has zero velocity at its uppermost point but non-zero acceleration at that instant. Reason: The acceleration at that instant continues to be the acceleration due to gravity",
+      "task_type": "definition",
+      "topic": "Points to Ponder 4 / AR pair",
+      "unit": 2,
+      "unit_title": "Motion in a Straight Line",
+      "unrounded_setter": 99.25
+    },
+    {
+      "archetype_id": "N2-TEXT-018",
+      "cand_idx": 95,
+      "candidate_id": "N2-TEXT-018",
+      "chapter": 2,
+      "classification": {
+        "archetype_id": "N2-TEXT-018",
+        "chapter": 2,
+        "chapter_title": "Motion in a Straight Line",
+        "completeness": "complete",
+        "fact_kind": "constant",
+        "format_fit": [
+          "1M_AR"
+        ],
+        "paper_refs": [],
+        "ref": "Points to Ponder 6 / AR pair",
+        "section_key": "Points",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q15",
+      "exam_section": "A",
+      "fact_kind": "constant",
+      "final_score": 99.25,
+      "format": "Assertion-Reason",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_AR"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 9.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 14,
+      "ref": "Points to Ponder 6 / AR pair",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.9,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 99.25,
+      "setter_score": 99.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "Assertion: The kinematic equations of motion are true only when acceleration is constant in magnitude and direction. Reason: The definitions of instantaneous velocity and acceleration are exact and always correct, while the kinematic equations hold only for constant acceleration",
+      "task_type": "definition",
+      "topic": "Points to Ponder 6 / AR pair",
+      "unit": 2,
+      "unit_title": "Motion in a Straight Line",
+      "unrounded_setter": 99.25
     },
     {
       "archetype_id": "N7-EX-007",
@@ -852,11 +1449,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q20",
       "exam_section": "B",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 99.0,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -865,9 +1461,10 @@
       ],
       "marks": 2,
       "paired_main_cand_idx": null,
-      "paired_rank": 20,
+      "paired_rank": 32,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.0,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -876,9 +1473,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 7,
+      "precedence_rank": 15,
       "ref": "7.7",
       "s_values": {
+        "N1": 0.5,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -888,8 +1486,8 @@
         "S7": 1.0
       },
       "section": "B",
-      "selection_score": 103.0,
-      "setter_score": 98.0,
+      "selection_score": 99.0,
+      "setter_score": 99.0,
       "sibling_ids": [
         "N7-DER-007"
       ],
@@ -904,77 +1502,7 @@
       "topic": "7.7",
       "unit": 7,
       "unit_title": "Gravitation",
-      "unrounded_setter": 98.0
-    },
-    {
-      "archetype_id": "N2-TEXT-015",
-      "cand_idx": 92,
-      "candidate_id": "N2-TEXT-015",
-      "chapter": 2,
-      "classification": {
-        "archetype_id": "N2-TEXT-015",
-        "chapter": 2,
-        "chapter_title": "Motion in a Straight Line",
-        "completeness": "complete",
-        "fact_kind": "limiting_value",
-        "format_fit": [
-          "1M_AR"
-        ],
-        "paper_refs": [],
-        "ref": "Points to Ponder 4 / AR pair",
-        "section_key": "Points",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q15",
-      "exam_section": "A",
-      "fact_kind": "limiting_value",
-      "final_score": 100.0,
-      "format": "Assertion-Reason",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_AR"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 9.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 8,
-      "ref": "Points to Ponder 4 / AR pair",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.9,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 103.0,
-      "setter_score": 98.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "Assertion: A particle thrown up has zero velocity at its uppermost point but non-zero acceleration at that instant. Reason: The acceleration at that instant continues to be the acceleration due to gravity",
-      "task_type": "definition",
-      "topic": "Points to Ponder 4 / AR pair",
-      "unit": 2,
-      "unit_title": "Motion in a Straight Line",
-      "unrounded_setter": 98.0
+      "unrounded_setter": 99.0
     },
     {
       "archetype_id": "N4-TEXT-030",
@@ -997,11 +1525,10 @@
         "task_type": "definition"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q16",
       "exam_section": "A",
       "fact_kind": "limiting_value",
-      "final_score": 100.0,
+      "final_score": 99.0,
       "format": "Assertion-Reason",
       "format_fallback": false,
       "format_fit": [
@@ -1012,6 +1539,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.0,
         "S1": 30.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1020,9 +1548,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 9,
+      "precedence_rank": 16,
       "ref": "Points to Ponder 2 / AR pair",
       "s_values": {
+        "N1": 0.5,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -1032,8 +1561,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 103.0,
-      "setter_score": 98.0,
+      "selection_score": 99.0,
+      "setter_score": 99.0,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -1044,6 +1573,1048 @@
       "topic": "Points to Ponder 2 / AR pair",
       "unit": 4,
       "unit_title": "Laws of Motion",
+      "unrounded_setter": 99.0
+    },
+    {
+      "archetype_id": "N5-TEXT-011",
+      "cand_idx": 327,
+      "candidate_id": "N5-TEXT-011",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "N5-TEXT-011",
+        "chapter": 5,
+        "chapter_title": "Work, Energy and Power",
+        "completeness": "complete",
+        "fact_kind": "constant",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "5.9",
+        "section_key": "5.9",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q04",
+      "exam_section": "A",
+      "fact_kind": "constant",
+      "final_score": 99.0,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.0,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 9.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 17,
+      "ref": "5.9",
+      "s_values": {
+        "N1": 0.5,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.9,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 99.0,
+      "setter_score": 99.0,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State that the spring force is F = -k x, where k is the spring constant, and that the potential energy of a stretched spring is (1/2) k x^2.",
+      "task_type": "definition",
+      "topic": "5.9",
+      "unit": 5,
+      "unit_title": "Work, Energy and Power",
+      "unrounded_setter": 99.0
+    },
+    {
+      "archetype_id": "N6-DER-012",
+      "cand_idx": 383,
+      "candidate_id": "N6-DER-012",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "N6-DER-012",
+        "chapter": 6,
+        "chapter_title": "System of Particles and Rotational Motion",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M",
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "6.9",
+        "section_key": "6.9",
+        "source": "derivation",
+        "task_type": "derivation"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-18",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M",
+        "3M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.75,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 18,
+      "ref": "6.9",
+      "s_values": {
+        "N1": 0.875,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.75,
+      "setter_score": 98.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "derivation",
+      "target_m": 2,
+      "task": "Derive the moment of inertia of a thin ring of radius R and mass M rotating in its own plane about its centre as I = M R^2, and show from Table 6.1 that every listed moment of inertia can be written as I = M k^2 where k is the radius of gyration.",
+      "task_type": "derivation",
+      "topic": "6.9",
+      "unit": 6,
+      "unit_title": "System of Particles and Rotational Motion",
+      "unrounded_setter": 98.75
+    },
+    {
+      "archetype_id": "N5-TEXT-007",
+      "cand_idx": 323,
+      "candidate_id": "N5-TEXT-007",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "N5-TEXT-007",
+        "chapter": 5,
+        "chapter_title": "Work, Energy and Power",
+        "completeness": "complete",
+        "fact_kind": "limiting_value",
+        "format_fit": [
+          "1M_MCQ",
+          "1M_AR",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "5.7",
+        "section_key": "5.7",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q05",
+      "exam_section": "A",
+      "fact_kind": "limiting_value",
+      "final_score": 98.75,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "1M_AR",
+        "2M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.75,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 8.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 19,
+      "ref": "5.7",
+      "s_values": {
+        "N1": 0.875,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.8,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 98.75,
+      "setter_score": 98.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State that a conservative force is one for which the work done over a closed path is zero and the work done is independent of the path, giving gravity and spring force as examples.",
+      "task_type": "definition",
+      "topic": "5.7",
+      "unit": 5,
+      "unit_title": "Work, Energy and Power",
+      "unrounded_setter": 98.75
+    },
+    {
+      "archetype_id": "N4-EX-003",
+      "cand_idx": 199,
+      "candidate_id": "N4-EX-003",
+      "chapter": 4,
+      "classification": {
+        "archetype_id": "N4-EX-003",
+        "chapter": 4,
+        "chapter_title": "Laws of Motion",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "4.3",
+        "section_key": "4.3",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-20",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.5,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.5,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 20,
+      "ref": "4.3",
+      "s_values": {
+        "N1": 0.75,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.5,
+      "setter_score": 98.5,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "exercise",
+      "target_m": 2,
+      "task": "Give the magnitude and direction of the net force on a stone of mass 0.1 kg (a) just after it is dropped from the window of a stationary train (b) just after it is dropped from a train running at constant velocity 36 km/h (c) just after it is dropped from a train accelerating at 1 m s-2 (d) lying on the floor of a train accelerating at 1 m s-2, the stone being at rest relative to the train, neglecting air resistance throughout",
+      "task_type": "numerical",
+      "topic": "4.3",
+      "unit": 4,
+      "unit_title": "Laws of Motion",
+      "unrounded_setter": 98.5
+    },
+    {
+      "archetype_id": "N5-DER-003",
+      "cand_idx": 311,
+      "candidate_id": "N5-DER-003",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "N5-DER-003",
+        "chapter": 5,
+        "chapter_title": "Work, Energy and Power",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M",
+          "5M_LA"
+        ],
+        "paper_refs": [
+          [
+            3,
+            27,
+            0.25
+          ]
+        ],
+        "ref": "5.5",
+        "section_key": "5.5",
+        "source": "derivation",
+        "task_type": "derivation"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-21",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 98.5,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M",
+        "5M_LA"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          3,
+          27,
+          0.25
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 1.0,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 8.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 21,
+      "ref": "5.5",
+      "s_values": {
+        "N1": 0.5,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.8,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 98.5,
+      "setter_score": 98.5,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "derivation",
+      "target_m": 3,
+      "task": "Derive the work done by a variable force as the area under the force-displacement graph, W = integral of F dx from xi to xf.",
+      "task_type": "derivation",
+      "topic": "5.5",
+      "unit": 5,
+      "unit_title": "Work, Energy and Power",
+      "unrounded_setter": 98.5
+    },
+    {
+      "archetype_id": "N4-EX-006",
+      "cand_idx": 202,
+      "candidate_id": "N4-EX-006",
+      "chapter": 4,
+      "classification": {
+        "archetype_id": "N4-EX-006",
+        "chapter": 4,
+        "chapter_title": "Laws of Motion",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "4.6",
+        "section_key": "4.6",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-22",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 22,
+      "ref": "4.6",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.25,
+      "setter_score": 98.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "exercise",
+      "target_m": 2,
+      "task": "Find the magnitude and direction of a constant force acting on a body of mass 3.0 kg that changes its speed from 2.0 m s-1 to 3.5 m s-1 in 25 s, the direction of motion remaining unchanged",
+      "task_type": "numerical",
+      "topic": "4.6",
+      "unit": 4,
+      "unit_title": "Laws of Motion",
+      "unrounded_setter": 98.25
+    },
+    {
+      "archetype_id": "N5-EX-006",
+      "cand_idx": 291,
+      "candidate_id": "N5-EX-006",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "N5-EX-006",
+        "chapter": 5,
+        "chapter_title": "Work, Energy and Power",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "5.6",
+        "section_key": "5.6",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-23",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 23,
+      "ref": "5.6",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.25,
+      "setter_score": 98.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "exercise",
+      "target_m": 2,
+      "task": "Underline the correct alternative for the effect of positive work by a conservative force on potential energy, the energy lost by a body working against friction, the rate of change of total momentum of a many-particle system, and the quantities unchanged in an inelastic collision.",
+      "task_type": "numerical",
+      "topic": "5.6",
+      "unit": 5,
+      "unit_title": "Work, Energy and Power",
+      "unrounded_setter": 98.25
+    },
+    {
+      "archetype_id": "N5-EX-010",
+      "cand_idx": 295,
+      "candidate_id": "N5-EX-010",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "N5-EX-010",
+        "chapter": 5,
+        "chapter_title": "Work, Energy and Power",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "5.10",
+        "section_key": "5.10",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-24",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 24,
+      "ref": "5.10",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.25,
+      "setter_score": 98.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "exercise",
+      "target_m": 2,
+      "task": "Find how the displacement of a body moving unidirectionally under constant power depends on time t, choosing from t^1/2, t, t^3/2 and t^2.",
+      "task_type": "numerical",
+      "topic": "5.10",
+      "unit": 5,
+      "unit_title": "Work, Energy and Power",
+      "unrounded_setter": 98.25
+    },
+    {
+      "archetype_id": "N8-DER-002",
+      "cand_idx": 497,
+      "candidate_id": "N8-DER-002",
+      "chapter": 8,
+      "classification": {
+        "archetype_id": "N8-DER-002",
+        "chapter": 8,
+        "chapter_title": "Mechanical Properties of Solids",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M",
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "8.3",
+        "section_key": "8.3",
+        "source": "derivation",
+        "task_type": "derivation"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q21",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M",
+        "3M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": 26,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 25,
+      "ref": "8.3",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.25,
+      "setter_score": 98.25,
+      "sibling_ids": [
+        "N8-TEXT-005"
+      ],
+      "sibling_tasks": [
+        "State the regions of the stress-strain curve: the proportional limit up to which stress is proportional to strain, the elastic limit, the yield point, the ultimate tensile strength, and the fracture point."
+      ],
+      "slot_role": "MAIN",
+      "source": "derivation",
+      "target_m": 2,
+      "task": "Derive Hooke's law that stress is proportional to strain within the elastic limit, stress = modulus x strain.",
+      "task_type": "derivation",
+      "topic": "8.3",
+      "unit": 8,
+      "unit_title": "Mechanical Properties of Solids",
+      "unrounded_setter": 98.25
+    },
+    {
+      "archetype_id": "N8-EX-003",
+      "cand_idx": 482,
+      "candidate_id": "N8-EX-003",
+      "chapter": 8,
+      "classification": {
+        "archetype_id": "N8-EX-003",
+        "chapter": 8,
+        "chapter_title": "Mechanical Properties of Solids",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M",
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "8.3",
+        "section_key": "8.3",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q21 (OR)",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M",
+        "3M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": 497,
+      "paired_rank": 25,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 26,
+      "ref": "8.3",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.25,
+      "setter_score": 98.25,
+      "sibling_ids": [
+        "N8-FIG-007"
+      ],
+      "sibling_tasks": [
+        "Interpret Fig. 8.10 showing the stress-strain graphs for materials A and B drawn to the same scale for comparing Young's modulus and strength."
+      ],
+      "slot_role": "OR_TWIN",
+      "source": "exercise",
+      "target_m": 2,
+      "task": "Decide which of materials A and B has the greater Young's modulus and which is the stronger material from their stress-strain graphs in Fig. 8.10 drawn to the same scale.",
+      "task_type": "numerical",
+      "topic": "8.3",
+      "unit": 8,
+      "unit_title": "Mechanical Properties of Solids",
+      "unrounded_setter": 98.25
+    },
+    {
+      "archetype_id": "N7-TEXT-011",
+      "cand_idx": 460,
+      "candidate_id": "N7-TEXT-011",
+      "chapter": 7,
+      "classification": {
+        "archetype_id": "N7-TEXT-011",
+        "chapter": 7,
+        "chapter_title": "Gravitation",
+        "completeness": "complete",
+        "fact_kind": "limiting_value",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "7.6",
+        "section_key": "7.6",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q10",
+      "exam_section": "A",
+      "fact_kind": "limiting_value",
+      "final_score": 98.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 8.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 27,
+      "ref": "7.6",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.8,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 98.25,
+      "setter_score": 98.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State that the acceleration due to gravity decreases with depth and becomes zero at the centre of the Earth for a uniform-density sphere.",
+      "task_type": "definition",
+      "topic": "7.6",
+      "unit": 7,
+      "unit_title": "Gravitation",
+      "unrounded_setter": 98.25
+    },
+    {
+      "archetype_id": "N1-EX-002",
+      "cand_idx": 6,
+      "candidate_id": "N1-EX-002",
+      "chapter": 1,
+      "classification": {
+        "archetype_id": "N1-EX-002",
+        "chapter": 1,
+        "chapter_title": "Units and Measurement",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "1.2",
+        "section_key": "1.2",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q17",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 98.0,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 2.0,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 28,
+      "ref": "1.2",
+      "s_values": {
+        "N1": 1.0,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 98.0,
+      "setter_score": 98.0,
+      "sibling_ids": [
+        "N1-TEXT-014"
+      ],
+      "sibling_tasks": [
+        "State the rule for multiplication and division: the result retains as many significant figures as the number with the least significant figures, e.g. density 4.237 g / 2.51 cm3 = 1.69 g cm-3, and a light year is 9.47 x 10^15 m from 3.00 x 10^8 m s-1"
+      ],
+      "slot_role": "MAIN",
+      "source": "exercise",
+      "target_m": 2,
+      "task": "Fill in the blanks by suitable conversion of units: (a) 1 kg m2 s-2 in g cm2 s-2 (b) 1 m in light years (c) 3.0 m s-2 in km h-2 (d) G = 6.67 x 10-11 N m2 kg-2 in cm3 s-2 g-1",
+      "task_type": "numerical",
+      "topic": "1.2",
+      "unit": 1,
+      "unit_title": "Units and Measurement",
+      "unrounded_setter": 98.0
+    },
+    {
+      "archetype_id": "N2-TEXT-010",
+      "cand_idx": 87,
+      "candidate_id": "N2-TEXT-010",
+      "chapter": 2,
+      "classification": {
+        "archetype_id": "N2-TEXT-010",
+        "chapter": 2,
+        "chapter_title": "Motion in a Straight Line",
+        "completeness": "complete",
+        "fact_kind": "property",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "2.4",
+        "section_key": "2.4",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q01",
+      "exam_section": "A",
+      "fact_kind": "property",
+      "final_score": 98.0,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 2.0,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 29,
+      "ref": "2.4",
+      "s_values": {
+        "N1": 1.0,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 98.0,
+      "setter_score": 98.0,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State that the area under the velocity-time curve between times t1 and t2 equals the displacement of the object during that interval",
+      "task_type": "definition",
+      "topic": "2.4",
+      "unit": 2,
+      "unit_title": "Motion in a Straight Line",
+      "unrounded_setter": 98.0
+    },
+    {
+      "archetype_id": "N6-TEXT-017",
+      "cand_idx": 400,
+      "candidate_id": "N6-TEXT-017",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "N6-TEXT-017",
+        "chapter": 6,
+        "chapter_title": "System of Particles and Rotational Motion",
+        "completeness": "complete",
+        "fact_kind": "property",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "6.10",
+        "section_key": "6.10",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q07",
+      "exam_section": "A",
+      "fact_kind": "property",
+      "final_score": 98.0,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.0,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 8.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 30,
+      "ref": "6.10",
+      "s_values": {
+        "N1": 0.5,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.8,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 98.0,
+      "setter_score": 98.0,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State the analogy between translational and rotational motion in Table 6.2: displacement with angle, velocity with angular velocity, mass with moment of inertia, force with torque, and kinetic energy (1/2) m v^2 with (1/2) I omega^2.",
+      "task_type": "definition",
+      "topic": "6.10",
+      "unit": 6,
+      "unit_title": "System of Particles and Rotational Motion",
       "unrounded_setter": 98.0
     },
     {
@@ -1073,11 +2644,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q24",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 97.75,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -1094,6 +2664,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1102,9 +2673,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 10,
+      "precedence_rank": 31,
       "ref": "4.21",
       "s_values": {
+        "N1": 0.125,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -1114,8 +2686,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 102.5,
-      "setter_score": 97.5,
+      "selection_score": 97.75,
+      "setter_score": 97.75,
       "sibling_ids": [
         "N4-EX-004",
         "N4-FIG-004"
@@ -1132,405 +2704,113 @@
       "topic": "4.21",
       "unit": 4,
       "unit_title": "Laws of Motion",
-      "unrounded_setter": 97.5
+      "unrounded_setter": 97.75
     },
     {
-      "archetype_id": "N8-DER-002",
-      "cand_idx": 497,
-      "candidate_id": "N8-DER-002",
-      "chapter": 8,
+      "archetype_id": "N7-EX-002",
+      "cand_idx": 421,
+      "candidate_id": "N7-EX-002",
+      "chapter": 7,
       "classification": {
-        "archetype_id": "N8-DER-002",
-        "chapter": 8,
-        "chapter_title": "Mechanical Properties of Solids",
+        "archetype_id": "N7-EX-002",
+        "chapter": 7,
+        "chapter_title": "Gravitation",
         "completeness": "complete",
         "fact_kind": "not_applicable",
         "format_fit": [
-          "2M",
-          "3M"
+          "1M_MCQ",
+          "2M"
         ],
         "paper_refs": [],
-        "ref": "8.3",
-        "section_key": "8.3",
-        "source": "derivation",
-        "task_type": "derivation"
+        "ref": "7.2",
+        "section_key": "7.2",
+        "source": "exercise",
+        "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q21",
+      "exam_q_label": "Q20 (OR)",
       "exam_section": "B",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 97.75,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
-        "2M",
-        "3M"
+        "1M_MCQ",
+        "2M"
       ],
       "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": 21,
+      "paired_main_cand_idx": 426,
+      "paired_rank": 15,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.75,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
         "S4": 5.0,
-        "S5": 7.0,
+        "S5": 6.0,
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 11,
-      "ref": "8.3",
+      "precedence_rank": 32,
+      "ref": "7.2",
       "s_values": {
+        "N1": 0.875,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
         "S4": 1.0,
-        "S5": 0.7,
+        "S5": 0.6,
         "S6": 0.0,
         "S7": 1.0
       },
       "section": "B",
-      "selection_score": 102.0,
-      "setter_score": 97.0,
+      "selection_score": 97.75,
+      "setter_score": 97.75,
       "sibling_ids": [
-        "N8-FIG-003"
+        "N7-EX-006"
       ],
       "sibling_tasks": [
-        "Interpret Fig. 8.3 showing the stress-strain curve for the elastic tissue of the aorta with its large elastic region."
+        "Choose the correct alternative for whether the total energy of an orbiting satellite is the negative of its kinetic or potential energy, and whether more or less energy is needed to launch an orbiting satellite out of Earth's influence than a stationary object at the same height."
       ],
-      "slot_role": "MAIN",
-      "source": "derivation",
+      "slot_role": "OR_TWIN",
+      "source": "exercise",
       "target_m": 2,
-      "task": "Derive Hooke's law that stress is proportional to strain within the elastic limit, stress = modulus x strain.",
-      "task_type": "derivation",
-      "topic": "8.3",
-      "unit": 8,
-      "unit_title": "Mechanical Properties of Solids",
-      "unrounded_setter": 97.0
-    },
-    {
-      "archetype_id": "N5-TEXT-007",
-      "cand_idx": 323,
-      "candidate_id": "N5-TEXT-007",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "N5-TEXT-007",
-        "chapter": 5,
-        "chapter_title": "Work, Energy and Power",
-        "completeness": "complete",
-        "fact_kind": "limiting_value",
-        "format_fit": [
-          "1M_MCQ",
-          "1M_AR",
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "5.7",
-        "section_key": "5.7",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q06",
-      "exam_section": "A",
-      "fact_kind": "limiting_value",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "1M_AR",
-        "2M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 8.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 12,
-      "ref": "5.7",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.8,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 102.0,
-      "setter_score": 97.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State that a conservative force is one for which the work done over a closed path is zero and the work done is independent of the path, giving gravity and spring force as examples.",
-      "task_type": "definition",
-      "topic": "5.7",
-      "unit": 5,
-      "unit_title": "Work, Energy and Power",
-      "unrounded_setter": 97.0
-    },
-    {
-      "archetype_id": "N5-TEXT-017",
-      "cand_idx": 333,
-      "candidate_id": "N5-TEXT-017",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "N5-TEXT-017",
-        "chapter": 5,
-        "chapter_title": "Work, Energy and Power",
-        "completeness": "complete",
-        "fact_kind": "property",
-        "format_fit": [
-          "1M_MCQ",
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "5.5",
-        "section_key": "5.5",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q07",
-      "exam_section": "A",
-      "fact_kind": "property",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "2M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 8.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 13,
-      "ref": "5.5",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.8,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 102.0,
-      "setter_score": 97.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State that the work done by a variable force equals the area under the force versus displacement graph.",
-      "task_type": "definition",
-      "topic": "5.5",
-      "unit": 5,
-      "unit_title": "Work, Energy and Power",
-      "unrounded_setter": 97.0
-    },
-    {
-      "archetype_id": "N6-TEXT-017",
-      "cand_idx": 400,
-      "candidate_id": "N6-TEXT-017",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "N6-TEXT-017",
-        "chapter": 6,
-        "chapter_title": "System of Particles and Rotational Motion",
-        "completeness": "complete",
-        "fact_kind": "property",
-        "format_fit": [
-          "1M_MCQ",
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "6.10",
-        "section_key": "6.10",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q08",
-      "exam_section": "A",
-      "fact_kind": "property",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "2M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 8.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 14,
-      "ref": "6.10",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.8,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 102.0,
-      "setter_score": 97.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State the analogy between translational and rotational motion in Table 6.2: displacement with angle, velocity with angular velocity, mass with moment of inertia, force with torque, and kinetic energy (1/2) m v^2 with (1/2) I omega^2.",
-      "task_type": "definition",
-      "topic": "6.10",
-      "unit": 6,
-      "unit_title": "System of Particles and Rotational Motion",
-      "unrounded_setter": 97.0
-    },
-    {
-      "archetype_id": "N7-TEXT-011",
-      "cand_idx": 460,
-      "candidate_id": "N7-TEXT-011",
-      "chapter": 7,
-      "classification": {
-        "archetype_id": "N7-TEXT-011",
-        "chapter": 7,
-        "chapter_title": "Gravitation",
-        "completeness": "complete",
-        "fact_kind": "limiting_value",
-        "format_fit": [
-          "1M_MCQ",
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "7.6",
-        "section_key": "7.6",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q10",
-      "exam_section": "A",
-      "fact_kind": "limiting_value",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "2M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 8.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 15,
-      "ref": "7.6",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.8,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 102.0,
-      "setter_score": 97.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State that the acceleration due to gravity decreases with depth and becomes zero at the centre of the Earth for a uniform-density sphere.",
-      "task_type": "definition",
-      "topic": "7.6",
+      "task": "Choose the correct alternative for how acceleration due to gravity changes with altitude and with depth, whether it is independent of the mass of the Earth or of the body, and which formula for potential energy difference is more accurate.",
+      "task_type": "numerical",
+      "topic": "7.2",
       "unit": 7,
       "unit_title": "Gravitation",
-      "unrounded_setter": 97.0
+      "unrounded_setter": 97.75
     },
     {
-      "archetype_id": "N7-TEXT-013",
-      "cand_idx": 462,
-      "candidate_id": "N7-TEXT-013",
-      "chapter": 7,
+      "archetype_id": "N1-TEXT-023",
+      "cand_idx": 47,
+      "candidate_id": "N1-TEXT-023",
+      "chapter": 1,
       "classification": {
-        "archetype_id": "N7-TEXT-013",
-        "chapter": 7,
-        "chapter_title": "Gravitation",
+        "archetype_id": "N1-TEXT-023",
+        "chapter": 1,
+        "chapter_title": "Units and Measurement",
         "completeness": "complete",
         "fact_kind": "limiting_value",
         "format_fit": [
-          "1M_MCQ",
           "1M_AR"
         ],
         "paper_refs": [],
-        "ref": "7.8",
-        "section_key": "7.8",
+        "ref": "1.3 / AR pair",
+        "section_key": "1.3",
         "source": "text_fact",
         "task_type": "definition"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q11",
+      "exam_q_label": "Q13",
       "exam_section": "A",
       "fact_kind": "limiting_value",
-      "final_score": 100.0,
-      "format": "MCQ",
+      "final_score": 97.75,
+      "format": "Assertion-Reason",
       "format_fallback": false,
       "format_fit": [
-        "1M_MCQ",
         "1M_AR"
       ],
       "marks": 1,
@@ -1538,39 +2818,274 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.75,
         "S1": 30.0,
         "S2": 20.0,
         "S3": 15.0,
         "S4": 5.0,
-        "S5": 8.0,
+        "S5": 7.0,
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 16,
-      "ref": "7.8",
+      "precedence_rank": 33,
+      "ref": "1.3 / AR pair",
       "s_values": {
+        "N1": 0.875,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
         "S4": 1.0,
-        "S5": 0.8,
+        "S5": 0.7,
         "S6": 0.9,
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 102.0,
-      "setter_score": 97.0,
+      "selection_score": 97.75,
+      "setter_score": 97.75,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
       "source": "text_fact",
       "target_m": 1,
-      "task": "State that the escape speed from the Earth's surface is 11.2 km s-1 and is independent of the mass of the escaping body.",
+      "task": "Assertion: The trailing zeros in 4.700 m are significant. Reason: They convey the precision of measurement and a mere change of units cannot change the number of significant figures",
       "task_type": "definition",
-      "topic": "7.8",
-      "unit": 7,
-      "unit_title": "Gravitation",
-      "unrounded_setter": 97.0
+      "topic": "1.3 / AR pair",
+      "unit": 1,
+      "unit_title": "Units and Measurement",
+      "unrounded_setter": 97.75
+    },
+    {
+      "archetype_id": "N3-TEXT-010",
+      "cand_idx": 153,
+      "candidate_id": "N3-TEXT-010",
+      "chapter": 3,
+      "classification": {
+        "archetype_id": "N3-TEXT-010",
+        "chapter": 3,
+        "chapter_title": "Motion in a Plane",
+        "completeness": "complete",
+        "fact_kind": "definition",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [],
+        "ref": "3.5",
+        "section_key": "3.5",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q02",
+      "exam_section": "A",
+      "fact_kind": "definition",
+      "final_score": 97.5,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.5,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 34,
+      "ref": "3.5",
+      "s_values": {
+        "N1": 0.75,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 97.5,
+      "setter_score": 97.5,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "Define a unit vector as a vector of unit magnitude that points in a particular direction, has no dimension and no unit, and is used to specify direction only; unit vectors along x, y and z are i, j and k with |i| = |j| = |k| = 1",
+      "task_type": "definition",
+      "topic": "3.5",
+      "unit": 3,
+      "unit_title": "Motion in a Plane",
+      "unrounded_setter": 97.5
+    },
+    {
+      "archetype_id": "N1-EX-003",
+      "cand_idx": 7,
+      "candidate_id": "N1-EX-003",
+      "chapter": 1,
+      "classification": {
+        "archetype_id": "N1-EX-003",
+        "chapter": 1,
+        "chapter_title": "Units and Measurement",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            2,
+            17,
+            0.29
+          ]
+        ],
+        "ref": "1.3",
+        "section_key": "1.3",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q22",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 97.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          2,
+          17,
+          0.29
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 1.75,
+        "S1": 40.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 35,
+      "ref": "1.3",
+      "s_values": {
+        "N1": 0.875,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 97.25,
+      "setter_score": 97.25,
+      "sibling_ids": [
+        "N1-TEXT-003",
+        "N1-SOLVED-005"
+      ],
+      "sibling_tasks": [
+        "Name the three older systems of units and the base units for length, mass and time in each: CGS centimetre, gram, second; FPS foot, pound, second; MKS metre, kilogram, second",
+        "Derive the expression for the time period of a simple pendulum using the method of dimensions, assuming it depends on its length l, mass of the bob m and acceleration due to gravity g"
+      ],
+      "slot_role": "MAIN",
+      "source": "exercise",
+      "target_m": 3,
+      "task": "Show that a calorie has magnitude 4.2 alpha-1 beta-2 gamma2 in a system of units where the unit of mass is alpha kg, unit of length beta m and unit of time gamma s, given 1 calorie is about 4.2 J and 1 J = 1 kg m2 s-2",
+      "task_type": "numerical",
+      "topic": "1.3",
+      "unit": 1,
+      "unit_title": "Units and Measurement",
+      "unrounded_setter": 97.25
+    },
+    {
+      "archetype_id": "N8-TEXT-008",
+      "cand_idx": 509,
+      "candidate_id": "N8-TEXT-008",
+      "chapter": 8,
+      "classification": {
+        "archetype_id": "N8-TEXT-008",
+        "chapter": 8,
+        "chapter_title": "Mechanical Properties of Solids",
+        "completeness": "complete",
+        "fact_kind": "property",
+        "format_fit": [
+          "1M_MCQ",
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "Table 8.1",
+        "section_key": "8.1",
+        "source": "text_fact",
+        "task_type": "definition"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q12",
+      "exam_section": "A",
+      "fact_kind": "property",
+      "final_score": 97.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ",
+        "2M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 30.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 7.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 36,
+      "ref": "Table 8.1",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.7,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 97.25,
+      "setter_score": 97.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "text_fact",
+      "target_m": 1,
+      "task": "State the Young's moduli and yield strengths in Table 8.1, including steel about 2.0 x 10^11 N m-2, copper, aluminium, glass and bone, and that steel is more elastic than rubber.",
+      "task_type": "definition",
+      "topic": "Table 8.1",
+      "unit": 8,
+      "unit_title": "Mechanical Properties of Solids",
+      "unrounded_setter": 97.25
     },
     {
       "archetype_id": "N3-EX-012",
@@ -1599,11 +3114,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q23",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 97.0,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -1620,6 +3134,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.5,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1628,9 +3143,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 17,
+      "precedence_rank": 37,
       "ref": "3.12",
       "s_values": {
+        "N1": 0.25,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -1640,8 +3156,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 101.5,
-      "setter_score": 96.5,
+      "selection_score": 97.0,
+      "setter_score": 97.0,
       "sibling_ids": [
         "N3-EX-013",
         "N3-SOLVED-008"
@@ -1658,7 +3174,7 @@
       "topic": "3.12",
       "unit": 3,
       "unit_title": "Motion in a Plane",
-      "unrounded_setter": 96.5
+      "unrounded_setter": 97.0
     },
     {
       "archetype_id": "N4-EX-014",
@@ -1688,11 +3204,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q29",
       "exam_section": "D",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 97.0,
       "format": "case study",
       "format_fallback": false,
       "format_fit": [
@@ -1710,6 +3225,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.5,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1718,9 +3234,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 18,
+      "precedence_rank": 38,
       "ref": "4.14",
       "s_values": {
+        "N1": 0.25,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -1730,8 +3247,8 @@
         "S7": 1.0
       },
       "section": "D",
-      "selection_score": 101.5,
-      "setter_score": 96.5,
+      "selection_score": 97.0,
+      "setter_score": 97.0,
       "sibling_ids": [
         "N4-FIG-016",
         "N4-SOLVED-003",
@@ -1750,535 +3267,7 @@
       "topic": "4.14",
       "unit": 4,
       "unit_title": "Laws of Motion",
-      "unrounded_setter": 96.5
-    },
-    {
-      "archetype_id": "N1-DER-001",
-      "cand_idx": 22,
-      "candidate_id": "N1-DER-001",
-      "chapter": 1,
-      "classification": {
-        "archetype_id": "N1-DER-001",
-        "chapter": 1,
-        "chapter_title": "Units and Measurement",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M",
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "1.6.1",
-        "section_key": "1.6.1",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q17",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 100.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M",
-        "3M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 19,
-      "ref": "1.6.1",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 101.0,
-      "setter_score": 96.0,
-      "sibling_ids": [
-        "N1-TEXT-019"
-      ],
-      "sibling_tasks": [
-        "Define dimensional formula as the expression showing how base quantities represent a quantity, and dimensional equation as the equation equating a quantity with its dimensional formula"
-      ],
-      "slot_role": "MAIN",
-      "source": "derivation",
-      "target_m": 2,
-      "task": "Check the dimensional consistency of the equation x = x0 + v0 t + (1/2) a t^2 by showing each term has dimension [L]",
-      "task_type": "derivation",
-      "topic": "1.6.1",
-      "unit": 1,
-      "unit_title": "Units and Measurement",
-      "unrounded_setter": 96.0
-    },
-    {
-      "archetype_id": "N7-DER-002",
-      "cand_idx": 442,
-      "candidate_id": "N7-DER-002",
-      "chapter": 7,
-      "classification": {
-        "archetype_id": "N7-DER-002",
-        "chapter": 7,
-        "chapter_title": "Gravitation",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M",
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "7.3",
-        "section_key": "7.3",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q20 (OR)",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 100.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M",
-        "3M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": 426,
-      "paired_rank": 7,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 20,
-      "ref": "7.3",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 101.0,
-      "setter_score": 96.0,
-      "sibling_ids": [
-        "N7-TEXT-005"
-      ],
-      "sibling_tasks": [
-        "State Newton's universal law of gravitation: every body attracts every other body with a force proportional to the product of the masses and inversely proportional to the square of the distance between them."
-      ],
-      "slot_role": "OR_TWIN",
-      "source": "derivation",
-      "target_m": 2,
-      "task": "Derive the universal law of gravitation F = G m1 m2 / r^2 and explain why it is an inverse square law acting along the line joining the two masses.",
-      "task_type": "derivation",
-      "topic": "7.3",
-      "unit": 7,
-      "unit_title": "Gravitation",
-      "unrounded_setter": 96.0
-    },
-    {
-      "archetype_id": "N8-DER-001",
-      "cand_idx": 496,
-      "candidate_id": "N8-DER-001",
-      "chapter": 8,
-      "classification": {
-        "archetype_id": "N8-DER-001",
-        "chapter": 8,
-        "chapter_title": "Mechanical Properties of Solids",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M",
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "8.2",
-        "section_key": "8.2",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q21 (OR)",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 100.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M",
-        "3M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": 497,
-      "paired_rank": 11,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 21,
-      "ref": "8.2",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 101.0,
-      "setter_score": 96.0,
-      "sibling_ids": [
-        "N8-TEXT-002"
-      ],
-      "sibling_tasks": [
-        "State that stress is the internal restoring force per unit area, that its SI unit is N m-2 or pascal, and that strain is the ratio of change in dimension to the original dimension with no unit."
-      ],
-      "slot_role": "OR_TWIN",
-      "source": "derivation",
-      "target_m": 2,
-      "task": "Derive that stress is the restoring force per unit area and strain is the fractional change in dimension, distinguishing longitudinal, shearing and volumetric strain.",
-      "task_type": "derivation",
-      "topic": "8.2",
-      "unit": 8,
-      "unit_title": "Mechanical Properties of Solids",
-      "unrounded_setter": 96.0
-    },
-    {
-      "archetype_id": "N3-TEXT-010",
-      "cand_idx": 153,
-      "candidate_id": "N3-TEXT-010",
-      "chapter": 3,
-      "classification": {
-        "archetype_id": "N3-TEXT-010",
-        "chapter": 3,
-        "chapter_title": "Motion in a Plane",
-        "completeness": "complete",
-        "fact_kind": "definition",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [],
-        "ref": "3.5",
-        "section_key": "3.5",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q04",
-      "exam_section": "A",
-      "fact_kind": "definition",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 7.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 22,
-      "ref": "3.5",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.7,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 101.0,
-      "setter_score": 96.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "Define a unit vector as a vector of unit magnitude that points in a particular direction, has no dimension and no unit, and is used to specify direction only; unit vectors along x, y and z are i, j and k with |i| = |j| = |k| = 1",
-      "task_type": "definition",
-      "topic": "3.5",
-      "unit": 3,
-      "unit_title": "Motion in a Plane",
-      "unrounded_setter": 96.0
-    },
-    {
-      "archetype_id": "N6-TEXT-002",
-      "cand_idx": 385,
-      "candidate_id": "N6-TEXT-002",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "N6-TEXT-002",
-        "chapter": 6,
-        "chapter_title": "System of Particles and Rotational Motion",
-        "completeness": "complete",
-        "fact_kind": "limiting_value",
-        "format_fit": [
-          "1M_MCQ",
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "6.1",
-        "section_key": "6.1",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q09",
-      "exam_section": "A",
-      "fact_kind": "limiting_value",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "2M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 7.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 23,
-      "ref": "6.1",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.7,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 101.0,
-      "setter_score": 96.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State that the motion of a rigid body is a combination of translation of the centre of mass and rotation about an axis through the centre of mass.",
-      "task_type": "definition",
-      "topic": "6.1",
-      "unit": 6,
-      "unit_title": "System of Particles and Rotational Motion",
-      "unrounded_setter": 96.0
-    },
-    {
-      "archetype_id": "N7-TEXT-001",
-      "cand_idx": 450,
-      "candidate_id": "N7-TEXT-001",
-      "chapter": 7,
-      "classification": {
-        "archetype_id": "N7-TEXT-001",
-        "chapter": 7,
-        "chapter_title": "Gravitation",
-        "completeness": "complete",
-        "fact_kind": "constant",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [],
-        "ref": "7.1",
-        "section_key": "7.1",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q12",
-      "exam_section": "A",
-      "fact_kind": "constant",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 7.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 24,
-      "ref": "7.1",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.7,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 101.0,
-      "setter_score": 96.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State that gravitation is a universal force of attraction between any two masses and that it is the weakest of the fundamental forces yet governs planetary motion.",
-      "task_type": "definition",
-      "topic": "7.1",
-      "unit": 7,
-      "unit_title": "Gravitation",
-      "unrounded_setter": 96.0
-    },
-    {
-      "archetype_id": "N1-EX-003",
-      "cand_idx": 7,
-      "candidate_id": "N1-EX-003",
-      "chapter": 1,
-      "classification": {
-        "archetype_id": "N1-EX-003",
-        "chapter": 1,
-        "chapter_title": "Units and Measurement",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            2,
-            17,
-            0.29
-          ]
-        ],
-        "ref": "1.3",
-        "section_key": "1.3",
-        "source": "exercise",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q22",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 100.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          2,
-          17,
-          0.29
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 25,
-      "ref": "1.3",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 100.5,
-      "setter_score": 95.5,
-      "sibling_ids": [
-        "N1-TEXT-003",
-        "N1-SOLVED-005"
-      ],
-      "sibling_tasks": [
-        "Name the three older systems of units and the base units for length, mass and time in each: CGS centimetre, gram, second; FPS foot, pound, second; MKS metre, kilogram, second",
-        "Derive the expression for the time period of a simple pendulum using the method of dimensions, assuming it depends on its length l, mass of the bob m and acceleration due to gravity g"
-      ],
-      "slot_role": "MAIN",
-      "source": "exercise",
-      "target_m": 3,
-      "task": "Show that a calorie has magnitude 4.2 alpha-1 beta-2 gamma2 in a system of units where the unit of mass is alpha kg, unit of length beta m and unit of time gamma s, given 1 calorie is about 4.2 J and 1 J = 1 kg m2 s-2",
-      "task_type": "numerical",
-      "topic": "1.3",
-      "unit": 1,
-      "unit_title": "Units and Measurement",
-      "unrounded_setter": 95.5
+      "unrounded_setter": 97.0
     },
     {
       "archetype_id": "N3-DER-001",
@@ -2308,11 +3297,10 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q32",
       "exam_section": "E",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 96.75,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -2321,7 +3309,7 @@
       ],
       "marks": 5,
       "paired_main_cand_idx": null,
-      "paired_rank": 41,
+      "paired_rank": 43,
       "paper_refs": [
         [
           2,
@@ -2330,6 +3318,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 1.25,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -2338,9 +3327,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 26,
+      "precedence_rank": 39,
       "ref": "3.6 / Example 3.2",
       "s_values": {
+        "N1": 0.625,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -2350,8 +3340,8 @@
         "S7": 1.0
       },
       "section": "E",
-      "selection_score": 100.5,
-      "setter_score": 95.5,
+      "selection_score": 96.75,
+      "setter_score": 96.75,
       "sibling_ids": [
         "N3-DER-002",
         "N3-FIG-010"
@@ -2368,7 +3358,7 @@
       "topic": "3.6 / Example 3.2",
       "unit": 3,
       "unit_title": "Motion in a Plane",
-      "unrounded_setter": 95.5
+      "unrounded_setter": 96.75
     },
     {
       "archetype_id": "N6-EX-015",
@@ -2397,11 +3387,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q26",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 100.0,
+      "final_score": 95.75,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -2418,6 +3407,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -2426,9 +3416,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 27,
+      "precedence_rank": 40,
       "ref": "6.15",
       "s_values": {
+        "N1": 0.125,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 1.0,
@@ -2438,8 +3429,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 100.5,
-      "setter_score": 95.5,
+      "selection_score": 95.75,
+      "setter_score": 95.75,
       "sibling_ids": [
         "P3-Q19",
         "N6-TEXT-013"
@@ -2456,511 +3447,7 @@
       "topic": "6.15",
       "unit": 6,
       "unit_title": "System of Particles and Rotational Motion",
-      "unrounded_setter": 95.5
-    },
-    {
-      "archetype_id": "N4-DER-005",
-      "cand_idx": 224,
-      "candidate_id": "N4-DER-005",
-      "chapter": 4,
-      "classification": {
-        "archetype_id": "N4-DER-005",
-        "chapter": 4,
-        "chapter_title": "Laws of Motion",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M",
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "4.10",
-        "section_key": "4.10",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-28",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 100.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M",
-        "3M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 10.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 28,
-      "ref": "4.10",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 1.0,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 100.0,
-      "setter_score": 100.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "derivation",
-      "target_m": 2,
-      "task": "Derive the maximum speed of a car on a level road v_max = sqrt(mu_s R g) from the condition that static friction provides the centripetal force, m v^2 / R <= mu_s N, and show it is independent of the mass of the car",
-      "task_type": "derivation",
-      "topic": "4.10",
-      "unit": 4,
-      "unit_title": "Laws of Motion",
-      "unrounded_setter": 100.0
-    },
-    {
-      "archetype_id": "N1-TEXT-001",
-      "cand_idx": 25,
-      "candidate_id": "N1-TEXT-001",
-      "chapter": 1,
-      "classification": {
-        "archetype_id": "N1-TEXT-001",
-        "chapter": 1,
-        "chapter_title": "Units and Measurement",
-        "completeness": "complete",
-        "fact_kind": "property",
-        "format_fit": [
-          "1M_MCQ",
-          "1M_AR"
-        ],
-        "paper_refs": [],
-        "ref": "1.1",
-        "section_key": "1.1",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q01",
-      "exam_section": "A",
-      "fact_kind": "property",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "1M_AR"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 29,
-      "ref": "1.1",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 100.0,
-      "setter_score": 95.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State what a unit is and that the result of a measurement is expressed by a number accompanied by a unit",
-      "task_type": "definition",
-      "topic": "1.1",
-      "unit": 1,
-      "unit_title": "Units and Measurement",
-      "unrounded_setter": 95.0
-    },
-    {
-      "archetype_id": "N2-TEXT-001",
-      "cand_idx": 78,
-      "candidate_id": "N2-TEXT-001",
-      "chapter": 2,
-      "classification": {
-        "archetype_id": "N2-TEXT-001",
-        "chapter": 2,
-        "chapter_title": "Motion in a Straight Line",
-        "completeness": "complete",
-        "fact_kind": "property",
-        "format_fit": [
-          "1M_MCQ",
-          "1M_AR"
-        ],
-        "paper_refs": [],
-        "ref": "2.1",
-        "section_key": "2.1",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q02",
-      "exam_section": "A",
-      "fact_kind": "property",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "1M_AR"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 30,
-      "ref": "2.1",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 100.0,
-      "setter_score": 95.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State the point object approximation: an object can be treated as a point object when its size is much smaller than the distance it moves in a reasonable duration of time",
-      "task_type": "definition",
-      "topic": "2.1",
-      "unit": 2,
-      "unit_title": "Motion in a Straight Line",
-      "unrounded_setter": 95.0
-    },
-    {
-      "archetype_id": "N2-TEXT-003",
-      "cand_idx": 80,
-      "candidate_id": "N2-TEXT-003",
-      "chapter": 2,
-      "classification": {
-        "archetype_id": "N2-TEXT-003",
-        "chapter": 2,
-        "chapter_title": "Motion in a Straight Line",
-        "completeness": "complete",
-        "fact_kind": "definition",
-        "format_fit": [
-          "1M_MCQ",
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "2.2",
-        "section_key": "2.2",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q03",
-      "exam_section": "A",
-      "fact_kind": "definition",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "2M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 31,
-      "ref": "2.2",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 100.0,
-      "setter_score": 95.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "Define instantaneous velocity as v = dx/dt, the limit of average velocity as delta t tends to zero, and state that velocity at an instant equals the slope of the tangent to the position-time graph at that instant",
-      "task_type": "definition",
-      "topic": "2.2",
-      "unit": 2,
-      "unit_title": "Motion in a Straight Line",
-      "unrounded_setter": 95.0
-    },
-    {
-      "archetype_id": "N8-TEXT-005",
-      "cand_idx": 506,
-      "candidate_id": "N8-TEXT-005",
-      "chapter": 8,
-      "classification": {
-        "archetype_id": "N8-TEXT-005",
-        "chapter": 8,
-        "chapter_title": "Mechanical Properties of Solids",
-        "completeness": "complete",
-        "fact_kind": "property",
-        "format_fit": [
-          "1M_MCQ",
-          "2M",
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "8.4",
-        "section_key": "8.4",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q14",
-      "exam_section": "A",
-      "fact_kind": "property",
-      "final_score": 100.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "2M",
-        "3M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 32,
-      "ref": "8.4",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 100.0,
-      "setter_score": 95.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State the regions of the stress-strain curve: the proportional limit up to which stress is proportional to strain, the elastic limit, the yield point, the ultimate tensile strength, and the fracture point.",
-      "task_type": "definition",
-      "topic": "8.4",
-      "unit": 8,
-      "unit_title": "Mechanical Properties of Solids",
-      "unrounded_setter": 95.0
-    },
-    {
-      "archetype_id": "N4-EX-019",
-      "cand_idx": 215,
-      "candidate_id": "N4-EX-019",
-      "chapter": 4,
-      "classification": {
-        "archetype_id": "N4-EX-019",
-        "chapter": 4,
-        "chapter_title": "Laws of Motion",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "4.19",
-        "section_key": "4.19",
-        "source": "exercise",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-33",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 99.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 9.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 33,
-      "ref": "4.19",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.9,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 99.0,
-      "setter_score": 99.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "exercise",
-      "target_m": 2,
-      "task": "Find the recoil speed of a gun of mass 100 kg when a shell of mass 0.020 kg is fired with a muzzle speed of 80 m s-1",
-      "task_type": "numerical",
-      "topic": "4.19",
-      "unit": 4,
-      "unit_title": "Laws of Motion",
-      "unrounded_setter": 99.0
-    },
-    {
-      "archetype_id": "N7-TEXT-012",
-      "cand_idx": 461,
-      "candidate_id": "N7-TEXT-012",
-      "chapter": 7,
-      "classification": {
-        "archetype_id": "N7-TEXT-012",
-        "chapter": 7,
-        "chapter_title": "Gravitation",
-        "completeness": "complete",
-        "fact_kind": "limiting_value",
-        "format_fit": [
-          "1M_MCQ",
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "7.7",
-        "section_key": "7.7",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-34",
-      "exam_section": "A",
-      "fact_kind": "limiting_value",
-      "final_score": 99.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ",
-        "2M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 10.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 34,
-      "ref": "7.7",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 1.0,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 99.0,
-      "setter_score": 99.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "State that the acceleration due to gravity decreases with height above the Earth's surface as the inverse square of the distance from the centre.",
-      "task_type": "definition",
-      "topic": "7.7",
-      "unit": 7,
-      "unit_title": "Gravitation",
-      "unrounded_setter": 99.0
+      "unrounded_setter": 95.75
     },
     {
       "archetype_id": "N7-DER-004",
@@ -2984,11 +3471,10 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q27",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 99.0,
+      "final_score": 95.5,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -3000,6 +3486,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.5,
         "S1": 40.0,
         "S2": 14.0,
         "S3": 15.0,
@@ -3008,9 +3495,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 35,
+      "precedence_rank": 41,
       "ref": "7.5",
       "s_values": {
+        "N1": 0.75,
         "S1": 1.0,
         "S2": 0.7,
         "S3": 1.0,
@@ -3020,15 +3508,15 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 99.0,
-      "setter_score": 94.0,
+      "selection_score": 95.5,
+      "setter_score": 95.5,
       "sibling_ids": [
         "N7-DER-006",
-        "N7-TEXT-009"
+        "N7-TEXT-013"
       ],
       "sibling_tasks": [
         "Derive the acceleration due to gravity above the surface as g(h) = g (R/(R+h))^2, approximately g (1 - 2h/R) for small h.",
-        "State that the acceleration due to gravity at the Earth's surface is g = 9.8 m s-2 and that all bodies fall with the same acceleration in the absence of air resistance."
+        "State that the escape speed from the Earth's surface is 11.2 km s-1 and is independent of the mass of the escaping body."
       ],
       "slot_role": "MAIN",
       "source": "derivation",
@@ -3038,7 +3526,7 @@
       "topic": "7.5",
       "unit": 7,
       "unit_title": "Gravitation",
-      "unrounded_setter": 94.0
+      "unrounded_setter": 95.5
     },
     {
       "archetype_id": "N6-DER-004",
@@ -3073,11 +3561,10 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q33",
       "exam_section": "E",
       "fact_kind": "not_applicable",
-      "final_score": 98.5,
+      "final_score": 94.75,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -3086,7 +3573,7 @@
       ],
       "marks": 5,
       "paired_main_cand_idx": null,
-      "paired_rank": 39,
+      "paired_rank": 44,
       "paper_refs": [
         [
           1,
@@ -3100,6 +3587,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 1.25,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 12.0,
@@ -3108,9 +3596,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 36,
+      "precedence_rank": 42,
       "ref": "6.5",
       "s_values": {
+        "N1": 0.625,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 0.8,
@@ -3120,8 +3609,8 @@
         "S7": 1.0
       },
       "section": "E",
-      "selection_score": 98.5,
-      "setter_score": 93.5,
+      "selection_score": 94.75,
+      "setter_score": 94.75,
       "sibling_ids": [
         "N6-FIG-007",
         "N6-TEXT-009"
@@ -3138,311 +3627,7 @@
       "topic": "6.5",
       "unit": 6,
       "unit_title": "System of Particles and Rotational Motion",
-      "unrounded_setter": 93.5
-    },
-    {
-      "archetype_id": "N6-DER-001",
-      "cand_idx": 372,
-      "candidate_id": "N6-DER-001",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "N6-DER-001",
-        "chapter": 6,
-        "chapter_title": "System of Particles and Rotational Motion",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M",
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "6.2",
-        "section_key": "6.2",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-37",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 98.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M",
-        "3M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 8.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 37,
-      "ref": "6.2",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.8,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 98.0,
-      "setter_score": 98.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "derivation",
-      "target_m": 2,
-      "task": "Derive the position of the centre of mass of a system of particles as R = (m1 r1 + m2 r2 + ...)/(m1 + m2 + ...).",
-      "task_type": "derivation",
-      "topic": "6.2",
-      "unit": 6,
-      "unit_title": "System of Particles and Rotational Motion",
-      "unrounded_setter": 98.0
-    },
-    {
-      "archetype_id": "N2-TEXT-018",
-      "cand_idx": 95,
-      "candidate_id": "N2-TEXT-018",
-      "chapter": 2,
-      "classification": {
-        "archetype_id": "N2-TEXT-018",
-        "chapter": 2,
-        "chapter_title": "Motion in a Straight Line",
-        "completeness": "complete",
-        "fact_kind": "constant",
-        "format_fit": [
-          "1M_AR"
-        ],
-        "paper_refs": [],
-        "ref": "Points to Ponder 6 / AR pair",
-        "section_key": "Points",
-        "source": "text_fact",
-        "task_type": "definition"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-38",
-      "exam_section": "A",
-      "fact_kind": "constant",
-      "final_score": 98.0,
-      "format": "Assertion-Reason",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_AR"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 30.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 9.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 38,
-      "ref": "Points to Ponder 6 / AR pair",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.9,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 98.0,
-      "setter_score": 98.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "text_fact",
-      "target_m": 1,
-      "task": "Assertion: The kinematic equations of motion are true only when acceleration is constant in magnitude and direction. Reason: The definitions of instantaneous velocity and acceleration are exact and always correct, while the kinematic equations hold only for constant acceleration",
-      "task_type": "definition",
-      "topic": "Points to Ponder 6 / AR pair",
-      "unit": 2,
-      "unit_title": "Motion in a Straight Line",
-      "unrounded_setter": 98.0
-    },
-    {
-      "archetype_id": "N6-DER-006",
-      "cand_idx": 377,
-      "candidate_id": "N6-DER-006",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "N6-DER-006",
-        "chapter": 6,
-        "chapter_title": "System of Particles and Rotational Motion",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M",
-          "5M_LA"
-        ],
-        "paper_refs": [],
-        "ref": "6.7",
-        "section_key": "6.7",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q33 (OR)",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 98.0,
-      "format": "long answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M",
-        "5M_LA"
-      ],
-      "marks": 5,
-      "paired_main_cand_idx": 375,
-      "paired_rank": 36,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 14.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 9.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 39,
-      "ref": "6.7",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 0.7,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.9,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 98.0,
-      "setter_score": 93.0,
-      "sibling_ids": [
-        "N6-DER-011",
-        "N6-TEXT-018"
-      ],
-      "sibling_tasks": [
-        "Derive the conservation of angular momentum: when the net external torque is zero, the total angular momentum L = I omega remains constant.",
-        "State that the work done by a torque in rotating a body equals the change in its rotational kinetic energy."
-      ],
-      "slot_role": "OR_TWIN",
-      "source": "derivation",
-      "target_m": 5,
-      "task": "Derive that the rate of change of total angular momentum equals the total external torque, dL/dt = tau_ext.",
-      "task_type": "derivation",
-      "topic": "6.7",
-      "unit": 6,
-      "unit_title": "System of Particles and Rotational Motion",
-      "unrounded_setter": 93.0
-    },
-    {
-      "archetype_id": "N5-DER-003",
-      "cand_idx": 311,
-      "candidate_id": "N5-DER-003",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "N5-DER-003",
-        "chapter": 5,
-        "chapter_title": "Work, Energy and Power",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M",
-          "5M_LA"
-        ],
-        "paper_refs": [
-          [
-            3,
-            27,
-            0.25
-          ]
-        ],
-        "ref": "5.5",
-        "section_key": "5.5",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-40",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 97.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M",
-        "5M_LA"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          3,
-          27,
-          0.25
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 8.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 40,
-      "ref": "5.5",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.8,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 97.5,
-      "setter_score": 97.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "derivation",
-      "target_m": 3,
-      "task": "Derive the work done by a variable force as the area under the force-displacement graph, W = integral of F dx from xi to xf.",
-      "task_type": "derivation",
-      "topic": "5.5",
-      "unit": 5,
-      "unit_title": "Work, Energy and Power",
-      "unrounded_setter": 97.5
+      "unrounded_setter": 94.75
     },
     {
       "archetype_id": "N3-DER-005",
@@ -3472,11 +3657,10 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q32 (OR)",
       "exam_section": "E",
       "fact_kind": "not_applicable",
-      "final_score": 97.5,
+      "final_score": 94.5,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -3485,7 +3669,7 @@
       ],
       "marks": 5,
       "paired_main_cand_idx": 135,
-      "paired_rank": 26,
+      "paired_rank": 39,
       "paper_refs": [
         [
           2,
@@ -3494,6 +3678,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 2.0,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 12.0,
@@ -3502,9 +3687,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 41,
+      "precedence_rank": 43,
       "ref": "3.9",
       "s_values": {
+        "N1": 1.0,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 0.8,
@@ -3514,15 +3700,15 @@
         "S7": 1.0
       },
       "section": "E",
-      "selection_score": 97.5,
-      "setter_score": 92.5,
+      "selection_score": 94.5,
+      "setter_score": 94.5,
       "sibling_ids": [
         "N3-DER-006",
-        "N3-DER-007"
+        "N3-TEXT-016"
       ],
       "sibling_tasks": [
         "Derive the maximum height of a projectile hm = (v0 sin theta0)^2 / (2g)",
-        "Derive the horizontal range of a projectile R = v0^2 sin 2theta0 / g and show it is maximum when theta0 = 45 deg, with maximum range Rm = v0^2 / g"
+        "State that at the point of maximum height of a projectile vy = 0, so the direction of velocity is horizontal there"
       ],
       "slot_role": "OR_TWIN",
       "source": "derivation",
@@ -3532,217 +3718,86 @@
       "topic": "3.9",
       "unit": 3,
       "unit_title": "Motion in a Plane",
-      "unrounded_setter": 92.5
+      "unrounded_setter": 94.5
     },
     {
-      "archetype_id": "N3-EX-019",
-      "cand_idx": 131,
-      "candidate_id": "N3-EX-019",
-      "chapter": 3,
+      "archetype_id": "N6-DER-006",
+      "cand_idx": 377,
+      "candidate_id": "N6-DER-006",
+      "chapter": 6,
       "classification": {
-        "archetype_id": "N3-EX-019",
-        "chapter": 3,
-        "chapter_title": "Motion in a Plane",
+        "archetype_id": "N6-DER-006",
+        "chapter": 6,
+        "chapter_title": "System of Particles and Rotational Motion",
         "completeness": "complete",
         "fact_kind": "not_applicable",
         "format_fit": [
-          "2M"
+          "3M",
+          "5M_LA"
         ],
         "paper_refs": [],
-        "ref": "3.19",
-        "section_key": "3.19",
-        "source": "exercise",
-        "task_type": "numerical"
+        "ref": "6.7",
+        "section_key": "6.7",
+        "source": "derivation",
+        "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-42",
-      "exam_section": "B",
+      "exam_q_label": "Q33 (OR)",
+      "exam_section": "E",
       "fact_kind": "not_applicable",
-      "final_score": 97.0,
-      "format": "short answer",
+      "final_score": 94.25,
+      "format": "long answer",
       "format_fallback": false,
       "format_fit": [
-        "2M"
+        "3M",
+        "5M_LA"
       ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
+      "marks": 5,
+      "paired_main_cand_idx": 375,
+      "paired_rank": 42,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 1.25,
         "S1": 40.0,
-        "S2": 20.0,
+        "S2": 14.0,
         "S3": 15.0,
         "S4": 5.0,
-        "S5": 7.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 42,
-      "ref": "3.19",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.7,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 97.0,
-      "setter_score": 97.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "exercise",
-      "target_m": 2,
-      "task": "Find the magnitude and direction of the vectors i + j and i - j, and the components of a vector A = 2 i + 3 j along the directions of i + j and i - j, using a graphical method if needed",
-      "task_type": "numerical",
-      "topic": "3.19",
-      "unit": 3,
-      "unit_title": "Motion in a Plane",
-      "unrounded_setter": 97.0
-    },
-    {
-      "archetype_id": "N4-EX-002",
-      "cand_idx": 198,
-      "candidate_id": "N4-EX-002",
-      "chapter": 4,
-      "classification": {
-        "archetype_id": "N4-EX-002",
-        "chapter": 4,
-        "chapter_title": "Laws of Motion",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "4.2",
-        "section_key": "4.2",
-        "source": "exercise",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-43",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 97.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 7.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 43,
-      "ref": "4.2",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.7,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 97.0,
-      "setter_score": 97.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "exercise",
-      "target_m": 2,
-      "task": "Give the direction and magnitude of the net force on a pebble of mass 0.05 kg thrown vertically upwards (a) during its upward motion (b) during its downward motion (c) at the highest point where it is momentarily at rest, and state whether the answers change if it was thrown at 45 deg with the horizontal, ignoring air resistance",
-      "task_type": "numerical",
-      "topic": "4.2",
-      "unit": 4,
-      "unit_title": "Laws of Motion",
-      "unrounded_setter": 97.0
-    },
-    {
-      "archetype_id": "N4-EX-003",
-      "cand_idx": 199,
-      "candidate_id": "N4-EX-003",
-      "chapter": 4,
-      "classification": {
-        "archetype_id": "N4-EX-003",
-        "chapter": 4,
-        "chapter_title": "Laws of Motion",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "4.3",
-        "section_key": "4.3",
-        "source": "exercise",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-44",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 97.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 7.0,
+        "S5": 9.0,
         "S6": 0.0,
         "S7": 10.0
       },
       "precedence_rank": 44,
-      "ref": "4.3",
+      "ref": "6.7",
       "s_values": {
+        "N1": 0.625,
         "S1": 1.0,
-        "S2": 1.0,
+        "S2": 0.7,
         "S3": 1.0,
         "S4": 1.0,
-        "S5": 0.7,
+        "S5": 0.9,
         "S6": 0.0,
         "S7": 1.0
       },
-      "section": "B",
-      "selection_score": 97.0,
-      "setter_score": 97.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "exercise",
-      "target_m": 2,
-      "task": "Give the magnitude and direction of the net force on a stone of mass 0.1 kg (a) just after it is dropped from the window of a stationary train (b) just after it is dropped from a train running at constant velocity 36 km/h (c) just after it is dropped from a train accelerating at 1 m s-2 (d) lying on the floor of a train accelerating at 1 m s-2, the stone being at rest relative to the train, neglecting air resistance throughout",
-      "task_type": "numerical",
-      "topic": "4.3",
-      "unit": 4,
-      "unit_title": "Laws of Motion",
-      "unrounded_setter": 97.0
+      "section": "E",
+      "selection_score": 94.25,
+      "setter_score": 94.25,
+      "sibling_ids": [
+        "N6-DER-011",
+        "N6-TEXT-018"
+      ],
+      "sibling_tasks": [
+        "Derive the conservation of angular momentum: when the net external torque is zero, the total angular momentum L = I omega remains constant.",
+        "State that the work done by a torque in rotating a body equals the change in its rotational kinetic energy."
+      ],
+      "slot_role": "OR_TWIN",
+      "source": "derivation",
+      "target_m": 5,
+      "task": "Derive that the rate of change of total angular momentum equals the total external torque, dL/dt = tau_ext.",
+      "task_type": "derivation",
+      "topic": "6.7",
+      "unit": 6,
+      "unit_title": "System of Particles and Rotational Motion",
+      "unrounded_setter": 94.25
     },
     {
       "archetype_id": "N2-DER-001",
@@ -3766,11 +3821,10 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q31",
       "exam_section": "E",
       "fact_kind": "not_applicable",
-      "final_score": 97.0,
+      "final_score": 94.0,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -3782,6 +3836,7 @@
       "paired_rank": 50,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 2.0,
         "S1": 40.0,
         "S2": 14.0,
         "S3": 15.0,
@@ -3793,6 +3848,7 @@
       "precedence_rank": 45,
       "ref": "2.4",
       "s_values": {
+        "N1": 1.0,
         "S1": 1.0,
         "S2": 0.7,
         "S3": 1.0,
@@ -3802,8 +3858,8 @@
         "S7": 1.0
       },
       "section": "E",
-      "selection_score": 97.0,
-      "setter_score": 92.0,
+      "selection_score": 94.0,
+      "setter_score": 94.0,
       "sibling_ids": [
         "N2-FIG-005",
         "N2-DER-002"
@@ -3820,44 +3876,46 @@
       "topic": "2.4",
       "unit": 2,
       "unit_title": "Motion in a Straight Line",
-      "unrounded_setter": 92.0
+      "unrounded_setter": 94.0
     },
     {
-      "archetype_id": "N3-EX-014",
-      "cand_idx": 126,
-      "candidate_id": "N3-EX-014",
+      "archetype_id": "N3-DER-007",
+      "cand_idx": 141,
+      "candidate_id": "N3-DER-007",
       "chapter": 3,
       "classification": {
-        "archetype_id": "N3-EX-014",
+        "archetype_id": "N3-DER-007",
         "chapter": 3,
         "chapter_title": "Motion in a Plane",
         "completeness": "complete",
         "fact_kind": "not_applicable",
         "format_fit": [
+          "2M",
           "3M"
         ],
         "paper_refs": [],
-        "ref": "3.14",
-        "section_key": "3.14",
-        "source": "exercise",
-        "task_type": "numerical"
+        "ref": "3.9",
+        "section_key": "3.9",
+        "source": "derivation",
+        "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q23 (OR)",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 97.0,
+      "final_score": 94.0,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
+        "2M",
         "3M"
       ],
       "marks": 3,
       "paired_main_cand_idx": 124,
-      "paired_rank": 17,
+      "paired_rank": 37,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 2.0,
         "S1": 40.0,
         "S2": 14.0,
         "S3": 15.0,
@@ -3867,8 +3925,9 @@
         "S7": 10.0
       },
       "precedence_rank": 46,
-      "ref": "3.14",
+      "ref": "3.9",
       "s_values": {
+        "N1": 1.0,
         "S1": 1.0,
         "S2": 0.7,
         "S3": 1.0,
@@ -3878,179 +3937,25 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 97.0,
-      "setter_score": 92.0,
+      "selection_score": 94.0,
+      "setter_score": 94.0,
       "sibling_ids": [
-        "N3-SOLVED-009",
-        "N3-TEXT-018"
+        "P2-Q04",
+        "N3-FIG-017"
       ],
       "sibling_tasks": [
-        "Find (a) the angular speed and linear speed of an insect trapped in a circular groove of radius 12 cm that completes 7 revolutions in 100 s, and (b) whether the acceleration vector is constant and what its magnitude is",
-        "State that centripetal acceleration is not a constant vector because although its magnitude v^2/R is constant, its direction changes continuously, always pointing towards the centre"
+        "Q4. A projectile is launched with an initial velocity →u = (6i + 8j) m/s If the acceleration due to gravity is g = 10 m/s , the horizontal range of the projectile is: [1] 2 (a) 7.2 m (b) 8.6 m (c) 9.6 m (d) 10.2 m ",
+        "Interpret the parabolic path of a projectile, showing the horizontal component of velocity constant and the vertical component changing, with vy = 0 at maximum height"
       ],
       "slot_role": "OR_TWIN",
-      "source": "exercise",
-      "target_m": 3,
-      "task": "Find the magnitude and direction of acceleration of a stone tied to an 80 cm string and whirled in a horizontal circle at constant speed, if it makes 14 revolutions in 25 s",
-      "task_type": "numerical",
-      "topic": "3.14",
-      "unit": 3,
-      "unit_title": "Motion in a Plane",
-      "unrounded_setter": 92.0
-    },
-    {
-      "archetype_id": "N8-DER-003",
-      "cand_idx": 498,
-      "candidate_id": "N8-DER-003",
-      "chapter": 8,
-      "classification": {
-        "archetype_id": "N8-DER-003",
-        "chapter": 8,
-        "chapter_title": "Mechanical Properties of Solids",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M",
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "8.5.1",
-        "section_key": "8.5.1",
-        "source": "derivation",
-        "task_type": "derivation"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q28",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 97.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M",
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": 48,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 14.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 8.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 47,
-      "ref": "8.5.1",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 0.7,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.8,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 97.0,
-      "setter_score": 92.0,
-      "sibling_ids": [
-        "N8-DER-004",
-        "N8-EX-002"
-      ],
-      "sibling_tasks": [
-        "Derive the shear modulus as G = (F/A) / (delta x / L) from the definitions of shearing stress and shearing strain.",
-        "Find Young's modulus and the approximate yield strength of a material from the strain-stress curve in Fig. 8.9."
-      ],
-      "slot_role": "MAIN",
       "source": "derivation",
       "target_m": 3,
-      "task": "Derive Young's modulus as Y = (F/A) / (delta L / L) = F L / (A delta L) from the definitions of longitudinal stress and strain.",
+      "task": "Derive the horizontal range of a projectile R = v0^2 sin 2theta0 / g and show it is maximum when theta0 = 45 deg, with maximum range Rm = v0^2 / g",
       "task_type": "derivation",
-      "topic": "8.5.1",
-      "unit": 8,
-      "unit_title": "Mechanical Properties of Solids",
-      "unrounded_setter": 92.0
-    },
-    {
-      "archetype_id": "N8-EX-001",
-      "cand_idx": 480,
-      "candidate_id": "N8-EX-001",
-      "chapter": 8,
-      "classification": {
-        "archetype_id": "N8-EX-001",
-        "chapter": 8,
-        "chapter_title": "Mechanical Properties of Solids",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "8.1",
-        "section_key": "8.1",
-        "source": "exercise",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q28 (OR)",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 97.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": 498,
-      "paired_rank": 47,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 40.0,
-        "S2": 14.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 8.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 48,
-      "ref": "8.1",
-      "s_values": {
-        "S1": 1.0,
-        "S2": 0.7,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.8,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 97.0,
-      "setter_score": 92.0,
-      "sibling_ids": [
-        "N8-SOLVED-001",
-        "N8-SOLVED-002"
-      ],
-      "sibling_tasks": [
-        "Calculate the stress, the elongation and the strain on a structural steel rod of radius 10 mm and length 1.0 m when a 100 kN force stretches it, given Young's modulus of structural steel is 2.0 x 10^11 N m-2.",
-        "Obtain the load applied when a copper wire of length 2.2 m and a steel wire of length 1.6 m, both of diameter 3.0 mm, connected end to end, stretch by a net 0.70 mm."
-      ],
-      "slot_role": "OR_TWIN",
-      "source": "exercise",
-      "target_m": 3,
-      "task": "Find the ratio of Young's modulus of steel to that of copper when a steel wire 4.7 m long with cross-section 3.0 x 10^-5 m^2 stretches by the same amount as a copper wire 3.5 m long with cross-section 4.0 x 10^-5 m^2 under the same load.",
-      "task_type": "numerical",
-      "topic": "8.1",
-      "unit": 8,
-      "unit_title": "Mechanical Properties of Solids",
-      "unrounded_setter": 92.0
+      "topic": "3.9",
+      "unit": 3,
+      "unit_title": "Motion in a Plane",
+      "unrounded_setter": 94.0
     },
     {
       "archetype_id": "N5-EX-011",
@@ -4079,11 +3984,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q30",
       "exam_section": "D",
       "fact_kind": "not_applicable",
-      "final_score": 96.5,
+      "final_score": 93.25,
       "format": "case study",
       "format_fallback": false,
       "format_fit": [
@@ -4100,6 +4004,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 1.75,
         "S1": 40.0,
         "S2": 20.0,
         "S3": 9.0,
@@ -4108,9 +4013,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 49,
+      "precedence_rank": 47,
       "ref": "5.11",
       "s_values": {
+        "N1": 0.875,
         "S1": 1.0,
         "S2": 1.0,
         "S3": 0.6,
@@ -4120,8 +4026,8 @@
         "S7": 1.0
       },
       "section": "D",
-      "selection_score": 96.5,
-      "setter_score": 91.5,
+      "selection_score": 93.25,
+      "setter_score": 93.25,
       "sibling_ids": [
         "N5-DER-002",
         "N5-EX-020",
@@ -4140,7 +4046,163 @@
       "topic": "5.11",
       "unit": 5,
       "unit_title": "Work, Energy and Power",
-      "unrounded_setter": 91.5
+      "unrounded_setter": 93.25
+    },
+    {
+      "archetype_id": "N8-EX-001",
+      "cand_idx": 480,
+      "candidate_id": "N8-EX-001",
+      "chapter": 8,
+      "classification": {
+        "archetype_id": "N8-EX-001",
+        "chapter": 8,
+        "chapter_title": "Mechanical Properties of Solids",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "8.1",
+        "section_key": "8.1",
+        "source": "exercise",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q28",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 93.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": 49,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 1.25,
+        "S1": 40.0,
+        "S2": 14.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 8.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 48,
+      "ref": "8.1",
+      "s_values": {
+        "N1": 0.625,
+        "S1": 1.0,
+        "S2": 0.7,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.8,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 93.25,
+      "setter_score": 93.25,
+      "sibling_ids": [
+        "N8-SOLVED-001",
+        "N8-SOLVED-002"
+      ],
+      "sibling_tasks": [
+        "Calculate the stress, the elongation and the strain on a structural steel rod of radius 10 mm and length 1.0 m when a 100 kN force stretches it, given Young's modulus of structural steel is 2.0 x 10^11 N m-2.",
+        "Obtain the load applied when a copper wire of length 2.2 m and a steel wire of length 1.6 m, both of diameter 3.0 mm, connected end to end, stretch by a net 0.70 mm."
+      ],
+      "slot_role": "MAIN",
+      "source": "exercise",
+      "target_m": 3,
+      "task": "Find the ratio of Young's modulus of steel to that of copper when a steel wire 4.7 m long with cross-section 3.0 x 10^-5 m^2 stretches by the same amount as a copper wire 3.5 m long with cross-section 4.0 x 10^-5 m^2 under the same load.",
+      "task_type": "numerical",
+      "topic": "8.1",
+      "unit": 8,
+      "unit_title": "Mechanical Properties of Solids",
+      "unrounded_setter": 93.25
+    },
+    {
+      "archetype_id": "N8-DER-003",
+      "cand_idx": 498,
+      "candidate_id": "N8-DER-003",
+      "chapter": 8,
+      "classification": {
+        "archetype_id": "N8-DER-003",
+        "chapter": 8,
+        "chapter_title": "Mechanical Properties of Solids",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M",
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "8.5.1",
+        "section_key": "8.5.1",
+        "source": "derivation",
+        "task_type": "derivation"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q28 (OR)",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 92.5,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M",
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": 480,
+      "paired_rank": 48,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.5,
+        "S1": 40.0,
+        "S2": 14.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 8.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 49,
+      "ref": "8.5.1",
+      "s_values": {
+        "N1": 0.25,
+        "S1": 1.0,
+        "S2": 0.7,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.8,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 92.5,
+      "setter_score": 92.5,
+      "sibling_ids": [
+        "N8-DER-004",
+        "N8-EX-002"
+      ],
+      "sibling_tasks": [
+        "Derive the shear modulus as G = (F/A) / (delta x / L) from the definitions of shearing stress and shearing strain.",
+        "Find Young's modulus and the approximate yield strength of a material from the strain-stress curve in Fig. 8.9."
+      ],
+      "slot_role": "OR_TWIN",
+      "source": "derivation",
+      "target_m": 3,
+      "task": "Derive Young's modulus as Y = (F/A) / (delta L / L) = F L / (A delta L) from the definitions of longitudinal stress and strain.",
+      "task_type": "derivation",
+      "topic": "8.5.1",
+      "unit": 8,
+      "unit_title": "Mechanical Properties of Solids",
+      "unrounded_setter": 92.5
     },
     {
       "archetype_id": "N2-DER-004",
@@ -4163,11 +4225,10 @@
         "task_type": "derivation"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q31 (OR)",
       "exam_section": "E",
       "fact_kind": "not_applicable",
-      "final_score": 93.0,
+      "final_score": 90.0,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -4178,6 +4239,7 @@
       "paired_rank": 45,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 2.0,
         "S1": 40.0,
         "S2": 14.0,
         "S3": 12.0,
@@ -4189,6 +4251,7 @@
       "precedence_rank": 50,
       "ref": "2.3 / 2.4",
       "s_values": {
+        "N1": 1.0,
         "S1": 1.0,
         "S2": 0.7,
         "S3": 0.8,
@@ -4198,15 +4261,15 @@
         "S7": 1.0
       },
       "section": "E",
-      "selection_score": 93.0,
-      "setter_score": 88.0,
+      "selection_score": 90.0,
+      "setter_score": 90.0,
       "sibling_ids": [
-        "N2-TEXT-010",
-        "N2-FIG-004"
+        "N2-FIG-004",
+        "P2-Q03"
       ],
       "sibling_tasks": [
-        "State that the area under the velocity-time curve between times t1 and t2 equals the displacement of the object during that interval",
-        "Use the figure to state that the area under a v-t curve equals the displacement of the object over a given time interval"
+        "Use the figure to state that the area under a v-t curve equals the displacement of the object over a given time interval",
+        "Q3. The displacement of a particle is X = t − 12t + 5 . At what time is the velocity zero? [1] 3 (a) 1 s (b) 2 s (c) 3 s (d) 4 s "
       ],
       "slot_role": "OR_TWIN",
       "source": "derivation",
@@ -4216,8 +4279,8 @@
       "topic": "2.3 / 2.4",
       "unit": 2,
       "unit_title": "Motion in a Straight Line",
-      "unrounded_setter": 88.0
+      "unrounded_setter": 90.0
     }
   ],
-  "schema": "exam-predictor-manifest/2"
+  "schema": "exam-predictor-manifest/3"
 }

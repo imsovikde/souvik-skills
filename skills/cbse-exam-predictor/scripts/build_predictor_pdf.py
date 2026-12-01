@@ -63,6 +63,7 @@ MECH_NAMES = [
     ("S5", "Bank Anchor", "S5", 10.0),
     ("S6", "Fact Kind", "S6", 10.0),
     ("S7", "Task Completeness", "S7", 10.0),
+    ("N1", "Cluster Richness", "N1", 2.0),
 ]
 
 LOG = []
@@ -77,7 +78,8 @@ def tier_of(record):
 def mech_caps(record):
     """Effective max points per signal for this record's section.
     Signal 6 (fact kind) applies only to 1-mark slots; for other slots
-    its 10.00 moves to signal 1 (S1 40.00, S6 0.00)."""
+    its 10.00 moves to signal 1 (S1 40.00, S6 0.00). N1 (cluster
+    richness) is a 2.00 tie-breaker on every slot."""
     caps = {key: cap for _, _, key, cap in MECH_NAMES}
     if record.get("exam_section") != "A":
         caps["S1"] = 40.0
@@ -159,10 +161,10 @@ def check_questions_only(questions):
 
 
 def pt_grid_html(record, katex_unused=None):
-    """2 tables: signals S1 to S4, then S5 to S7 plus the diversity
-    bonus, each with its s value. The bonus cell carries no s value:
-    it is 5.00 when the question is the first from its NCERT section
-    in its chapter, else 0.00."""
+    """2 tables: signals S1 to S4, then S5 to S7 plus N1, each with
+    its s value. N1 is the cluster-richness tie-breaker: 2.00 times
+    min(cluster size, 8) / 8 for the candidate's (chapter, subtopic)
+    cluster."""
     pts = record["points_breakdown"]
     svals = record["s_values"]
     caps = mech_caps(record)
@@ -174,9 +176,6 @@ def pt_grid_html(record, katex_unused=None):
         "<td><b>%s %s:</b> %.2f / %.2f<br><span class=\"muted\">s = %.3f</span></td>"
         % (num, name, pts[key], caps[key], svals[key])
         for num, name, key, cap in MECH_NAMES[4:])
-    bonus_cell = (
-        "<td><b>Diversity bonus:</b> %+0.2f<br><span class=\"muted\">first from "
-        "its NCERT section in this chapter</span></td>" % record["diversity_bonus"])
     return (
         '<table class="pt-grid"><thead><tr>'
         + "".join("<th style=\"width:25%%\">%s %s</th>" % (num, name)
@@ -185,8 +184,7 @@ def pt_grid_html(record, katex_unused=None):
         + '<table class="pt-grid"><thead><tr>'
         + "".join("<th style=\"width:25%%\">%s %s</th>" % (num, name)
                   for num, name, key, cap in MECH_NAMES[4:])
-        + "<th style=\"width:25%%\">Diversity bonus</th>"
-        + "</tr></thead><tbody><tr>" + cells_2 + bonus_cell + "</tr></tbody></table>"
+        + "</tr></thead><tbody><tr>" + cells_2 + "</tr></tbody></table>"
     )
 
 
@@ -198,14 +196,14 @@ def ledger_html(records):
                         for _, _, key, _ in MECH_NAMES)
         rows.append(
             "<tr%s><td>%d</td><td>%s</td><td>%s, %dM</td>%s"
-            "<td>%+0.2f</td><td>%.2f</td></tr>"
+            "<td>%.2f</td></tr>"
             % (hl, r["precedence_rank"], html_mod.escape(str(r["exam_q_label"])),
                html_mod.escape(str(r["unit_title"])), tier_of(r), cells,
-               r["diversity_bonus"], r["final_score"]))
+               r["final_score"]))
     head = ("<tr><th style=\"width:5%\">Rank</th><th style=\"width:8%\">Slot</th>"
             "<th style=\"width:15%\">Unit, Marks</th>"
             + "".join("<th style=\"width:8%%\">%s</th>" % num for num, _, _, _ in MECH_NAMES)
-            + "<th style=\"width:6%\">Bonus</th><th style=\"width:10%\">Final</th></tr>")
+            + "<th style=\"width:10%\">Final</th></tr>")
     return "<table class=\"ledger\">" + "<thead>" + head + "</thead><tbody>" + "".join(rows) + "</tbody></table>"
 
 
@@ -289,8 +287,8 @@ def main():
         q["provenance"] = mc.prepare(q.get("provenance", ""))
     n_stem_display = len(mc.display)
     methodology_tex = [
-        r"\text{setter\_score} = \sum_{s=1}^{7} \mathrm{round}(W_s \cdot s_s, 2)",
-        r"\text{final\_score} = \min(100.00, \text{setter\_score} + b_{div}),\quad b_{div} \in \{0, 5\}",
+        r"\text{setter\_score} = \sum_{s=1}^{7} \mathrm{round}(W_s \cdot s_s, 2) + \mathrm{round}(2.00 \cdot s_{N1}, 2)",
+        r"\text{final\_score} = \min(100.00, \text{setter\_score}),\quad s_{N1} = \frac{\min(\text{cluster}, 8)}{8}",
         r"s_5 = \begin{cases} 1.0 & \text{bank rank} \le 25 \\ 0.9 & \text{bank rank} \le 50 \\ 0.8 & \text{bank rank} \le 100 \\ 0.7 & \text{otherwise} \\ 0.6 & \text{absent} \end{cases}",
         r"J(A, B) = \frac{|A \cap B|}{|A \cup B|}",
         r"s_6 = 0.9 \text{ for every fact kind (1M slots only)}",
@@ -382,12 +380,12 @@ def main():
         "<table><thead><tr><th style=\"width:16%%\">Unit</th>%s</tr></thead>"
         "<tbody>%s</tbody></table>"
         "<p>The SETTER score is the sum of the rounded point values of 7 "
-        "signals, with weights summing to exactly 100.00. Signal 6 (fact "
+        "base signals, with weights summing to exactly 100.00, plus the "
+        "N1 cluster-richness tie-breaker of up to 2.00. Signal 6 (fact "
         "kind) applies only to 1-mark slots; for other slots its 10.00 "
-        "moves to signal 1. A diversity bonus of 5.00 is added at selection "
-        "time when a question is the first from its NCERT section in its "
-        "chapter; the final score is the SETTER score plus the bonus, "
-        "capped at 100.00.</p>"
+        "moves to signal 1. The final score is the SETTER score capped "
+        "at 100.00, so a question whose SETTER score exceeds 100.00 "
+        "still prints a final score out of 100.</p>"
         "<table><thead><tr><th style=\"width:10%%\">Signal</th>"
         "<th style=\"width:55%%\">Name</th><th style=\"width:35%%\">Max points</th></tr></thead><tbody>"
         % (totals["base_slots"], totals["base_marks"], totals["or_slots"],
@@ -395,13 +393,12 @@ def main():
            tier_head, bp_rows)
         + "".join("<tr><td>%s</td><td>%s</td><td>%.2f</td></tr>" % (num, name, cap)
                   for num, name, _, cap in MECH_NAMES)
-        + "<tr><td>Bonus</td><td>Diversity bonus (selection)</td><td>5.00</td></tr>"
         + "</tbody></table></section>")
 
     # Section 2: ledger.
     section2 = ("<section><h2>2. Ranked ledger</h2>"
-                "<p>All %d ranked questions, with every signal point, the "
-                "diversity bonus, and the final score. Read the final score "
+                "<p>All %d ranked questions, with every signal point "
+                "including N1, and the final score. Read the final score "
                 "column for the order; read the signal columns for why.</p>"
                 % len(records) + ledger_html(records) + "</section>")
 
@@ -422,17 +419,17 @@ def main():
         q_blocks.append(
             "<section class=\"question\"><h3>Rank #%02d | Final score %.2f / 100.00 | "
             "Slot %s | Section %s (%dM, %s) | Unit %d: %s</h3>"
-            "<p class=\"q-meta\">%s | SETTER %.2f | Diversity bonus %+0.2f | %s</p>"
+            "<p class=\"q-meta\">%s | SETTER %.2f | N1 cluster %+.2f | %s</p>"
             "<div class=\"q-stem\">%s%s%s</div>%s"
-            "<p class=\"score-strip\">Score %.2f / 100.00 (SETTER %.2f, diversity bonus %+0.2f)</p>"
+            "<p class=\"score-strip\">Score %.2f / 100.00 (SETTER %.2f, N1 cluster %+.2f)</p>"
             "%s<p><b>Point and slot basis:</b> %s</p><hr></section>"
             % (r["precedence_rank"], r["final_score"],
                html_mod.escape(str(r["exam_q_label"])), r["exam_section"],
                tier_of(r), html_mod.escape(str(r["format"])),
                r["unit"], html_mod.escape(str(r["unit_title"])),
-               prov, r["setter_score"], r["diversity_bonus"], role,
+               prov, r["setter_score"], r["points_breakdown"].get("N1", 0.0), role,
                stem_html, subs, opts, figure,
-               r["final_score"], r["setter_score"], r["diversity_bonus"],
+               r["final_score"], r["setter_score"], r["points_breakdown"].get("N1", 0.0),
                pt_grid_html(r), basis))
     section3 = ("<section><h2>3. Ranked questions with point breakdowns</h2>"
                 "<p>Questions only. No answers, no solutions, no answer keys.</p>"
@@ -483,17 +480,20 @@ def main():
                 "the rounded point values, never the rounded unrounded total. "
                 "Each signal contributes its weight times its normalised "
                 "value, rounded to two decimals first, and the seven rounded "
-                "contributions are then added. That order matters: rounding "
-                "each part before adding is what makes every printed score "
-                "recompute exactly from its parts.</p>"
+                "base contributions plus the rounded N1 contribution are "
+                "then added. That order matters: rounding each part before "
+                "adding is what makes every printed score recompute exactly "
+                "from its parts. The final score is the SETTER score capped "
+                "at 100.00.</p>"
                 + meth_html[0] +
-                "<p><b>Diversity bonus.</b> The final score adds the "
-                "diversity bonus to the SETTER score, capped at 100.00. The "
-                "bonus is 5.00 when the question is the first from its NCERT "
-                "section in its chapter, and 0.00 otherwise. A setter spreads "
-                "questions across a chapter's sections instead of taking them "
-                "all from one section, so the first question from a new "
-                "section is worth more at selection time. The bonus is "
+                "<p><b>Cluster richness (N1).</b> The final score is the "
+                "SETTER score capped at 100.00; there is no bonus added on "
+                "top. N1 is a tie-breaker inside the SETTER score: a "
+                "candidate whose (chapter, subtopic) cluster holds more "
+                "NCERT items scores up to 2.00 more, at 2.00 times "
+                "min(cluster size, 8) / 8. A rich cluster means the setter "
+                "has many nearby questions to draw on, so the topic is a "
+                "likely source; a lone item scores 0.25. The N1 points are "
                 "printed next to every rank, so the SETTER score itself "
                 "always equals the sum of its signal points.</p>"
                 + meth_html[1] +

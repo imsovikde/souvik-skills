@@ -27,8 +27,10 @@ Checks (all counted, all printed; exit non-zero on any failure):
   Hygiene checks (also counted): em/en dashes 0, external URLs 0,
   honest verification statement present verbatim.
   17. Manifest (only when --manifest is given): the manifest uses
-      setter_score, its points conserve to the SETTER score, and no
-      tab10 reference appears anywhere in it.
+      setter_score, its points (seven base signals plus N1) conserve
+      to the SETTER score, final_score equals min(100.00, setter_score),
+      format_fallback is a bool, the mechanism is SETTER v2 with N1
+      frozen at 2.00, and no tab10 reference appears anywhere in it.
 
 Usage:
   python verify_predictor.py --html doc.html --pdf doc.pdf
@@ -431,8 +433,11 @@ def check_no_overflow(pdf_path):
 def check_manifest_setter(manifest_path):
     """The manifest must use setter_score and contain no tab10
     reference anywhere. Every record must carry setter_score with a
-    points breakdown that sums to it, and the manifest mechanism must
-    be SETTER. Returns True on PASS, False on FAIL."""
+    points breakdown of the seven base signals plus N1 that sums to
+    it, final_score equal to min(100.00, setter_score), and a boolean
+    format_fallback; the manifest mechanism must be SETTER v2 with
+    the frozen N1 weight of 2.00. Returns True on PASS, False on
+    FAIL."""
     try:
         raw = open(manifest_path, encoding="utf-8").read()
         manifest = json.loads(raw)
@@ -445,6 +450,11 @@ def check_manifest_setter(manifest_path):
     meta = manifest.get("meta", {})
     if meta.get("mechanism") != "SETTER":
         problems.append("manifest mechanism is not SETTER")
+    if meta.get("mechanism_version") != "v2":
+        problems.append("manifest mechanism_version is not v2")
+    frozen = dict(meta.get("frozen_signals", []))
+    if frozen != {"N1": 2.0}:
+        problems.append("manifest frozen signals are not {N1: 2.0}")
     weights = dict(meta.get("weights", []))
     if weights and abs(sum(weights.values()) - 100.0) > 1e-9:
         problems.append("manifest weights do not sum to 100.00")
@@ -458,18 +468,29 @@ def check_manifest_setter(manifest_path):
             problems.append("rank %s has no setter_score" % r.get("precedence_rank"))
             continue
         pts = r.get("points_breakdown", {})
-        if set(pts) != {"S1", "S2", "S3", "S4", "S5", "S6", "S7"}:
-            problems.append("rank %s points are not the seven SETTER signals"
+        if set(pts) != {"S1", "S2", "S3", "S4", "S5", "S6", "S7", "N1"}:
+            problems.append("rank %s points are not the seven SETTER signals plus N1"
                             % r.get("precedence_rank"))
         elif abs(round(sum(pts.values()), 2) - r["setter_score"]) > 1e-6:
             problems.append("rank %s points sum %s != setter_score %s"
                             % (r.get("precedence_rank"),
                                round(sum(pts.values()), 2), r["setter_score"]))
+        if "N1" not in r.get("s_values", {}):
+            problems.append("rank %s has no N1 value" % r.get("precedence_rank"))
+        if not isinstance(r.get("format_fallback"), bool):
+            problems.append("rank %s format_fallback is not a bool"
+                            % r.get("precedence_rank"))
+        if "final_score" in r:
+            expect_final = round(min(100.0, r["setter_score"]), 2)
+            if abs(r["final_score"] - expect_final) > 1e-6:
+                problems.append("rank %s final %s != min(100, setter) %s"
+                                % (r.get("precedence_rank"), r["final_score"],
+                                   expect_final))
     if problems:
         fail("manifest-setter", "; ".join(problems[:5]))
         return False
-    ok("manifest-setter", "%d records, setter_score conserved, 0 tab10 references"
-       % len(records))
+    ok("manifest-setter", "%d records, setter_score conserved, N1 frozen at 2.00, "
+       "0 tab10 references" % len(records))
     return True
 
 
@@ -622,15 +643,20 @@ def self_test():
         # manifest fixtures: a SETTER manifest must pass, a manifest
         # carrying a tab10 reference must fail
         good_manifest = {
-            "schema": "exam-predictor-manifest/2",
-            "meta": {"mechanism": "SETTER",
+            "schema": "exam-predictor-manifest/3",
+            "meta": {"mechanism": "SETTER", "mechanism_version": "v2",
+                     "frozen_signals": [["N1", 2.0]],
                      "weights": [["S1", 30.0], ["S2", 20.0], ["S3", 15.0],
                                  ["S4", 5.0], ["S5", 10.0], ["S6", 10.0],
                                  ["S7", 10.0]]},
-            "records": [{"precedence_rank": 1, "setter_score": 50.0,
+            "records": [{"precedence_rank": 1, "setter_score": 50.25,
+                         "final_score": 50.25, "format_fallback": False,
+                         "s_values": {"S1": 0.5, "S2": 0.5, "S3": 0.5,
+                                      "S4": 0.5, "S5": 0.5, "S6": 0.5,
+                                      "S7": 0.5, "N1": 0.125},
                          "points_breakdown": {"S1": 15.0, "S2": 10.0, "S3": 7.5,
                                               "S4": 2.5, "S5": 5.0, "S6": 5.0,
-                                              "S7": 5.0}}],
+                                              "S7": 5.0, "N1": 0.25}}],
         }
         good_path = os.path.join(d, "good_manifest.json")
         open(good_path, "w", encoding="utf-8").write(json.dumps(good_manifest))

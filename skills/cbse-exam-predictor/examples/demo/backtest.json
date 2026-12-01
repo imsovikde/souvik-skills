@@ -1,16 +1,16 @@
 {
   "by_section": {
     "A": {
-      "marks": "2/16",
-      "slots": "2/16"
+      "marks": "3/16",
+      "slots": "3/16"
     },
     "B": {
-      "marks": "0/16",
-      "slots": "0/8"
+      "marks": "2/16",
+      "slots": "1/8"
     },
     "C": {
-      "marks": "9/27",
-      "slots": "3/9"
+      "marks": "6/27",
+      "slots": "2/9"
     },
     "D": {
       "marks": "0/8",
@@ -21,31 +21,34 @@
       "slots": "0/6"
     }
   },
-  "coverage": 5,
-  "global_coverage": 11,
+  "cell_primaries_only": 6,
+  "coverage": 6,
+  "global_coverage": 12,
   "global_hit_slots": [
     "Q04",
     "Q10",
+    "Q14",
     "Q16",
     "Q17-OR",
+    "Q18",
     "Q20",
     "Q20-OR",
     "Q22-OR",
     "Q23",
     "Q25",
-    "Q25-OR",
     "Q32"
   ],
   "global_marks_hit": 26,
   "global_marks_pct": 26.8,
   "global_marks_total": 97,
-  "global_pct": 26.8,
+  "global_pct": 29.3,
   "hit_slots": [
     "Q04",
-    "Q10",
+    "Q14",
+    "Q16",
+    "Q18",
     "Q22-OR",
-    "Q23",
-    "Q25-OR"
+    "Q23"
   ],
   "marks_hit": 11,
   "marks_pct": 11.3,
@@ -59,15 +62,13 @@
     "Q07",
     "Q08",
     "Q09",
+    "Q10",
     "Q11",
     "Q12",
     "Q13",
-    "Q14",
     "Q15",
-    "Q16",
     "Q17",
     "Q17-OR",
-    "Q18",
     "Q19",
     "Q20",
     "Q20-OR",
@@ -76,6 +77,7 @@
     "Q22",
     "Q24",
     "Q25",
+    "Q25-OR",
     "Q26",
     "Q27",
     "Q28",
@@ -88,7 +90,22 @@
     "Q33",
     "Q33-OR"
   ],
-  "pct": 12.2,
-  "same_role_coverage": 4,
+  "pct": 14.6,
+  "primaries_marks_hit": 23,
+  "primaries_only": 11,
+  "primaries_slots": [
+    "Q04",
+    "Q10",
+    "Q14",
+    "Q16",
+    "Q17-OR",
+    "Q18",
+    "Q20",
+    "Q20-OR",
+    "Q22-OR",
+    "Q23",
+    "Q32"
+  ],
+  "same_role_coverage": 6,
   "total": 41
 }

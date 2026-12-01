@@ -14,15 +14,100 @@
   ],
   "questions": [
     {
-      "stem": "Derive Hooke's law: stress is proportional to strain within the elastic limit, $\\mathrm{stress} = \\mathrm{modulus} \\times \\mathrm{strain}$.",
+      "stem": "Derive the work done by a constant force as $W = \\mathbf{F} \\cdot \\mathbf{d} = F d \\cos \\theta$ and explain when work is positive, negative or zero.",
       "options": [],
       "subparts": [
-        "Interpret Fig. 8.3, the stress-strain curve for the elastic tissue of the aorta, and explain what its large elastic region shows."
+        "Statement 1: Force of friction is a conservative force. Statement 2: Work done against friction is not zero when the initial and final points are the same. State, with reasons, whether each statement is true or false."
       ],
       "figure_svg": "",
       "rank": 11,
-      "point_basis": "Final score 100.00 (SETTER 97.00, diversity bonus +5.00). Won the Unit 8 Section B cell on NCERT 8.3 (derivation); absent from all three past papers; KV bank rank 117.",
-      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.3 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+      "point_basis": "Final score 99.25 (SETTER 99.25, N1 cluster +1.25). Won the Unit 5 Section B cell on NCERT 5.3 (derivation); absent from all three past papers; KV bank rank 85.",
+      "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.3 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the position of the centre of mass of a system of particles as $\\mathbf{R} = \\frac{m_1 \\mathbf{r}_1 + m_2 \\mathbf{r}_2 + \\cdots}{m_1 + m_2 + \\cdots}$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 12,
+      "point_basis": "Final score 99.25 (SETTER 99.25, N1 cluster +1.25). Reserve rank: top reserve by best-section SETTER score. NCERT 6.2 (derivation); absent from all three past papers; KV bank rank 75.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.2 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Assertion (A): A particle thrown up has zero velocity at its uppermost point but non-zero acceleration at that instant. Reason (R): The acceleration at that instant continues to be the acceleration due to gravity.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is not the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 13,
+      "point_basis": "Final score 99.25 (SETTER 99.25, N1 cluster +1.25). Won the Unit 2 Section A cell on NCERT Points to Ponder 4 / AR pair (text_fact); absent from all three past papers; KV bank rank 44.",
+      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, Points to Ponder 4 / AR pair | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Assertion (A): The kinematic equations of motion are true only when acceleration is constant in magnitude and direction. Reason (R): The definitions of instantaneous velocity and acceleration are exact and always correct, while the kinematic equations hold only for constant acceleration.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is not the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 14,
+      "point_basis": "Final score 99.25 (SETTER 99.25, N1 cluster +1.25). Won the Unit 2 Section A cell on NCERT Points to Ponder 6 / AR pair (text_fact); absent from all three past papers; KV bank rank 44.",
+      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, Points to Ponder 6 / AR pair | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "State whether the escape speed of a body from the Earth depends on (i) the mass of the body, (ii) the location of projection, (iii) the direction of projection, and (iv) the height of the launch location. Give reasons.",
+      "options": [],
+      "subparts": [
+        "Derive the escape speed of a body from the Earth as $v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR}$ and evaluate it as $11.2\\ \\mathrm{km\\,s^{-1}}$."
+      ],
+      "figure_svg": "",
+      "rank": 15,
+      "point_basis": "Final score 99.00 (SETTER 99.00, N1 cluster +1.00). Won the Unit 7 Section B cell on NCERT 7.7 (exercise); absent from all three past papers; KV bank rank 56.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.7 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Assertion (A): A ball thrown upward has zero velocity at its maximum height but its acceleration is not zero. Reason (R): The force on the ball continues to be its weight $mg$ and the acceleration is $g$.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is not the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 16,
+      "point_basis": "Final score 99.00 (SETTER 99.00, N1 cluster +1.00). Won the Unit 4 Section A cell on NCERT Points to Ponder 2 / AR pair (text_fact); absent from all three past papers; KV bank rank 44.",
+      "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, Points to Ponder 2 / AR pair | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following statements about the spring force and the potential energy of a stretched spring is correct?",
+      "options": [
+        "The spring force is $F = kx$ and the potential energy of a stretched spring is $k x^2$.",
+        "The spring force is $F = -kx$ and the potential energy of a stretched spring is $\\frac{1}{2} k x$.",
+        "The spring force is $F = -kx$, where $k$ is the spring constant, and the potential energy of a stretched spring is $\\frac{1}{2} k x^2$.",
+        "The spring force is $F = -kx$ and the potential energy of a stretched spring is $-\\frac{1}{2} k x^2$."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 17,
+      "point_basis": "Final score 99.00 (SETTER 99.00, N1 cluster +1.00). Won the Unit 5 Section A cell on NCERT 5.9 (text_fact); absent from all three past papers; KV bank rank 42.",
+      "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.9 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the moment of inertia of a thin ring of radius $R$ and mass $M$ rotating in its own plane about its centre as $I = M R^2$, and show from Table 6.1 that every listed moment of inertia can be written as $I = M k^2$ where $k$ is the radius of gyration.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 18,
+      "point_basis": "Final score 98.75 (SETTER 98.75, N1 cluster +1.75). Reserve rank: top reserve by best-section SETTER score. NCERT 6.9 (derivation); absent from all three past papers; KV bank rank 192.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.9 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
     },
     {
       "stem": "Which of the following is the defining property of a conservative force?",
@@ -34,112 +119,18 @@
       ],
       "subparts": [],
       "figure_svg": "",
-      "rank": 12,
-      "point_basis": "Final score 100.00 (SETTER 97.00, diversity bonus +5.00). Won the Unit 5 Section A cell on NCERT 5.7 (text_fact); absent from all three past papers; KV bank rank 85.",
+      "rank": 19,
+      "point_basis": "Final score 98.75 (SETTER 98.75, N1 cluster +1.75). Won the Unit 5 Section A cell on NCERT 5.7 (text_fact); absent from all three past papers; KV bank rank 85.",
       "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.7 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
     },
     {
-      "stem": "The work done by a variable force equals:",
-      "options": [
-        "the slope of the force versus displacement graph",
-        "the product of the maximum force and the total displacement",
-        "the area under the displacement versus time graph",
-        "the area under the force versus displacement graph"
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 13,
-      "point_basis": "Final score 100.00 (SETTER 97.00, diversity bonus +5.00). Won the Unit 5 Section A cell on NCERT 5.5 (text_fact); absent from all three past papers; KV bank rank 52.",
-      "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.5 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "In the analogy between translational and rotational motion (NCERT Table 6.2), which of the following pairings is correct?",
-      "options": [
-        "displacement with angle, velocity with angular velocity, mass with torque, force with moment of inertia",
-        "displacement with angle, velocity with angular velocity, mass with moment of inertia, force with torque, kinetic energy $\\frac{1}{2}mv^2$ with $\\frac{1}{2}I\\omega^2$",
-        "displacement with angular velocity, velocity with angle, mass with torque, force with moment of inertia",
-        "displacement with angle, velocity with angular velocity, mass with torque, force with angular momentum"
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 14,
-      "point_basis": "Final score 100.00 (SETTER 97.00, diversity bonus +5.00). Won the Unit 6 Section A cell on NCERT 6.10 (text_fact); absent from all three past papers; KV bank rank 64.",
-      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.10 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "How does the acceleration due to gravity vary with depth below the Earth's surface?",
-      "options": [
-        "It decreases with depth and becomes zero at the centre of the Earth (for a uniform-density sphere).",
-        "It increases with depth and is maximum at the centre of the Earth.",
-        "It stays constant with depth and equals its surface value everywhere inside.",
-        "It decreases with depth and becomes infinite at the centre of the Earth."
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 15,
-      "point_basis": "Final score 100.00 (SETTER 97.00, diversity bonus +5.00). Won the Unit 7 Section A cell on NCERT 7.6 (text_fact); absent from all three past papers; KV bank rank 61.",
-      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.6 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "Which of the following statements about escape speed from the Earth's surface is correct?",
-      "options": [
-        "The escape speed is $11.2\\ \\mathrm{km\\,s^{-1}}$ and it increases with the mass of the escaping body.",
-        "The escape speed is $7.9\\ \\mathrm{km\\,s^{-1}}$ and it is independent of the mass of the escaping body.",
-        "The escape speed is $11.2\\ \\mathrm{km\\,s^{-1}}$ and it is independent of the mass of the escaping body.",
-        "The escape speed is $11.2\\ \\mathrm{km\\,s^{-1}}$ and it depends on the direction of projection."
-      ],
-      "subparts": [],
-      "figure_svg": "",
-      "rank": 16,
-      "point_basis": "Final score 100.00 (SETTER 97.00, diversity bonus +5.00). Won the Unit 7 Section A cell on NCERT 7.8 (text_fact); absent from all three past papers; KV bank rank 56.",
-      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.8 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "Find the maximum horizontal distance a ball thrown with speed $40\\ \\mathrm{m\\,s^{-1}}$ can go without hitting the ceiling of a long hall $25\\ \\mathrm{m}$ high.",
+      "stem": "Give the magnitude and direction of the net force on a stone of mass $0.1\\ \\mathrm{kg}$ (a) just after it is dropped from the window of a stationary train, (b) just after it is dropped from a train running at constant velocity $36\\ \\mathrm{km/h}$, (c) just after it is dropped from a train accelerating at $1\\ \\mathrm{m\\,s^{-2}}$, (d) lying on the floor of a train accelerating at $1\\ \\mathrm{m\\,s^{-2}}$, the stone being at rest relative to the train. Neglect air resistance throughout.",
       "options": [],
-      "subparts": [
-        "Find how high above the ground a cricketer can throw a ball if he can throw it to a maximum horizontal distance of $100\\ \\mathrm{m}$.",
-        "A cricket ball is thrown at $28\\ \\mathrm{m\\,s^{-1}}$ in a direction $30^\\circ$ above the horizontal. Calculate (a) the maximum height, (b) the time taken to return to the same level and (c) the distance from the thrower to the point of return."
-      ],
-      "figure_svg": "",
-      "rank": 17,
-      "point_basis": "Final score 100.00 (SETTER 96.50, diversity bonus +5.00). Won the Unit 3 Section C cell on NCERT 3.12 (exercise); closest past-paper item Paper 1 Q5 (token similarity 0.31); KV bank rank 119.",
-      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.12 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 1 Q5 (0.31)"
-    },
-    {
-      "stem": "Figure 4.16 of the NCERT textbook shows the position-time graph of a particle of mass $4\\ \\mathrm{kg}$. From the graph, find (a) the force on the particle for $t < 0$, $t > 4\\ \\mathrm{s}$ and $0 < t < 4\\ \\mathrm{s}$, and (b) the impulse at $t = 0$ and $t = 4\\ \\mathrm{s}$. Consider one-dimensional motion only.",
-      "options": [],
-      "subparts": [
-        "Interpret the position-time graph of the particle of mass $4\\ \\mathrm{kg}$ used in Exercise 4.14: find the force in the intervals $t < 0$, $t > 4\\ \\mathrm{s}$ and $0 < t < 4\\ \\mathrm{s}$ and the impulse at $t = 0$ and $t = 4\\ \\mathrm{s}$.",
-        "Find the force acting on a particle of mass $m$ whose motion is described by $y = ut + \\frac{1}{2} g t^2$.",
-        "State the SI unit of force: one newton is the force that causes an acceleration of $1\\ \\mathrm{m\\,s^{-2}}$ to a mass of $1\\ \\mathrm{kg}$, so $1\\ \\mathrm{N} = 1\\ \\mathrm{kg\\,m\\,s^{-2}}$."
-      ],
-      "figure_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 260' width='560' height='260' fill='none' stroke='#111827' stroke-width='1.5' font-family='sans-serif' font-size='13'><defs><marker id='arrow-r18' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#111827' stroke='none'/></marker></defs><line x1='70' y1='230' x2='70' y2='15' marker-end='url(#arrow-r18)'/><line x1='70' y1='230' x2='530' y2='230' marker-end='url(#arrow-r18)'/><text x='78' y='30' stroke='none' fill='#111827'>x (m)</text><text x='500' y='222' stroke='none' fill='#111827'>t (s)</text><line x1='70' y1='230' x2='170' y2='230' stroke='#9ca3af'/><line x1='170' y1='230' x2='370' y2='80' stroke='#111827' stroke-width='2'/><line x1='370' y1='80' x2='520' y2='80' stroke='#9ca3af'/><circle cx='370' cy='80' r='4' fill='#111827' stroke='none'/><text x='378' y='72' stroke='none' fill='#111827'>(4 s, 3 m)</text><text x='176' y='222' stroke='none' fill='#111827'>0</text><text x='60' y='84' stroke='none' fill='#111827'>3</text><text x='362' y='248' stroke='none' fill='#111827'>4</text></svg>",
-      "rank": 18,
-      "point_basis": "Final score 100.00 (SETTER 96.50, diversity bonus +5.00). Won the Unit 4 Section D cell on NCERT 4.14 (exercise); closest past-paper item Paper 2 Q24 (token similarity 0.32); KV bank rank 197.",
-      "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.14 | [4 Marks] | numerical | Closest past-paper item by token similarity: Paper 2 Q24 (0.32)"
-    },
-    {
-      "stem": "Check the dimensional consistency of the equation $x = x_0 + v_0 t + \\frac{1}{2} a t^2$ by showing that each term has dimension $[L]$.",
-      "options": [],
-      "subparts": [
-        "Define dimensional formula as the expression showing how base quantities represent a quantity, and define dimensional equation as the equation equating a quantity with its dimensional formula."
-      ],
-      "figure_svg": "",
-      "rank": 19,
-      "point_basis": "Final score 100.00 (SETTER 96.00, diversity bonus +5.00). Won the Unit 1 Section B cell on NCERT 1.6.1 (derivation); absent from all three past papers; not in the KV bank.",
-      "provenance": "NCERT Class 11 Physics, Chapter 1 Units and Measurement, 1.6.1 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
-    },
-    {
-      "stem": "Derive the universal law of gravitation $F = \\frac{G m_1 m_2}{r^2}$ and explain why it is an inverse square law acting along the line joining the two masses.",
-      "options": [],
-      "subparts": [
-        "State Newton's universal law of gravitation: every body attracts every other body with a force proportional to the product of the masses and inversely proportional to the square of the distance between them."
-      ],
+      "subparts": [],
       "figure_svg": "",
       "rank": 20,
-      "point_basis": "Final score 100.00 (SETTER 96.00, diversity bonus +5.00). Won the Unit 7 Section B cell on NCERT 7.3 (derivation); absent from all three past papers; not in the KV bank.",
-      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.3 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+      "point_basis": "Final score 98.50 (SETTER 98.50, N1 cluster +1.50). Reserve rank: top reserve by best-section SETTER score. NCERT 4.3 (exercise); absent from all three past papers; KV bank rank 118.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.3 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
     }
   ]
 }

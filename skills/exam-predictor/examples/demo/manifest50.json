@@ -1,5 +1,15 @@
 {
   "meta": {
+    "backtest": {
+      "calibration": "The backtest number is an upper bound, not a guarantee for a future paper, because the signals and weights were selected using this paper. A future paper set by a different teacher, or the same teacher with different emphasis, will score lower.",
+      "ceiling": "32/41 = 78.0% (v1 pool); 39/41 = 95.1% (widened pool, extended truth)",
+      "global_primaries_and_siblings": "12/41 = 29.3%",
+      "global_primaries_only": "11/41 = 26.8%",
+      "marks_global": "26/97 = 26.8%",
+      "paper": "CBSE Class 11 Physics Half-Yearly 2026-27, actual paper 30 Nov 2026",
+      "per_section": "6/41 = 14.6% (v1 pool, 624 items); 4/41 = 9.8% (widened pool, 698 items)",
+      "target_75_percent": "not reached"
+    },
     "blueprint": {
       "1": {
         "1": [
@@ -297,11 +307,25 @@
       "total_slots": 38
     },
     "class": "12",
-    "diversity_bonus": 5.0,
     "exam": "CBSE Class 12 Mathematics (041) Board 2026",
+    "frozen_diversity_D": 0.0,
+    "frozen_or_complement_O": 0.0,
+    "frozen_signals": [
+      [
+        "N1",
+        2.0
+      ]
+    ],
     "honest_statement": "This is a precedence prediction, not a guarantee. What was verified to 100% is: 100% of blueprint slots covered, 100% of scores recomputed and conserved, 100% of stems checked against sources, 100% of classifications double-checked. No method can guarantee that all 50 stems will appear verbatim on the private exam paper.",
-    "input_sha256": {},
+    "input_sha256": {
+      "blueprint_maths.json": "2f19845ab3b3b8aed571008ce75713837f916443e9608ba26822c76a6a1f5dc9",
+      "board-2023.txt": "bd021dae7f123af3e70f2fe80180eca348ca3eba8ed90047cc9faec890e25429",
+      "board-2024.txt": "dfc3ae8a6e93b1fae35ad79e34ba9be797e8ce483505ed2f3332a5b63b3ade78",
+      "board-2025.txt": "642fecadcccd6f2d092c8c0374eec198132bd1ac26b494e165d06d1eb244701f",
+      "pool_maths.json": "3da7cd23cbcdde002314522feb87f485d9ad0adeff6ea3d7d34a87d6f4edfd71"
+    },
     "mechanism": "SETTER",
+    "mechanism_version": "v2",
     "min_ranked": 50,
     "recast": {
       "1M_AR": {
@@ -500,11 +524,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q34",
       "exam_section": "D",
       "fact_kind": "not_applicable",
-      "final_score": 84.0,
+      "final_score": 79.25,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -526,6 +549,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 28.0,
         "S2": 16.0,
         "S3": 15.0,
@@ -537,6 +561,7 @@
       "precedence_rank": 1,
       "ref": "ch8_area_curve (NCERT Class 12 Maths Ch 8 Example 3)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.7,
         "S2": 0.8,
         "S3": 1.0,
@@ -546,8 +571,8 @@
         "S7": 1.0
       },
       "section": "D",
-      "selection_score": 84.0,
-      "setter_score": 79.0,
+      "selection_score": 79.25,
+      "setter_score": 79.25,
       "sibling_ids": [
         "m23q35",
         "m25q17"
@@ -564,7 +589,7 @@
       "topic": "ch8_area_curve (NCERT Class 12 Maths Ch 8 Example 3)",
       "unit": 8,
       "unit_title": "Application of Integrals",
-      "unrounded_setter": 79.0
+      "unrounded_setter": 79.25
     },
     {
       "archetype_id": "4_aab0f0cb",
@@ -587,11 +612,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q05",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 82.0,
+      "final_score": 77.25,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -602,6 +626,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 12.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -613,6 +638,7 @@
       "precedence_rank": 2,
       "ref": "ch4_adjoint (NCERT Class 12 Maths Ch 4 Example 12)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.4,
         "S2": 1.0,
         "S3": 1.0,
@@ -622,8 +648,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 82.0,
-      "setter_score": 77.0,
+      "selection_score": 77.25,
+      "setter_score": 77.25,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -634,615 +660,7 @@
       "topic": "ch4_adjoint (NCERT Class 12 Maths Ch 4 Example 12)",
       "unit": 4,
       "unit_title": "Determinants",
-      "unrounded_setter": 77.0
-    },
-    {
-      "archetype_id": "5_31d0b5e3",
-      "cand_idx": 129,
-      "candidate_id": "s24q23",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "5_31d0b5e3",
-        "chapter": 5,
-        "chapter_title": "Continuity and Differentiability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "ch5_logdiff (SQP 2024-25 Q23(b))",
-        "section_key": "ch5_logdiff",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q22",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 77.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 3,
-      "ref": "ch5_logdiff (SQP 2024-25 Q23(b))",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 77.0,
-      "setter_score": 72.0,
-      "sibling_ids": [
-        "s24q17"
-      ],
-      "sibling_tasks": [
-        "The function 𝑓: 𝑅 → 𝑍 defined by f  x    x ; where  .  denotes the greatest integer function, is (A) Continuous at x  2.5 but not differentiable at x  2.5 (B) Not Continuous at x  2.5 but differentiable at x  2.5 (C) Not Continuous at x  2.5 and not differentiable at x  2.5 (D) Continuous as well as differentiable at x  2.5"
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 2,
-      "task": "(b) Differentiate the following function with respect to x : (𝑐𝑜𝑠 𝑥)𝑥 ; (where𝑥 ∈ (0, 2 )).",
-      "task_type": "numerical",
-      "topic": "ch5_logdiff (SQP 2024-25 Q23(b))",
-      "unit": 5,
-      "unit_title": "Continuity and Differentiability",
-      "unrounded_setter": 72.0
-    },
-    {
-      "archetype_id": "13_58cae89a",
-      "cand_idx": 29,
-      "candidate_id": "m23q30",
-      "chapter": 13,
-      "classification": {
-        "archetype_id": "13_58cae89a",
-        "chapter": 13,
-        "chapter_title": "Probability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            1,
-            30,
-            0.89
-          ]
-        ],
-        "ref": "ch13_randomvar (Board 2023 Q30)",
-        "section_key": "ch13_randomvar",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q31",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 76.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          1,
-          30,
-          0.89
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 4,
-      "ref": "ch13_randomvar (Board 2023 Q30)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 76.5,
-      "setter_score": 71.5,
-      "sibling_ids": [
-        "m24q31",
-        "m25q07"
-      ],
-      "sibling_tasks": [
-        "E and F are two independent events such that P( E ) = 0·6 and – – P(E 4 F) = 0·6. Find P(F) and P( E 4 F ). 666 IÊS> K Bg IÊS> _| XrK©-CÎmar` (LA) àH$ma Ho$ àíZ h¢, {OZ_| àË`oH$ Ho$ 5 A§H$ h¢ & é1 – 2 0ù",
-        "IfE and F are two independent events such that P(E) = <, P(F) = >, then P(E/F) is equal to : 1 1 A) = B) = (A) rs (B) 5 2 7 Cc) = D) — (C) 3 (D) 9 __ rs ope ao KX aoe KX"
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 3,
-      "task": "(a) The probability distribution of a random variable X is given below : X 1 2 3 k k k P(X) 2 3 6 (i) Find the value of k. (ii) Find P(1 X < 3). (iii) Find E(X), the mean of X. OR 1 (b) A and B are independent events such that P(A B) = and 4 1 P( A B) = . Find P(A) and P(B). 6",
-      "task_type": "numerical",
-      "topic": "ch13_randomvar (Board 2023 Q30)",
-      "unit": 13,
-      "unit_title": "Probability",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "13_573d7ba2",
-      "cand_idx": 35,
-      "candidate_id": "m23q36",
-      "chapter": 13,
-      "classification": {
-        "archetype_id": "13_573d7ba2",
-        "chapter": 13,
-        "chapter_title": "Probability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "4M_case"
-        ],
-        "paper_refs": [
-          [
-            1,
-            36,
-            0.94
-          ]
-        ],
-        "ref": "ch13_conditional (Board 2023 Q36)",
-        "section_key": "ch13_conditional",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q38",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 76.5,
-      "format": "case study",
-      "format_fallback": false,
-      "format_fit": [
-        "4M_case"
-      ],
-      "marks": 4,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          1,
-          36,
-          0.94
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 5,
-      "ref": "ch13_conditional (Board 2023 Q36)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 76.5,
-      "setter_score": 71.5,
-      "sibling_ids": [
-        "m25q38",
-        "m23q12",
-        "m24q11"
-      ],
-      "sibling_tasks": [
-        "eH == Res, == RATE A bank offers loan to its customers on different types of interest namely, fixed rate, floating rate and variable rate. From the past data with the bank, it is known that a customer avails loan on fixed rate, floating rate or variable rate with probabilities 10%, 20% and 70% respectively. A customer after availing loan can pay the loan or default on loan repayment. The bank data suggests that the probability that a person defaults on loan after availing it at fixed rate, floating rate and variable rate is 5%, 3% and 1% respectively. Based on the above information, answer the following : G) What is the probability that a customer after availing the loan will default on the loan repayment ? 2 Gi) A customer after availing the loan, defaults on loan repayment. What is the probability that he availed the loan at a variable rate of interest ? 2 rs Bee 65/11 yee QQ —_—_—_j—_j\\j\\N_jqqq",
-        "If P = 0·3, P(A) = 0·4 and P(B) = 0·8, then P is equal to : B A (a) 0·6 (b) 0·3 (c) 0·06 (d) 0·4 3x 5, x 2",
-        "If P(A|B) = P(A¢|B), then which of the following statements is true ? (A) P(A) = P(A¢) (B) P(A) = 2 P(B) 1 (C) P(A 3 B) = P(B) (D) P(A 3 B) = 2 P(B) 2 x +1 x –1"
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 4,
-      "task": "There are different types of Yoga which involve the usage of different poses of Yoga Asanas, Meditation and Pranayam as shown in the figure below : Anusara Yoga Kundalini Yoga Vinyasa Yoga Bikram Yoga Hatha Yoga Types of Yoga ZrMo Xr JB© doZ-AmH¥${V _|, EH$ gmogmBQ>r Ho$ bmoJm| Ûmam {H$E JE VrZ {d{^Þ àH$ma Ho$ `moJ A, B VWm C H$s àm{`H$VmAm| H$mo Xem©`m J`m h¡ & `h ^r {X`m J`m h¡ {H$ EH$ gXñ` Ûmam C àH$ma Ho$ `moJ H$aZo H$s àm{`H$Vm 0·44 h¡ & Cn`w©º$ gyMZmAm| Ho$ AmYma na, {ZåZ àíZm| Ho$ CÎma Xr{OE : (i) x H$m _mZ kmV H$s{OE & 1 (ii) y H$m _mZ kmV H$s{OE & 1 C (iii) (H$) P kmV H$s{OE & 2 B AWdm (iii) (I) àm{`H$Vm kmV H$s{OE {H$ gmogmBQ>r H$m EH$ `mÑÀN>`m MwZm J`m gXñ` A `m B àH$ma H$m `moJ H$aVm h¡ naÝVw C àH$ma H$m Zht & 2 àH$aU AÜ``Z 2",
-      "task_type": "numerical",
-      "topic": "ch13_conditional (Board 2023 Q36)",
-      "unit": 13,
-      "unit_title": "Probability",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "5_c34e8ba3",
-      "cand_idx": 37,
-      "candidate_id": "m23q38",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "5_c34e8ba3",
-        "chapter": 5,
-        "chapter_title": "Continuity and Differentiability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "4M_case"
-        ],
-        "paper_refs": [
-          [
-            1,
-            38,
-            0.92
-          ]
-        ],
-        "ref": "ch5_differentiability (Board 2023 Q38)",
-        "section_key": "ch5_differentiability",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q37",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 76.5,
-      "format": "case study",
-      "format_fallback": false,
-      "format_fit": [
-        "4M_case"
-      ],
-      "marks": 4,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          1,
-          38,
-          0.92
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 6,
-      "ref": "ch5_differentiability (Board 2023 Q38)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 76.5,
-      "setter_score": 71.5,
-      "sibling_ids": [
-        "s25q26a",
-        "m25q05",
-        "m23q24"
-      ],
-      "sibling_tasks": [
-        "𝑑𝑦 log 𝑥 If 𝑥 𝑦 = 𝑒 𝑥−𝑦 prove that 𝑑𝑥 = (log(𝑥𝑒))2 and hence find its value at 𝑥 = 𝑒. 3 OR 𝑑2 𝑦",
-        "Iff(x) = | x | + | x«-1 |, then which of the following is correct ? (A) f(x) is both continuous and differentiable, at x= 0 and x=1. (B) f(x) is differentiable but not continuous, at x= 0 and x=1. (C) f(x) is continuous but not differentiable, at x=0 and x= 1. (D) f(x) is neither continuous nor differentiable, at x =0 and x= 1.",
-        "If y = (x + x 1 )2, then show that (x2 1) = 4y2. dx 16 sin x"
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 4,
-      "task": "The equation of the path traced by a roller-coaster is given by the polynomial f(x) = a(x + 9) (x + 1) (x 3). If the roller-coaster crosses y-axis at a point (0, 1), answer the following : (i) Find the value of 2 (ii) Find f (x) at x = 1. 2",
-      "task_type": "numerical",
-      "topic": "ch5_differentiability (Board 2023 Q38)",
-      "unit": 5,
-      "unit_title": "Continuity and Differentiability",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "6_12eb7285",
-      "cand_idx": 101,
-      "candidate_id": "m25q26",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "6_12eb7285",
-        "chapter": 6,
-        "chapter_title": "Application of Derivatives",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            3,
-            26,
-            0.88
-          ]
-        ],
-        "ref": "ch6_rate (Board 2025 Q26)",
-        "section_key": "ch6_rate",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q26",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 76.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          3,
-          26,
-          0.88
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 7,
-      "ref": "ch6_rate (Board 2025 Q26)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 76.5,
-      "setter_score": 71.5,
-      "sibling_ids": [
-        "s25q09",
-        "m25q24"
-      ],
-      "sibling_tasks": [
-        "A function 𝑓(𝑥) = 10 − 𝑥 − 2𝑥 2 is increasing on the interval 1 1 1 1 1 1 (A) (−∞, − 4] (B) (−∞, 4) (C) [− 4 , ∞) (D)[− 4 , 4]",
-        "Find the intervals in which function f(x) = 5x? — 3x2 is (i) increasing (ii) decreasing."
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 3,
-      "task": "The side of an equilateral triangle is increasing at the rate of 3 cm/s. At what rate its area increasing when the side of the triangle is 15 cm ?",
-      "task_type": "numerical",
-      "topic": "ch6_rate (Board 2025 Q26)",
-      "unit": 6,
-      "unit_title": "Application of Derivatives",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "7_4cceaba8",
-      "cand_idx": 103,
-      "candidate_id": "m25q28",
-      "chapter": 7,
-      "classification": {
-        "archetype_id": "7_4cceaba8",
-        "chapter": 7,
-        "chapter_title": "Integrals",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            3,
-            28,
-            0.5
-          ]
-        ],
-        "ref": "ch7_indefinite (Board 2025 Q28)",
-        "section_key": "ch7_indefinite",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q28",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 76.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          3,
-          28,
-          0.5
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 8,
-      "ref": "ch7_indefinite (Board 2025 Q28)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 76.5,
-      "setter_score": 71.5,
-      "sibling_ids": [
-        "m24q33",
-        "s25q33b"
-      ],
-      "sibling_tasks": [
-        "(a) Evaluate : p ò 4 sin x + cos x dx 0 9 + 16 sin 2x OR (b) Evaluate : p ò0 2 sin 2x tan–1 (sin x) dx x2 y2",
-        "(3 sin 𝜃−2) cos 𝜃 Find ∫ 5−𝑐𝑜𝑠2 𝜃−4 sin 𝜃 𝑑𝜃"
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 3,
-      "task": "(a) Find: J e+sn® dx 1+cosx OR a 4 dx (b) Evaluate : | ———— J cos’*x ¥2 sin 2x > A A A",
-      "task_type": "numerical",
-      "topic": "ch7_indefinite (Board 2025 Q28)",
-      "unit": 7,
-      "unit_title": "Integrals",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "1_795247ae",
-      "cand_idx": 112,
-      "candidate_id": "m25q37",
-      "chapter": 1,
-      "classification": {
-        "archetype_id": "1_795247ae",
-        "chapter": 1,
-        "chapter_title": "Relations and Functions",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "4M_case"
-        ],
-        "paper_refs": [
-          [
-            3,
-            37,
-            0.95
-          ]
-        ],
-        "ref": "ch1_relations (Board 2025 Q37)",
-        "section_key": "ch1_relations",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q36",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 76.5,
-      "format": "case study",
-      "format_fallback": false,
-      "format_fit": [
-        "4M_case"
-      ],
-      "marks": 4,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          3,
-          37,
-          0.95
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 9,
-      "ref": "ch1_relations (Board 2025 Q37)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 76.5,
-      "setter_score": 71.5,
-      "sibling_ids": [
-        "s24q37",
-        "m24q26",
-        "m24q01"
-      ],
-      "sibling_tasks": [
-        "An organization conducted bike race under 2 different categories-boys and girls. In all, there were 250 participants. Among all of them finally three from Category 1 and two from Category 2 were selected for the final race. Ravi forms two sets B and G with these participants for his college project. Let B  b1 , b2 , b3  , G   g1 , g2  where B represents the set of boys selected and G the set of girls who were selected for the final race. Ravi decides to explore these sets for various types of relations and functions. On the basis of the above information, answer the following questions: (i) Ravi wishes to form all the relations possible from B to G . How many such relations are possible? 1 Mark  (ii) Write the smallest equivalence relation on G. 1 Mark  (iii) (a) Ravi defines a relation from B to B as 𝑹𝟏 = {(𝒃𝟏 , 𝒃𝟐 ), (𝒃𝟐 , 𝒃𝟏 )}. Write the minimum ordered pairs to be added in 𝑹𝟏 so that it becomes (A) reflexive but not symmetric, (B) reflexive and symmetric but not transitive.  2 Marks  OR (iii) (b) If the track of the final race (for the biker b1 ) follows the curve 𝑥 2 = 4𝑦; (where0 ≤ 𝑥 ≤ 20√2&0 ≤ 𝑦 ≤ 200), then state whether the track represents a one-one and onto function or not. (Justify).  2 Marks  Case Study- 3",
-        "(a) A relation R on set A = {1, 2, 3, 4, 5} is defined as R = {(x, y) : |x2 – y2| < 8}. Check whether the relation R is reflexive, symmetric and transitive. OR (b) A function f is defined from R ® R as f(x) = ax + b, such that f(1) = 1 and f(2) = 3. Find function f(x). Hence, check whether function f(x) is one-one and onto or not. 666",
-        "A function f : R+ ® R (where R+ is the set of all non-negative real numbers) defined by f(x) = 4x + 3 is : (A) one-one but not onto (B) onto but not one-one (C) both one-one and onto (D) neither one-one nor onto"
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 4,
-      "task": "A class-room teacher is keen to assess the learning of her students the concept of “relations” taught to them. She writes the following five relations each defined on the set A = {1, 2, 3}: R, = {(2, 3), (8, 2)} R, = {(1, 2), (1, 3), (8, 2)} R, = {(1, 2), (2, 1), (1, 1} R, = {(1, 1), (1, 2), (3, 3), (2, 2)} R; = {(, 1), (1, 2), (8, 3), 2, 2), (2, 1), 2, 3), (8, 2)} The students are asked to answer the following questions about the above relations : Gi) Identify the relation which is reflexive, transitive but not symmetric. (ii) Identify the relation which is reflexive and symmetric but not transitive. (iii) (a) Identify the relations which are symmetric but neither reflexive nor transitive. OR (iii) (b) What pairs should be added to the relation R, to make it an equivalence relation ? __ rs Bel o BF o",
-      "task_type": "numerical",
-      "topic": "ch1_relations (Board 2025 Q37)",
-      "unit": 1,
-      "unit_title": "Relations and Functions",
-      "unrounded_setter": 71.5
+      "unrounded_setter": 77.25
     },
     {
       "archetype_id": "2_546eed17",
@@ -1281,11 +699,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-10",
+      "exam_q_label": "RESERVE-03",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 76.0,
+      "final_score": 76.25,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -1312,6 +729,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 28.0,
         "S2": 16.0,
         "S3": 12.0,
@@ -1320,9 +738,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 10,
+      "precedence_rank": 3,
       "ref": "ch2_principal (NCERT Class 12 Maths Ch 2 Example 1)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.7,
         "S2": 0.8,
         "S3": 0.8,
@@ -1332,8 +751,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 76.0,
-      "setter_score": 76.0,
+      "selection_score": 76.25,
+      "setter_score": 76.25,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "RESERVE",
@@ -1344,7 +763,1574 @@
       "topic": "ch2_principal (NCERT Class 12 Maths Ch 2 Example 1)",
       "unit": 2,
       "unit_title": "Inverse Trigonometric Functions",
-      "unrounded_setter": 76.0
+      "unrounded_setter": 76.25
+    },
+    {
+      "archetype_id": "6_5d50f6f5",
+      "cand_idx": 128,
+      "candidate_id": "s24q22",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "6_5d50f6f5",
+        "chapter": 6,
+        "chapter_title": "Application of Derivatives",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "ch6_rate (SQP 2024-25 Q22)",
+        "section_key": "ch6_rate",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q23",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 72.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 4,
+      "ref": "ch6_rate (SQP 2024-25 Q22)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 72.25,
+      "setter_score": 72.25,
+      "sibling_ids": [
+        "s25q37"
+      ],
+      "sibling_tasks": [
+        "Case Study -2 4 LED bulbs are energy-efficient because they use significantly less electricity than traditional bulbs while producing the same amount of light. They convert more energy into light rather than heat, reducing waste. Additionally, their long lifespan means fewer replacements, saving resources and money over time. A company manufactures a new type of energy-efficient LED bulb. The cost of production and the revenue generated by selling x bulbs (in an hour) are modelled as 𝐶(𝑥) = 0.5𝑥 2 − 10𝑥 + 150 and 𝑅(𝑥) = −0.3𝑥 2 + 20𝑥 respectively, where 𝐶(𝑥) and 𝑅(𝑥) are both in ₹. To maximize the profit, the company needs to analyze these functions using calculus. Use the given models to answer the following questions: I. Derive the profit function 𝑃(𝑥) [1] II. Find the critical points of 𝑃(𝑥). [1] III A. Determine whether the critical points correspond to a maximum or a minimum profit by using the second derivative test. OR III B. Identify the possible practical value of 𝑥 (i.e., the number of bulbs that can realistically be produced and sold) that can maximize the profit, if the resources available and the expenditure on machines allows to produce minimum 10 but not more than 18 bulbs per hour. Also calculate the maximum profit. [2] *Please note that the assessment scheme of the Academic Session 2024-25 will continue in the current session i.e. 2025-26."
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 2,
+      "task": "The cost (in rupees) of producing x items in factory, each day is given by 𝐶(𝑥) = 0.00013𝑥 3 + 0.002 𝑥 2 + 5𝑥 + 2200 Find the marginal cost when 150 items are produced.",
+      "task_type": "numerical",
+      "topic": "ch6_rate (SQP 2024-25 Q22)",
+      "unit": 6,
+      "unit_title": "Application of Derivatives",
+      "unrounded_setter": 72.25
+    },
+    {
+      "archetype_id": "5_31d0b5e3",
+      "cand_idx": 129,
+      "candidate_id": "s24q23",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "5_31d0b5e3",
+        "chapter": 5,
+        "chapter_title": "Continuity and Differentiability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "ch5_logdiff (SQP 2024-25 Q23(b))",
+        "section_key": "ch5_logdiff",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q22",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 72.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 5,
+      "ref": "ch5_logdiff (SQP 2024-25 Q23(b))",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 72.25,
+      "setter_score": 72.25,
+      "sibling_ids": [
+        "s24q17"
+      ],
+      "sibling_tasks": [
+        "The function 𝑓: 𝑅 → 𝑍 defined by f  x    x ; where  .  denotes the greatest integer function, is (A) Continuous at x  2.5 but not differentiable at x  2.5 (B) Not Continuous at x  2.5 but differentiable at x  2.5 (C) Not Continuous at x  2.5 and not differentiable at x  2.5 (D) Continuous as well as differentiable at x  2.5"
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 2,
+      "task": "(b) Differentiate the following function with respect to x : (𝑐𝑜𝑠 𝑥)𝑥 ; (where𝑥 ∈ (0, 2 )).",
+      "task_type": "numerical",
+      "topic": "ch5_logdiff (SQP 2024-25 Q23(b))",
+      "unit": 5,
+      "unit_title": "Continuity and Differentiability",
+      "unrounded_setter": 72.25
+    },
+    {
+      "archetype_id": "7_63e6284c",
+      "cand_idx": 154,
+      "candidate_id": "s25q23a",
+      "chapter": 7,
+      "classification": {
+        "archetype_id": "7_63e6284c",
+        "chapter": 7,
+        "chapter_title": "Integrals",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "2M"
+        ],
+        "paper_refs": [],
+        "ref": "ch7_indefinite (SQP 2025-26 Q23A)",
+        "section_key": "ch7_indefinite",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-06",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 72.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "2M"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 6,
+      "ref": "ch7_indefinite (SQP 2025-26 Q23A)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 72.25,
+      "setter_score": 72.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 2,
+      "task": "(𝑥−3) Find: ∫ (𝑥−1)3 𝑒 𝑥 𝑑𝑥 2 OR",
+      "task_type": "numerical",
+      "topic": "ch7_indefinite (SQP 2025-26 Q23A)",
+      "unit": 7,
+      "unit_title": "Integrals",
+      "unrounded_setter": 72.25
+    },
+    {
+      "archetype_id": "13_58cae89a",
+      "cand_idx": 29,
+      "candidate_id": "m23q30",
+      "chapter": 13,
+      "classification": {
+        "archetype_id": "13_58cae89a",
+        "chapter": 13,
+        "chapter_title": "Probability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            1,
+            30,
+            0.89
+          ]
+        ],
+        "ref": "ch13_randomvar (Board 2023 Q30)",
+        "section_key": "ch13_randomvar",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q31",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          30,
+          0.89
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 7,
+      "ref": "ch13_randomvar (Board 2023 Q30)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [
+        "m24q31",
+        "m25q07"
+      ],
+      "sibling_tasks": [
+        "E and F are two independent events such that P( E ) = 0·6 and - - P(E 4 F) = 0·6. Find P(F) and P( E 4 F ). 666 IÊS> K Bg IÊS> _| XrK©-CÎmar` (LA) àH$ma Ho$ àíZ h¢, {OZ_| àË`oH$ Ho$ 5 A§H$ h¢ & é1 - 2 0ù",
+        "IfE and F are two independent events such that P(E) = <, P(F) = >, then P(E/F) is equal to : 1 1 A) = B) = (A) rs (B) 5 2 7 Cc) = D) - (C) 3 (D) 9 __ rs ope ao KX aoe KX"
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "(a) The probability distribution of a random variable X is given below : X 1 2 3 k k k P(X) 2 3 6 (i) Find the value of k. (ii) Find P(1 X < 3). (iii) Find E(X), the mean of X. OR 1 (b) A and B are independent events such that P(A B) = and 4 1 P( A B) = . Find P(A) and P(B). 6",
+      "task_type": "numerical",
+      "topic": "ch13_randomvar (Board 2023 Q30)",
+      "unit": 13,
+      "unit_title": "Probability",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "13_573d7ba2",
+      "cand_idx": 35,
+      "candidate_id": "m23q36",
+      "chapter": 13,
+      "classification": {
+        "archetype_id": "13_573d7ba2",
+        "chapter": 13,
+        "chapter_title": "Probability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "4M_case"
+        ],
+        "paper_refs": [
+          [
+            1,
+            36,
+            0.94
+          ]
+        ],
+        "ref": "ch13_conditional (Board 2023 Q36)",
+        "section_key": "ch13_conditional",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q38",
+      "exam_section": "E",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "case study",
+      "format_fallback": false,
+      "format_fit": [
+        "4M_case"
+      ],
+      "marks": 4,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          36,
+          0.94
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 8,
+      "ref": "ch13_conditional (Board 2023 Q36)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "E",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [
+        "m25q38",
+        "m23q12",
+        "m24q11"
+      ],
+      "sibling_tasks": [
+        "eH == Res, == RATE A bank offers loan to its customers on different types of interest namely, fixed rate, floating rate and variable rate. From the past data with the bank, it is known that a customer avails loan on fixed rate, floating rate or variable rate with probabilities 10%, 20% and 70% respectively. A customer after availing loan can pay the loan or default on loan repayment. The bank data suggests that the probability that a person defaults on loan after availing it at fixed rate, floating rate and variable rate is 5%, 3% and 1% respectively. Based on the above information, answer the following : G) What is the probability that a customer after availing the loan will default on the loan repayment ? 2 Gi) A customer after availing the loan, defaults on loan repayment. What is the probability that he availed the loan at a variable rate of interest ? 2 rs Bee 65/11 yee QQ -_-_-_j-_j\\j\\N_jqqq",
+        "If P = 0·3, P(A) = 0·4 and P(B) = 0·8, then P is equal to : B A (a) 0·6 (b) 0·3 (c) 0·06 (d) 0·4 3x 5, x 2",
+        "If P(A|B) = P(A¢|B), then which of the following statements is true ? (A) P(A) = P(A¢) (B) P(A) = 2 P(B) 1 (C) P(A 3 B) = P(B) (D) P(A 3 B) = 2 P(B) 2 x +1 x -1"
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 4,
+      "task": "There are different types of Yoga which involve the usage of different poses of Yoga Asanas, Meditation and Pranayam as shown in the figure below : Anusara Yoga Kundalini Yoga Vinyasa Yoga Bikram Yoga Hatha Yoga Types of Yoga ZrMo Xr JB© doZ-AmH¥${V _|, EH$ gmogmBQ>r Ho$ bmoJm| Ûmam {H$E JE VrZ {d{^Þ àH$ma Ho$ `moJ A, B VWm C H$s àm{`H$VmAm| H$mo Xem©`m J`m h¡ & `h ^r {X`m J`m h¡ {H$ EH$ gXñ` Ûmam C àH$ma Ho$ `moJ H$aZo H$s àm{`H$Vm 0·44 h¡ & Cn`w©º$ gyMZmAm| Ho$ AmYma na, {ZåZ àíZm| Ho$ CÎma Xr{OE : (i) x H$m _mZ kmV H$s{OE & 1 (ii) y H$m _mZ kmV H$s{OE & 1 C (iii) (H$) P kmV H$s{OE & 2 B AWdm (iii) (I) àm{`H$Vm kmV H$s{OE {H$ gmogmBQ>r H$m EH$ `mÑÀN>`m MwZm J`m gXñ` A `m B àH$ma H$m `moJ H$aVm h¡ naÝVw C àH$ma H$m Zht & 2 àH$aU AÜ``Z 2",
+      "task_type": "numerical",
+      "topic": "ch13_conditional (Board 2023 Q36)",
+      "unit": 13,
+      "unit_title": "Probability",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "6_0fa8e9bd",
+      "cand_idx": 36,
+      "candidate_id": "m23q37",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "6_0fa8e9bd",
+        "chapter": 6,
+        "chapter_title": "Application of Derivatives",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "4M_case"
+        ],
+        "paper_refs": [
+          [
+            1,
+            37,
+            0.89
+          ]
+        ],
+        "ref": "ch6_rate (Board 2023 Q37)",
+        "section_key": "ch6_rate",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-09",
+      "exam_section": "E",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "case study",
+      "format_fallback": false,
+      "format_fit": [
+        "4M_case"
+      ],
+      "marks": 4,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          37,
+          0.89
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 9,
+      "ref": "ch6_rate (Board 2023 Q37)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "E",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 4,
+      "task": "{ZåZ AmH¥${V _| ¢, EH$ grYo AmYma dmbo Q>H¢ $ go nmZr H$s AÀN>r {ZH$mgr XoVo h¢ & The Venn diagram below represents the probabilities of three different types of Yoga, A, B and C performed by the people of a society. Further, it is given that probability of a member performing type C Yoga is 0·44. On the basis of the above information, answer the following questions : (i) Find the value of x. 1 (ii) Find the value of y. 1 C (iii) (a) Find P . 2 B OR (iii) (b) Find the probability that a randomly selected person of the society does Yoga of type A or B but not C. 2 Case Study 2",
+      "task_type": "numerical",
+      "topic": "ch6_rate (Board 2023 Q37)",
+      "unit": 6,
+      "unit_title": "Application of Derivatives",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "5_c34e8ba3",
+      "cand_idx": 37,
+      "candidate_id": "m23q38",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "5_c34e8ba3",
+        "chapter": 5,
+        "chapter_title": "Continuity and Differentiability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "4M_case"
+        ],
+        "paper_refs": [
+          [
+            1,
+            38,
+            0.92
+          ]
+        ],
+        "ref": "ch5_differentiability (Board 2023 Q38)",
+        "section_key": "ch5_differentiability",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q37",
+      "exam_section": "E",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "case study",
+      "format_fallback": false,
+      "format_fit": [
+        "4M_case"
+      ],
+      "marks": 4,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          38,
+          0.92
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 10,
+      "ref": "ch5_differentiability (Board 2023 Q38)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "E",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [
+        "m23q13",
+        "s25q26a",
+        "m24q03"
+      ],
+      "sibling_tasks": [
+        "The value of k for which f (x) is a continuous function, is : kx 2 , x 2 11 4 (a) (b) 4 11 11 (c) 11 (d) 4 0 1",
+        "𝑑𝑦 log 𝑥 If 𝑥 𝑦 = 𝑒 𝑥−𝑦 prove that 𝑑𝑥 = (log(𝑥𝑒))2 and hence find its value at 𝑥 = 𝑒. 3 OR 𝑑2 𝑦",
+        "Which of the following statements is true for the function ìï x 2 + 3, x ¹ 0 f(x) = í ? ïî 1 , x = 0 (A) f(x) is continuous and differentiable ∀ x Î ℝ (B) f(x) is continuous ∀ x Î ℝ (C) f(x) is continuous and differentiable ∀ x Î ℝ - {0} (D) f(x) is discontinuous at infinitely many points"
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 4,
+      "task": "The equation of the path traced by a roller-coaster is given by the polynomial f(x) = a(x + 9) (x + 1) (x 3). If the roller-coaster crosses y-axis at a point (0, 1), answer the following : (i) Find the value of 2 (ii) Find f (x) at x = 1. 2",
+      "task_type": "numerical",
+      "topic": "ch5_differentiability (Board 2023 Q38)",
+      "unit": 5,
+      "unit_title": "Continuity and Differentiability",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "6_b4aa7ade",
+      "cand_idx": 73,
+      "candidate_id": "m24q36",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "6_b4aa7ade",
+        "chapter": 6,
+        "chapter_title": "Application of Derivatives",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "4M_case"
+        ],
+        "paper_refs": [
+          [
+            2,
+            36,
+            0.88
+          ]
+        ],
+        "ref": "ch6_rate (Board 2024 Q36)",
+        "section_key": "ch6_rate",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-11",
+      "exam_section": "E",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "case study",
+      "format_fallback": false,
+      "format_fit": [
+        "4M_case"
+      ],
+      "marks": 4,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          2,
+          36,
+          0.88
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 11,
+      "ref": "ch6_rate (Board 2024 Q36)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "E",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 4,
+      "task": "The traffic police has installed Over Speed Violation Detection (OSVD) system at various locations in a city. These cameras can capture a speeding vehicle from a distance of 300 m and even function in the dark. RADAR SPEED DETECTION AVERAGE SPEED DETECTION Distance RADAR RADAR measures the change in Speed = POINT A POINT B Time B - Time A the frequency of returned radio waves to precisely measure the speed of vehicles (the Doppler TIME TIME A B effect) Radio waves emitted by the RADAR bounce back to confirm an object was detected A camera is installed on a pole at the height of 5 m. It detects a car travelling away from the pole at the speed of 20 m/s. At any point, x m away from the base of the pole, the angle of elevation of the speed camera from the car C is q. On the basis of the above information, answer the following questions : (i) Express q in terms of height of the camera installed on the pole and x. 1 dq (ii) Find . 1 dx (iii) (a) Find the rate of change of angle of elevation with respect to time at an instant when the car is 50 m away from the pole. 2 OR (iii) (b) If the rate of change of angle of elevation with respect to time of another car at a distance of 50 m from the base of the pole 3 is rad/s, then find the speed of the car. 2 101 666 àH$aU AÜ``Z - 2",
+      "task_type": "numerical",
+      "topic": "ch6_rate (Board 2024 Q36)",
+      "unit": 6,
+      "unit_title": "Application of Derivatives",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "13_3f01fd92",
+      "cand_idx": 74,
+      "candidate_id": "m24q37",
+      "chapter": 13,
+      "classification": {
+        "archetype_id": "13_3f01fd92",
+        "chapter": 13,
+        "chapter_title": "Probability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "4M_case"
+        ],
+        "paper_refs": [
+          [
+            2,
+            37,
+            0.91
+          ]
+        ],
+        "ref": "ch13_conditional (Board 2024 Q37)",
+        "section_key": "ch13_conditional",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-12",
+      "exam_section": "E",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "case study",
+      "format_fallback": false,
+      "format_fit": [
+        "4M_case"
+      ],
+      "marks": 4,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          2,
+          37,
+          0.91
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 12,
+      "ref": "ch13_conditional (Board 2024 Q37)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "E",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 4,
+      "task": "According to recent research, air turbulence has increased in various regions around the world due to climate change. Turbulence makes flights bumpy and often delays the flights. Assume that, an airplane observes severe turbulence, moderate turbulence or light turbulence with equal probabilities. Further, the chance of an airplane reaching late to the destination are 55%, 37% and 17% due to severe, moderate and light turbulence respectively. On the basis of the above information, answer the following questions : (i) Find the probability that an airplane reached its destination late. 2 (ii) If the airplane reached its destination late, find the probability that it was due to moderate turbulence. 2 666 àH$aU AÜ``Z - 3",
+      "task_type": "numerical",
+      "topic": "ch13_conditional (Board 2024 Q37)",
+      "unit": 13,
+      "unit_title": "Probability",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "6_12eb7285",
+      "cand_idx": 101,
+      "candidate_id": "m25q26",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "6_12eb7285",
+        "chapter": 6,
+        "chapter_title": "Application of Derivatives",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            3,
+            26,
+            0.88
+          ]
+        ],
+        "ref": "ch6_rate (Board 2025 Q26)",
+        "section_key": "ch6_rate",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q26",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          3,
+          26,
+          0.88
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 13,
+      "ref": "ch6_rate (Board 2025 Q26)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [
+        "s25q09",
+        "m25q24"
+      ],
+      "sibling_tasks": [
+        "A function 𝑓(𝑥) = 10 − 𝑥 − 2𝑥 2 is increasing on the interval 1 1 1 1 1 1 (A) (−∞, − 4] (B) (−∞, 4) (C) [− 4 , ∞) (D)[− 4 , 4]",
+        "Find the intervals in which function f(x) = 5x? - 3x2 is (i) increasing (ii) decreasing."
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "The side of an equilateral triangle is increasing at the rate of 3 cm/s. At what rate its area increasing when the side of the triangle is 15 cm ?",
+      "task_type": "numerical",
+      "topic": "ch6_rate (Board 2025 Q26)",
+      "unit": 6,
+      "unit_title": "Application of Derivatives",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "7_4cceaba8",
+      "cand_idx": 103,
+      "candidate_id": "m25q28",
+      "chapter": 7,
+      "classification": {
+        "archetype_id": "7_4cceaba8",
+        "chapter": 7,
+        "chapter_title": "Integrals",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            3,
+            28,
+            0.5
+          ]
+        ],
+        "ref": "ch7_indefinite (Board 2025 Q28)",
+        "section_key": "ch7_indefinite",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q28",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          3,
+          28,
+          0.5
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 14,
+      "ref": "ch7_indefinite (Board 2025 Q28)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [
+        "m24q33",
+        "s25q33b"
+      ],
+      "sibling_tasks": [
+        "(a) Evaluate : p ò 4 sin x + cos x dx 0 9 + 16 sin 2x OR (b) Evaluate : p ò0 2 sin 2x tan-1 (sin x) dx x2 y2",
+        "(3 sin 𝜃−2) cos 𝜃 Find ∫ 5−𝑐𝑜𝑠2 𝜃−4 sin 𝜃 𝑑𝜃"
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "(a) Find: J e+sn® dx 1+cosx OR a 4 dx (b) Evaluate : | ---- J cos’*x ¥2 sin 2x > A A A",
+      "task_type": "numerical",
+      "topic": "ch7_indefinite (Board 2025 Q28)",
+      "unit": 7,
+      "unit_title": "Integrals",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "11_8191ceae",
+      "cand_idx": 104,
+      "candidate_id": "m25q29",
+      "chapter": 11,
+      "classification": {
+        "archetype_id": "11_8191ceae",
+        "chapter": 11,
+        "chapter_title": "Three Dimensional Geometry",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            3,
+            29,
+            0.88
+          ]
+        ],
+        "ref": "ch11_shortest (Board 2025 Q29)",
+        "section_key": "ch11_shortest",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-15",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          3,
+          29,
+          0.88
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 15,
+      "ref": "ch11_shortest (Board 2025 Q29)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "(a) Verify that lines given by r = (1 -A)i + (A - 2)j + (8 - 24)k and >» A A A yr =(ut+1)i + (Qu - 1)j - (Qu + 1)k are skew lines. Hence, find shortest distance between the lines. OR (b) During a cricket match, the position of the bowler, the wicket keeper > Aa A and the leg slip fielder are in a line given by B = 21 + 8j, => A A => A A . . W =61i +12j and F =12i +18j respectively. Calculate the ratio in which the wicketkeeper divides the line segment joining the bowler and the leg slip fielder. __ rs Bee Ga o",
+      "task_type": "numerical",
+      "topic": "ch11_shortest (Board 2025 Q29)",
+      "unit": 11,
+      "unit_title": "Three Dimensional Geometry",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "13_e9e57f40",
+      "cand_idx": 105,
+      "candidate_id": "m25q30",
+      "chapter": 13,
+      "classification": {
+        "archetype_id": "13_e9e57f40",
+        "chapter": 13,
+        "chapter_title": "Probability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            3,
+            30,
+            0.86
+          ]
+        ],
+        "ref": "ch13_randomvar (Board 2025 Q30)",
+        "section_key": "ch13_randomvar",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-16",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          3,
+          30,
+          0.86
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 16,
+      "ref": "ch13_randomvar (Board 2025 Q30)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "(a) The probability distribution for the number of students being absent in a class on a Saturday is as follows : x [ole falas [Pe | p | 2» | a | » | Where X is the number of students absent. G) Calculate p. 1 (ii) Calculate the mean of the number of absent students on Saturday. 2 OR (b) For the vacancy advertised in the newspaper, 3000 candidates submitted their applications. From the data it was revealed that two third of the total applicants were females and other were males. The selection for the job was done through a written test. The performance of the applicants indicates that the probability of a male getting a distinction in written test is 0.4 and that a female getting a distinction is 0.35. Find the probability that the candidate chosen at random will have a distinction in the written test.",
+      "task_type": "numerical",
+      "topic": "ch13_randomvar (Board 2025 Q30)",
+      "unit": 13,
+      "unit_title": "Probability",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "6_88b12664",
+      "cand_idx": 111,
+      "candidate_id": "m25q36",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "6_88b12664",
+        "chapter": 6,
+        "chapter_title": "Application of Derivatives",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "4M_case"
+        ],
+        "paper_refs": [
+          [
+            3,
+            36,
+            0.81
+          ]
+        ],
+        "ref": "ch6_maxima (Board 2025 Q36)",
+        "section_key": "ch6_maxima",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-17",
+      "exam_section": "E",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "case study",
+      "format_fallback": false,
+      "format_fit": [
+        "4M_case"
+      ],
+      "marks": 4,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          3,
+          36,
+          0.81
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 17,
+      "ref": "ch6_maxima (Board 2025 Q36)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "E",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 4,
+      "task": "= SSS. SSS. SSS SSS SSS SSS “ a, SSR SS bs > ; : op ee es Pe ae ge A technical company is designing a rectangular solar panel installation on a roof using 300 metres of boundary material. The design includes a partition running parallel to one of the sides dividing the area (roof) into two sections. Let the length of the side perpendicular to the partition be x metres and with parallel to the partition be y metres. __ rs Eel co 2 Sa SAT Sree ae PT RAT &h Se HATE @ te ft ge aah st din cen aad feu A ya Si 2, S wT a xe aT y F ott aaiteee ara ATA | 1 Gi) GR tae al Baa x Hers H STF ferflan | 1 Gii) (a) Bape wer & wifes fag ara Aifre | facta stapes yar a ae sof fag aie abifare fare oR Stathel aferepay & | frend eae Mt are if | azar Gii) (b) SIT Hees wer & yar S 300 Her Hen ara & yam a aiteg saftrenay Sa HT Baer Ad HUTT Stet AT Passes HT Ht era TAT eI 2",
+      "task_type": "numerical",
+      "topic": "ch6_maxima (Board 2025 Q36)",
+      "unit": 6,
+      "unit_title": "Application of Derivatives",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "1_795247ae",
+      "cand_idx": 112,
+      "candidate_id": "m25q37",
+      "chapter": 1,
+      "classification": {
+        "archetype_id": "1_795247ae",
+        "chapter": 1,
+        "chapter_title": "Relations and Functions",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "4M_case"
+        ],
+        "paper_refs": [
+          [
+            3,
+            37,
+            0.95
+          ]
+        ],
+        "ref": "ch1_relations (Board 2025 Q37)",
+        "section_key": "ch1_relations",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q36",
+      "exam_section": "E",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "case study",
+      "format_fallback": false,
+      "format_fit": [
+        "4M_case"
+      ],
+      "marks": 4,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          3,
+          37,
+          0.95
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 18,
+      "ref": "ch1_relations (Board 2025 Q37)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "E",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [
+        "s24q37",
+        "m24q26",
+        "m24q01"
+      ],
+      "sibling_tasks": [
+        "An organization conducted bike race under 2 different categories-boys and girls. In all, there were 250 participants. Among all of them finally three from Category 1 and two from Category 2 were selected for the final race. Ravi forms two sets B and G with these participants for his college project. Let B  b1 , b2 , b3  , G   g1 , g2  where B represents the set of boys selected and G the set of girls who were selected for the final race. Ravi decides to explore these sets for various types of relations and functions. On the basis of the above information, answer the following questions: (i) Ravi wishes to form all the relations possible from B to G . How many such relations are possible? 1 Mark  (ii) Write the smallest equivalence relation on G. 1 Mark  (iii) (a) Ravi defines a relation from B to B as 𝑹𝟏 = {(𝒃𝟏 , 𝒃𝟐 ), (𝒃𝟐 , 𝒃𝟏 )}. Write the minimum ordered pairs to be added in 𝑹𝟏 so that it becomes (A) reflexive but not symmetric, (B) reflexive and symmetric but not transitive.  2 Marks  OR (iii) (b) If the track of the final race (for the biker b1 ) follows the curve 𝑥 2 = 4𝑦; (where0 ≤ 𝑥 ≤ 20√2&0 ≤ 𝑦 ≤ 200), then state whether the track represents a one-one and onto function or not. (Justify).  2 Marks  Case Study- 3",
+        "(a) A relation R on set A = {1, 2, 3, 4, 5} is defined as R = {(x, y) : |x2 - y2| < 8}. Check whether the relation R is reflexive, symmetric and transitive. OR (b) A function f is defined from R ® R as f(x) = ax + b, such that f(1) = 1 and f(2) = 3. Find function f(x). Hence, check whether function f(x) is one-one and onto or not. 666",
+        "A function f : R+ ® R (where R+ is the set of all non-negative real numbers) defined by f(x) = 4x + 3 is : (A) one-one but not onto (B) onto but not one-one (C) both one-one and onto (D) neither one-one nor onto"
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 4,
+      "task": "A class-room teacher is keen to assess the learning of her students the concept of “relations” taught to them. She writes the following five relations each defined on the set A = {1, 2, 3}: R, = {(2, 3), (8, 2)} R, = {(1, 2), (1, 3), (8, 2)} R, = {(1, 2), (2, 1), (1, 1} R, = {(1, 1), (1, 2), (3, 3), (2, 2)} R; = {(, 1), (1, 2), (8, 3), 2, 2), (2, 1), 2, 3), (8, 2)} The students are asked to answer the following questions about the above relations : Gi) Identify the relation which is reflexive, transitive but not symmetric. (ii) Identify the relation which is reflexive and symmetric but not transitive. (iii) (a) Identify the relations which are symmetric but neither reflexive nor transitive. OR (iii) (b) What pairs should be added to the relation R, to make it an equivalence relation ? __ rs Bel o BF o",
+      "task_type": "numerical",
+      "topic": "ch1_relations (Board 2025 Q37)",
+      "unit": 1,
+      "unit_title": "Relations and Functions",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "7_ad52f719",
+      "cand_idx": 134,
+      "candidate_id": "s24q29",
+      "chapter": 7,
+      "classification": {
+        "archetype_id": "7_ad52f719",
+        "chapter": 7,
+        "chapter_title": "Integrals",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            1,
+            31,
+            0.25
+          ]
+        ],
+        "ref": "ch7_indefinite (SQP 2024-25 Q29(a))",
+        "section_key": "ch7_indefinite",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-19",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          31,
+          0.25
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 19,
+      "ref": "ch7_indefinite (SQP 2024-25 Q29(a))",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "(a) Evaluate: ∫ {𝒍𝒐𝒈 𝒙 − (𝒍𝒐𝒈 𝒙)𝟐 } 𝒅𝒙; (where𝒙 > 𝟏). OR 𝟏",
+      "task_type": "numerical",
+      "topic": "ch7_indefinite (SQP 2024-25 Q29(a))",
+      "unit": 7,
+      "unit_title": "Integrals",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "8_54881dbf",
+      "cand_idx": 160,
+      "candidate_id": "s25q28b",
+      "chapter": 8,
+      "classification": {
+        "archetype_id": "8_54881dbf",
+        "chapter": 8,
+        "chapter_title": "Application of Integrals",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [
+          [
+            1,
+            35,
+            0.3
+          ]
+        ],
+        "ref": "ch8_area_between (SQP 2025-26 Q28B)",
+        "section_key": "ch8_area_between",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-20",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 71.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          35,
+          0.3
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 20,
+      "ref": "ch8_area_between (SQP 2025-26 Q28B)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 71.75,
+      "setter_score": 71.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "Using integration find the area of the region {(𝑥, 𝑦) ∶ 𝑥 2 − 4𝑦 ≤ 0, 𝑦 − 𝑥 ≤ 0} For Visually Impaired: 2",
+      "task_type": "numerical",
+      "topic": "ch8_area_between (SQP 2025-26 Q28B)",
+      "unit": 8,
+      "unit_title": "Application of Integrals",
+      "unrounded_setter": 71.75
+    },
+    {
+      "archetype_id": "12_2694af34",
+      "cand_idx": 123,
+      "candidate_id": "s24q16",
+      "chapter": 12,
+      "classification": {
+        "archetype_id": "12_2694af34",
+        "chapter": 12,
+        "chapter_title": "Linear Programming",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [],
+        "ref": "ch12_graphical (SQP 2024-25 Q16)",
+        "section_key": "ch12_graphical",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q17",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 71.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 21,
+      "ref": "ch12_graphical (SQP 2024-25 Q16)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 71.25,
+      "setter_score": 71.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "A linear programming problem (LPP) along with the graph of its constraints is shown below. The corresponding objective function is: Z  18 x  10 y , which has to be minimized. The smallest value of the objective function Z is 134 and is obtained at the corner point  3,8  , (Note: The figure is not to scale.) The optimal solution of the above linear programming problem __________. (A) does not exist as the feasible region is unbounded. (B) does not exist as the inequality 18 x  10 y  134 does not have any point in common with the feasible region. (C) exists as the inequality 18 x  10 y  134 has infinitely many points in common with the feasible region. (D) exists as the inequality 18 x  10 y  134 does not have any point in common with the feasible region.",
+      "task_type": "numerical",
+      "topic": "ch12_graphical (SQP 2024-25 Q16)",
+      "unit": 12,
+      "unit_title": "Linear Programming",
+      "unrounded_setter": 71.25
+    },
+    {
+      "archetype_id": "8_e367f2bc",
+      "cand_idx": 125,
+      "candidate_id": "s24q18",
+      "chapter": 8,
+      "classification": {
+        "archetype_id": "8_e367f2bc",
+        "chapter": 8,
+        "chapter_title": "Application of Integrals",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [],
+        "ref": "ch8_area_curve (SQP 2024-25 Q18)",
+        "section_key": "ch8_area_curve",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-22",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 71.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 22,
+      "ref": "ch8_area_curve (SQP 2024-25 Q18)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 71.25,
+      "setter_score": 71.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "A student observes an open-air Honeybee nest on the branch of a tree, whose plane figure is parabolic shape given by x 2  4 y . Then the area (in sq units) of the region bounded by parabola x 2  4 y and the line y  4 is 32 64 128 256 (A) 3 (B) 3 (C) 3 (D) 3 ASSERTION-REASON BASED QUESTIONS (Question numbers 19 and 20 are Assertion-Reason based questions carrying 1 mark each. Two statements are given, one labelled Assertion (A) and the other labelled Reason (R). Select the correct answer from the options (A), (B), (C) and (D) as given below.) (A) Both (A) and (R) are true and (R) is the correct explanation of (A). (B) Both (A) and (R) are true but (R) is not the correct explanation of (A). (C) (A) is true but (R) is false. (D) (A) is false but (R) is true.",
+      "task_type": "numerical",
+      "topic": "ch8_area_curve (SQP 2024-25 Q18)",
+      "unit": 8,
+      "unit_title": "Application of Integrals",
+      "unrounded_setter": 71.25
     },
     {
       "archetype_id": "1_bf979094",
@@ -1367,11 +2353,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q19",
+      "exam_q_label": "Q20",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 76.0,
+      "final_score": 71.25,
       "format": "Assertion-Reason",
       "format_fallback": false,
       "format_fit": [
@@ -1382,6 +2367,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1390,9 +2376,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 11,
+      "precedence_rank": 23,
       "ref": "ch1_functions (SQP 2024-25 Q20)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 1.0,
         "S3": 1.0,
@@ -1402,8 +2389,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 76.0,
-      "setter_score": 71.0,
+      "selection_score": 71.25,
+      "setter_score": 71.25,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -1414,7 +2401,7 @@
       "topic": "ch1_functions (SQP 2024-25 Q20)",
       "unit": 1,
       "unit_title": "Relations and Functions",
-      "unrounded_setter": 71.0
+      "unrounded_setter": 71.25
     },
     {
       "archetype_id": "9_fb010a85",
@@ -1437,11 +2424,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q11",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 76.0,
+      "final_score": 71.25,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -1452,6 +2438,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1460,9 +2447,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 12,
+      "precedence_rank": 24,
       "ref": "ch9_solution (SQP 2025-26 Q10)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 1.0,
         "S3": 1.0,
@@ -1472,8 +2460,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 76.0,
-      "setter_score": 71.0,
+      "selection_score": 71.25,
+      "setter_score": 71.25,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -1484,7 +2472,181 @@
       "topic": "ch9_solution (SQP 2025-26 Q10)",
       "unit": 9,
       "unit_title": "Differential Equations",
-      "unrounded_setter": 71.0
+      "unrounded_setter": 71.25
+    },
+    {
+      "archetype_id": "13_1926162a",
+      "cand_idx": 149,
+      "candidate_id": "s25q18",
+      "chapter": 13,
+      "classification": {
+        "archetype_id": "13_1926162a",
+        "chapter": 13,
+        "chapter_title": "Probability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [],
+        "ref": "ch13_conditional (SQP 2025-26 Q18)",
+        "section_key": "ch13_conditional",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q19",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 71.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 15.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 25,
+      "ref": "ch13_conditional (SQP 2025-26 Q18)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 1.0,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 71.25,
+      "setter_score": 71.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "A person observed the first 4 digits of your 6-digit PIN. What is the probability 1 that the person can guess your PIN? 1 1 1 (A) (B) (C) (D) 1 81 100 90 *Please note that the assessment scheme of the Academic Session 2024-25 will continue in the current session i.e. 2025-26. ASSERTION-REASON BASED QUESTIONS (Question numbers 19 and 20 are Assertion-Reason based questions carrying 1 mark each. Two statements are given, one labelled Assertion (A) and the other labelled Reason (R). Select the correct answer from the options (A), (B), (C) and (D) as given below.) (A) Both (A) and (R) are true and (R) is the correct explanation of (A). (B) Both (A) and (R) are true but (R) is not the correct explanation of (A). (C) (A) is true but (R) is false. (D) (A) is false but (R) is true.",
+      "task_type": "numerical",
+      "topic": "ch13_conditional (SQP 2025-26 Q18)",
+      "unit": 13,
+      "unit_title": "Probability",
+      "unrounded_setter": 71.25
+    },
+    {
+      "archetype_id": "7_5ba54311",
+      "cand_idx": 4,
+      "candidate_id": "m23q05",
+      "chapter": 7,
+      "classification": {
+        "archetype_id": "7_5ba54311",
+        "chapter": 7,
+        "chapter_title": "Integrals",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [
+          [
+            1,
+            5,
+            1.0
+          ],
+          [
+            1,
+            10,
+            0.5
+          ],
+          [
+            1,
+            2,
+            0.4
+          ]
+        ],
+        "ref": "ch7_indefinite (Board 2023 Q05)",
+        "section_key": "ch7_indefinite",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "RESERVE-26",
+      "exam_section": "C",
+      "fact_kind": "not_applicable",
+      "final_score": 68.75,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 3,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          5,
+          1.0
+        ],
+        [
+          1,
+          10,
+          0.5
+        ],
+        [
+          1,
+          2,
+          0.4
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 12.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 26,
+      "ref": "ch7_indefinite (Board 2023 Q05)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 0.8,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "C",
+      "selection_score": 68.75,
+      "setter_score": 68.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "RESERVE",
+      "source": "past_paper",
+      "target_m": 3,
+      "task": "If (f(x)) = log x, then f(x) equals : dx 1 (a) C (b) x(log x 1) + C x 1 (c) x(log x + x) + C (d) C x 6",
+      "task_type": "numerical",
+      "topic": "ch7_indefinite (Board 2023 Q05)",
+      "unit": 7,
+      "unit_title": "Integrals",
+      "unrounded_setter": 68.75
     },
     {
       "archetype_id": "6_e9322c3c",
@@ -1513,11 +2675,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q27",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 73.5,
+      "final_score": 68.75,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -1534,6 +2695,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 16.0,
         "S2": 20.0,
         "S3": 12.0,
@@ -1542,9 +2704,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 13,
+      "precedence_rank": 27,
       "ref": "ch6_monotonicity (Board 2023 Q16)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.4,
         "S2": 1.0,
         "S3": 0.8,
@@ -1554,8 +2717,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 73.5,
-      "setter_score": 68.5,
+      "selection_score": 68.75,
+      "setter_score": 68.75,
       "sibling_ids": [
         "m23q25",
         "s24q03"
@@ -1572,7 +2735,7 @@
       "topic": "ch6_monotonicity (Board 2023 Q16)",
       "unit": 6,
       "unit_title": "Application of Derivatives",
-      "unrounded_setter": 68.5
+      "unrounded_setter": 68.75
     },
     {
       "archetype_id": "9_1efb53d1",
@@ -1601,11 +2764,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q29",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 73.5,
+      "final_score": 68.75,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -1622,6 +2784,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 16.0,
         "S2": 20.0,
         "S3": 12.0,
@@ -1630,9 +2793,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 14,
+      "precedence_rank": 28,
       "ref": "ch9_homogeneous (Board 2025 Q04)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.4,
         "S2": 1.0,
         "S3": 0.8,
@@ -1642,8 +2806,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 73.5,
-      "setter_score": 68.5,
+      "selection_score": 68.75,
+      "setter_score": 68.75,
       "sibling_ids": [
         "s24q05",
         "m23q07"
@@ -1655,12 +2819,12 @@
       "slot_role": "MAIN",
       "source": "past_paper",
       "target_m": 3,
-      "task": "Which of the following is not a homogeneous function of x and y ? (A) y?—xy (B) x-3y (C) sin? vie (D) tan x-—sec y x x",
+      "task": "Which of the following is not a homogeneous function of x and y ? (A) y?-xy (B) x-3y (C) sin? vie (D) tan x--sec y x x",
       "task_type": "numerical",
       "topic": "ch9_homogeneous (Board 2025 Q04)",
       "unit": 9,
       "unit_title": "Differential Equations",
-      "unrounded_setter": 68.5
+      "unrounded_setter": 68.75
     },
     {
       "archetype_id": "12_8dc8b69a",
@@ -1689,11 +2853,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q30",
       "exam_section": "C",
       "fact_kind": "not_applicable",
-      "final_score": 73.5,
+      "final_score": 68.75,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -1710,6 +2873,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 16.0,
         "S2": 20.0,
         "S3": 12.0,
@@ -1718,9 +2882,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 15,
+      "precedence_rank": 29,
       "ref": "ch12_graphical (SQP 2025-26 Q16)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.4,
         "S2": 1.0,
         "S3": 0.8,
@@ -1730,8 +2895,8 @@
         "S7": 1.0
       },
       "section": "C",
-      "selection_score": 73.5,
-      "setter_score": 68.5,
+      "selection_score": 68.75,
+      "setter_score": 68.75,
       "sibling_ids": [
         "m23q17",
         "m24q17"
@@ -1748,7 +2913,7 @@
       "topic": "ch12_graphical (SQP 2025-26 Q16)",
       "unit": 12,
       "unit_title": "Linear Programming",
-      "unrounded_setter": 68.5
+      "unrounded_setter": 68.75
     },
     {
       "archetype_id": "11_db2e5174",
@@ -1777,11 +2942,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q35",
       "exam_section": "D",
       "fact_kind": "not_applicable",
-      "final_score": 72.5,
+      "final_score": 67.75,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -1798,6 +2962,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 12.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1806,9 +2971,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 16,
+      "precedence_rank": 30,
       "ref": "ch11_line (Board 2023 Q34)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.3,
         "S2": 1.0,
         "S3": 1.0,
@@ -1818,8 +2984,8 @@
         "S7": 1.0
       },
       "section": "D",
-      "selection_score": 72.5,
-      "setter_score": 67.5,
+      "selection_score": 67.75,
+      "setter_score": 67.75,
       "sibling_ids": [
         "m25q34",
         "s25q29a"
@@ -1836,7 +3002,7 @@
       "topic": "ch11_line (Board 2023 Q34)",
       "unit": 11,
       "unit_title": "Three Dimensional Geometry",
-      "unrounded_setter": 67.5
+      "unrounded_setter": 67.75
     },
     {
       "archetype_id": "3_02df2ab7",
@@ -1865,11 +3031,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q32",
       "exam_section": "D",
       "fact_kind": "not_applicable",
-      "final_score": 72.5,
+      "final_score": 67.75,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -1886,6 +3051,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 12.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -1894,9 +3060,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 17,
+      "precedence_rank": 31,
       "ref": "ch3_invertible (Board 2024 Q32)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.3,
         "S2": 1.0,
         "S3": 1.0,
@@ -1906,8 +3073,8 @@
         "S7": 1.0
       },
       "section": "D",
-      "selection_score": 72.5,
-      "setter_score": 67.5,
+      "selection_score": 67.75,
+      "setter_score": 67.75,
       "sibling_ids": [
         "m24q05",
         "m23q14"
@@ -1919,12 +3086,12 @@
       "slot_role": "MAIN",
       "source": "past_paper",
       "target_m": 5,
-      "task": "(a) If A = 2 – 1 – 1ú , find A–1 and use it to solve the following ê ê ú êë0 – 2 1úû system of equations : x – 2y = 10, 2x – y – z = 8, – 2y + z = 7 OR é– 1 a 2ù é 1 –1 1ù (b) If A = ê 1 2 x ú and A–1 = ê– 8 7 – 5úú , ê ú ê êë 3 1 1úû êë b y 3úû find the value of (a + x) – (b + y).$",
+      "task": "(a) If A = 2 - 1 - 1ú , find A-1 and use it to solve the following ê ê ú êë0 - 2 1úû system of equations : x - 2y = 10, 2x - y - z = 8, - 2y + z = 7 OR é- 1 a 2ù é 1 -1 1ù (b) If A = ê 1 2 x ú and A-1 = ê- 8 7 - 5úú , ê ú ê êë 3 1 1úû êë b y 3úû find the value of (a + x) - (b + y).$",
       "task_type": "numerical",
       "topic": "ch3_invertible (Board 2024 Q32)",
       "unit": 3,
       "unit_title": "Matrices",
-      "unrounded_setter": 67.5
+      "unrounded_setter": 67.75
     },
     {
       "archetype_id": "7_1d676c76",
@@ -1963,11 +3130,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q33",
       "exam_section": "D",
       "fact_kind": "not_applicable",
-      "final_score": 72.5,
+      "final_score": 67.75,
       "format": "long answer",
       "format_fallback": false,
       "format_fit": [
@@ -1994,6 +3160,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 12.0,
         "S2": 20.0,
         "S3": 15.0,
@@ -2002,9 +3169,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 18,
+      "precedence_rank": 32,
       "ref": "ch7_definite (SQP 2025-26 Q33A)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.3,
         "S2": 1.0,
         "S3": 1.0,
@@ -2014,8 +3182,8 @@
         "S7": 1.0
       },
       "section": "D",
-      "selection_score": 72.5,
-      "setter_score": 67.5,
+      "selection_score": 67.75,
+      "setter_score": 67.75,
       "sibling_ids": [
         "m23q26",
         "m24q23"
@@ -2032,1157 +3200,7 @@
       "topic": "ch7_definite (SQP 2025-26 Q33A)",
       "unit": 7,
       "unit_title": "Integrals",
-      "unrounded_setter": 67.5
-    },
-    {
-      "archetype_id": "6_5d50f6f5",
-      "cand_idx": 128,
-      "candidate_id": "s24q22",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "6_5d50f6f5",
-        "chapter": 6,
-        "chapter_title": "Application of Derivatives",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "ch6_rate (SQP 2024-25 Q22)",
-        "section_key": "ch6_rate",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "Q23",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 72.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 19,
-      "ref": "ch6_rate (SQP 2024-25 Q22)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 72.0,
-      "setter_score": 72.0,
-      "sibling_ids": [
-        "s25q37"
-      ],
-      "sibling_tasks": [
-        "Case Study -2 4 LED bulbs are energy-efficient because they use significantly less electricity than traditional bulbs while producing the same amount of light. They convert more energy into light rather than heat, reducing waste. Additionally, their long lifespan means fewer replacements, saving resources and money over time. A company manufactures a new type of energy-efficient LED bulb. The cost of production and the revenue generated by selling x bulbs (in an hour) are modelled as 𝐶(𝑥) = 0.5𝑥 2 − 10𝑥 + 150 and 𝑅(𝑥) = −0.3𝑥 2 + 20𝑥 respectively, where 𝐶(𝑥) and 𝑅(𝑥) are both in ₹. To maximize the profit, the company needs to analyze these functions using calculus. Use the given models to answer the following questions: I. Derive the profit function 𝑃(𝑥) [1] II. Find the critical points of 𝑃(𝑥). [1] III A. Determine whether the critical points correspond to a maximum or a minimum profit by using the second derivative test. OR III B. Identify the possible practical value of 𝑥 (i.e., the number of bulbs that can realistically be produced and sold) that can maximize the profit, if the resources available and the expenditure on machines allows to produce minimum 10 but not more than 18 bulbs per hour. Also calculate the maximum profit. [2] *Please note that the assessment scheme of the Academic Session 2024-25 will continue in the current session i.e. 2025-26."
-      ],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 2,
-      "task": "The cost (in rupees) of producing x items in factory, each day is given by 𝐶(𝑥) = 0.00013𝑥 3 + 0.002 𝑥 2 + 5𝑥 + 2200 Find the marginal cost when 150 items are produced.",
-      "task_type": "numerical",
-      "topic": "ch6_rate (SQP 2024-25 Q22)",
-      "unit": 6,
-      "unit_title": "Application of Derivatives",
-      "unrounded_setter": 72.0
-    },
-    {
-      "archetype_id": "7_63e6284c",
-      "cand_idx": 154,
-      "candidate_id": "s25q23a",
-      "chapter": 7,
-      "classification": {
-        "archetype_id": "7_63e6284c",
-        "chapter": 7,
-        "chapter_title": "Integrals",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "ch7_indefinite (SQP 2025-26 Q23A)",
-        "section_key": "ch7_indefinite",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-20",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 72.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 20,
-      "ref": "ch7_indefinite (SQP 2025-26 Q23A)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 72.0,
-      "setter_score": 72.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 2,
-      "task": "(𝑥−3) Find: ∫ (𝑥−1)3 𝑒 𝑥 𝑑𝑥 2 OR",
-      "task_type": "numerical",
-      "topic": "ch7_indefinite (SQP 2025-26 Q23A)",
-      "unit": 7,
-      "unit_title": "Integrals",
-      "unrounded_setter": 72.0
-    },
-    {
-      "archetype_id": "5_ef2b4bd4",
-      "cand_idx": 155,
-      "candidate_id": "s25q24",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "5_ef2b4bd4",
-        "chapter": 5,
-        "chapter_title": "Continuity and Differentiability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "2M"
-        ],
-        "paper_refs": [],
-        "ref": "ch5_differentiability (SQP 2025-26 Q24)",
-        "section_key": "ch5_differentiability",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-21",
-      "exam_section": "B",
-      "fact_kind": "not_applicable",
-      "final_score": 72.0,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "2M"
-      ],
-      "marks": 2,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 21,
-      "ref": "ch5_differentiability (SQP 2025-26 Q24)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "B",
-      "selection_score": 72.0,
-      "setter_score": 72.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 2,
-      "task": "If 𝑓(𝑥 + 𝑦) = 𝑓(𝑥)𝑓(𝑦) for all 𝑥 , 𝑦 ∈ R and 𝑓(5)= 2, 𝑓 ′ (0) = 3, then using the 2 definition of derivatives, find 𝑓 ′ (5).",
-      "task_type": "numerical",
-      "topic": "ch5_differentiability (SQP 2025-26 Q24)",
-      "unit": 5,
-      "unit_title": "Continuity and Differentiability",
-      "unrounded_setter": 72.0
-    },
-    {
-      "archetype_id": "6_0fa8e9bd",
-      "cand_idx": 36,
-      "candidate_id": "m23q37",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "6_0fa8e9bd",
-        "chapter": 6,
-        "chapter_title": "Application of Derivatives",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "4M_case"
-        ],
-        "paper_refs": [
-          [
-            1,
-            37,
-            0.89
-          ]
-        ],
-        "ref": "ch6_rate (Board 2023 Q37)",
-        "section_key": "ch6_rate",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-22",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "case study",
-      "format_fallback": false,
-      "format_fit": [
-        "4M_case"
-      ],
-      "marks": 4,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          1,
-          37,
-          0.89
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 22,
-      "ref": "ch6_rate (Board 2023 Q37)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 4,
-      "task": "{ZåZ AmH¥${V _| ¢, EH$ grYo AmYma dmbo Q>H¢ $ go nmZr H$s AÀN>r {ZH$mgr XoVo h¢ & The Venn diagram below represents the probabilities of three different types of Yoga, A, B and C performed by the people of a society. Further, it is given that probability of a member performing type C Yoga is 0·44. On the basis of the above information, answer the following questions : (i) Find the value of x. 1 (ii) Find the value of y. 1 C (iii) (a) Find P . 2 B OR (iii) (b) Find the probability that a randomly selected person of the society does Yoga of type A or B but not C. 2 Case Study 2",
-      "task_type": "numerical",
-      "topic": "ch6_rate (Board 2023 Q37)",
-      "unit": 6,
-      "unit_title": "Application of Derivatives",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "6_b4aa7ade",
-      "cand_idx": 73,
-      "candidate_id": "m24q36",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "6_b4aa7ade",
-        "chapter": 6,
-        "chapter_title": "Application of Derivatives",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "4M_case"
-        ],
-        "paper_refs": [
-          [
-            2,
-            36,
-            0.88
-          ]
-        ],
-        "ref": "ch6_rate (Board 2024 Q36)",
-        "section_key": "ch6_rate",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-23",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "case study",
-      "format_fallback": false,
-      "format_fit": [
-        "4M_case"
-      ],
-      "marks": 4,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          2,
-          36,
-          0.88
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 23,
-      "ref": "ch6_rate (Board 2024 Q36)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 4,
-      "task": "The traffic police has installed Over Speed Violation Detection (OSVD) system at various locations in a city. These cameras can capture a speeding vehicle from a distance of 300 m and even function in the dark. RADAR SPEED DETECTION AVERAGE SPEED DETECTION Distance RADAR RADAR measures the change in Speed = POINT A POINT B Time B – Time A the frequency of returned radio waves to precisely measure the speed of vehicles (the Doppler TIME TIME A B effect) Radio waves emitted by the RADAR bounce back to confirm an object was detected A camera is installed on a pole at the height of 5 m. It detects a car travelling away from the pole at the speed of 20 m/s. At any point, x m away from the base of the pole, the angle of elevation of the speed camera from the car C is q. On the basis of the above information, answer the following questions : (i) Express q in terms of height of the camera installed on the pole and x. 1 dq (ii) Find . 1 dx (iii) (a) Find the rate of change of angle of elevation with respect to time at an instant when the car is 50 m away from the pole. 2 OR (iii) (b) If the rate of change of angle of elevation with respect to time of another car at a distance of 50 m from the base of the pole 3 is rad/s, then find the speed of the car. 2 101 666 àH$aU AÜ``Z – 2",
-      "task_type": "numerical",
-      "topic": "ch6_rate (Board 2024 Q36)",
-      "unit": 6,
-      "unit_title": "Application of Derivatives",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "13_3f01fd92",
-      "cand_idx": 74,
-      "candidate_id": "m24q37",
-      "chapter": 13,
-      "classification": {
-        "archetype_id": "13_3f01fd92",
-        "chapter": 13,
-        "chapter_title": "Probability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "4M_case"
-        ],
-        "paper_refs": [
-          [
-            2,
-            37,
-            0.91
-          ]
-        ],
-        "ref": "ch13_conditional (Board 2024 Q37)",
-        "section_key": "ch13_conditional",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-24",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "case study",
-      "format_fallback": false,
-      "format_fit": [
-        "4M_case"
-      ],
-      "marks": 4,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          2,
-          37,
-          0.91
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 24,
-      "ref": "ch13_conditional (Board 2024 Q37)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 4,
-      "task": "According to recent research, air turbulence has increased in various regions around the world due to climate change. Turbulence makes flights bumpy and often delays the flights. Assume that, an airplane observes severe turbulence, moderate turbulence or light turbulence with equal probabilities. Further, the chance of an airplane reaching late to the destination are 55%, 37% and 17% due to severe, moderate and light turbulence respectively. On the basis of the above information, answer the following questions : (i) Find the probability that an airplane reached its destination late. 2 (ii) If the airplane reached its destination late, find the probability that it was due to moderate turbulence. 2 666 àH$aU AÜ``Z – 3",
-      "task_type": "numerical",
-      "topic": "ch13_conditional (Board 2024 Q37)",
-      "unit": 13,
-      "unit_title": "Probability",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "11_8191ceae",
-      "cand_idx": 104,
-      "candidate_id": "m25q29",
-      "chapter": 11,
-      "classification": {
-        "archetype_id": "11_8191ceae",
-        "chapter": 11,
-        "chapter_title": "Three Dimensional Geometry",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            3,
-            29,
-            0.88
-          ]
-        ],
-        "ref": "ch11_shortest (Board 2025 Q29)",
-        "section_key": "ch11_shortest",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-25",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          3,
-          29,
-          0.88
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 25,
-      "ref": "ch11_shortest (Board 2025 Q29)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 3,
-      "task": "(a) Verify that lines given by r = (1 —A)i + (A — 2)j + (8 — 24)k and >» A A A yr =(ut+1)i + (Qu - 1)j — (Qu + 1)k are skew lines. Hence, find shortest distance between the lines. OR (b) During a cricket match, the position of the bowler, the wicket keeper > Aa A and the leg slip fielder are in a line given by B = 21 + 8j, => A A => A A . . W =61i +12j and F =12i +18j respectively. Calculate the ratio in which the wicketkeeper divides the line segment joining the bowler and the leg slip fielder. __ rs Bee Ga o",
-      "task_type": "numerical",
-      "topic": "ch11_shortest (Board 2025 Q29)",
-      "unit": 11,
-      "unit_title": "Three Dimensional Geometry",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "13_e9e57f40",
-      "cand_idx": 105,
-      "candidate_id": "m25q30",
-      "chapter": 13,
-      "classification": {
-        "archetype_id": "13_e9e57f40",
-        "chapter": 13,
-        "chapter_title": "Probability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            3,
-            30,
-            0.86
-          ]
-        ],
-        "ref": "ch13_randomvar (Board 2025 Q30)",
-        "section_key": "ch13_randomvar",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-26",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          3,
-          30,
-          0.86
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 26,
-      "ref": "ch13_randomvar (Board 2025 Q30)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 3,
-      "task": "(a) The probability distribution for the number of students being absent in a class on a Saturday is as follows : x [ole falas [Pe | p | 2» | a | » | Where X is the number of students absent. G) Calculate p. 1 (ii) Calculate the mean of the number of absent students on Saturday. 2 OR (b) For the vacancy advertised in the newspaper, 3000 candidates submitted their applications. From the data it was revealed that two third of the total applicants were females and other were males. The selection for the job was done through a written test. The performance of the applicants indicates that the probability of a male getting a distinction in written test is 0.4 and that a female getting a distinction is 0.35. Find the probability that the candidate chosen at random will have a distinction in the written test.",
-      "task_type": "numerical",
-      "topic": "ch13_randomvar (Board 2025 Q30)",
-      "unit": 13,
-      "unit_title": "Probability",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "6_88b12664",
-      "cand_idx": 111,
-      "candidate_id": "m25q36",
-      "chapter": 6,
-      "classification": {
-        "archetype_id": "6_88b12664",
-        "chapter": 6,
-        "chapter_title": "Application of Derivatives",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "4M_case"
-        ],
-        "paper_refs": [
-          [
-            3,
-            36,
-            0.81
-          ]
-        ],
-        "ref": "ch6_maxima (Board 2025 Q36)",
-        "section_key": "ch6_maxima",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-27",
-      "exam_section": "E",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "case study",
-      "format_fallback": false,
-      "format_fit": [
-        "4M_case"
-      ],
-      "marks": 4,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          3,
-          36,
-          0.81
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 27,
-      "ref": "ch6_maxima (Board 2025 Q36)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "E",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 4,
-      "task": "= SSS. SSS. SSS SSS SSS SSS “ a, SSR SS bs > ; : op ee es Pe ae ge A technical company is designing a rectangular solar panel installation on a roof using 300 metres of boundary material. The design includes a partition running parallel to one of the sides dividing the area (roof) into two sections. Let the length of the side perpendicular to the partition be x metres and with parallel to the partition be y metres. __ rs Eel co 2 Sa SAT Sree ae PT RAT &h Se HATE @ te ft ge aah st din cen aad feu A ya Si 2, S wT a xe aT y F ott aaiteee ara ATA | 1 Gi) GR tae al Baa x Hers H STF ferflan | 1 Gii) (a) Bape wer & wifes fag ara Aifre | facta stapes yar a ae sof fag aie abifare fare oR Stathel aferepay & | frend eae Mt are if | azar Gii) (b) SIT Hees wer & yar S 300 Her Hen ara & yam a aiteg saftrenay Sa HT Baer Ad HUTT Stet AT Passes HT Ht era TAT eI 2",
-      "task_type": "numerical",
-      "topic": "ch6_maxima (Board 2025 Q36)",
-      "unit": 6,
-      "unit_title": "Application of Derivatives",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "7_ad52f719",
-      "cand_idx": 134,
-      "candidate_id": "s24q29",
-      "chapter": 7,
-      "classification": {
-        "archetype_id": "7_ad52f719",
-        "chapter": 7,
-        "chapter_title": "Integrals",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            1,
-            31,
-            0.25
-          ]
-        ],
-        "ref": "ch7_indefinite (SQP 2024-25 Q29(a))",
-        "section_key": "ch7_indefinite",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-28",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          1,
-          31,
-          0.25
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 28,
-      "ref": "ch7_indefinite (SQP 2024-25 Q29(a))",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 3,
-      "task": "(a) Evaluate: ∫ {𝒍𝒐𝒈 𝒙 − (𝒍𝒐𝒈 𝒙)𝟐 } 𝒅𝒙; (where𝒙 > 𝟏). OR 𝟏",
-      "task_type": "numerical",
-      "topic": "ch7_indefinite (SQP 2024-25 Q29(a))",
-      "unit": 7,
-      "unit_title": "Integrals",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "8_54881dbf",
-      "cand_idx": 160,
-      "candidate_id": "s25q28b",
-      "chapter": 8,
-      "classification": {
-        "archetype_id": "8_54881dbf",
-        "chapter": 8,
-        "chapter_title": "Application of Integrals",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [
-          [
-            1,
-            35,
-            0.3
-          ]
-        ],
-        "ref": "ch8_area_between (SQP 2025-26 Q28B)",
-        "section_key": "ch8_area_between",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-29",
-      "exam_section": "C",
-      "fact_kind": "not_applicable",
-      "final_score": 71.5,
-      "format": "short answer",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 3,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          1,
-          35,
-          0.3
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 16.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 0.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 29,
-      "ref": "ch8_area_between (SQP 2025-26 Q28B)",
-      "s_values": {
-        "S1": 0.4,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.0,
-        "S7": 1.0
-      },
-      "section": "C",
-      "selection_score": 71.5,
-      "setter_score": 71.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 3,
-      "task": "Using integration find the area of the region {(𝑥, 𝑦) ∶ 𝑥 2 − 4𝑦 ≤ 0, 𝑦 − 𝑥 ≤ 0} For Visually Impaired: 2",
-      "task_type": "numerical",
-      "topic": "ch8_area_between (SQP 2025-26 Q28B)",
-      "unit": 8,
-      "unit_title": "Application of Integrals",
-      "unrounded_setter": 71.5
-    },
-    {
-      "archetype_id": "12_2694af34",
-      "cand_idx": 123,
-      "candidate_id": "s24q16",
-      "chapter": 12,
-      "classification": {
-        "archetype_id": "12_2694af34",
-        "chapter": 12,
-        "chapter_title": "Linear Programming",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [],
-        "ref": "ch12_graphical (SQP 2024-25 Q16)",
-        "section_key": "ch12_graphical",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "Q16",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 71.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 30,
-      "ref": "ch12_graphical (SQP 2024-25 Q16)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 71.0,
-      "setter_score": 71.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "A linear programming problem (LPP) along with the graph of its constraints is shown below. The corresponding objective function is: Z  18 x  10 y , which has to be minimized. The smallest value of the objective function Z is 134 and is obtained at the corner point  3,8  , (Note: The figure is not to scale.) The optimal solution of the above linear programming problem __________. (A) does not exist as the feasible region is unbounded. (B) does not exist as the inequality 18 x  10 y  134 does not have any point in common with the feasible region. (C) exists as the inequality 18 x  10 y  134 has infinitely many points in common with the feasible region. (D) exists as the inequality 18 x  10 y  134 does not have any point in common with the feasible region.",
-      "task_type": "numerical",
-      "topic": "ch12_graphical (SQP 2024-25 Q16)",
-      "unit": 12,
-      "unit_title": "Linear Programming",
-      "unrounded_setter": 71.0
-    },
-    {
-      "archetype_id": "8_e367f2bc",
-      "cand_idx": 125,
-      "candidate_id": "s24q18",
-      "chapter": 8,
-      "classification": {
-        "archetype_id": "8_e367f2bc",
-        "chapter": 8,
-        "chapter_title": "Application of Integrals",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [],
-        "ref": "ch8_area_curve (SQP 2024-25 Q18)",
-        "section_key": "ch8_area_curve",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "RESERVE-31",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 71.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 31,
-      "ref": "ch8_area_curve (SQP 2024-25 Q18)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 71.0,
-      "setter_score": 71.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "RESERVE",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "A student observes an open-air Honeybee nest on the branch of a tree, whose plane figure is parabolic shape given by x 2  4 y . Then the area (in sq units) of the region bounded by parabola x 2  4 y and the line y  4 is 32 64 128 256 (A) 3 (B) 3 (C) 3 (D) 3 ASSERTION-REASON BASED QUESTIONS (Question numbers 19 and 20 are Assertion-Reason based questions carrying 1 mark each. Two statements are given, one labelled Assertion (A) and the other labelled Reason (R). Select the correct answer from the options (A), (B), (C) and (D) as given below.) (A) Both (A) and (R) are true and (R) is the correct explanation of (A). (B) Both (A) and (R) are true but (R) is not the correct explanation of (A). (C) (A) is true but (R) is false. (D) (A) is false but (R) is true.",
-      "task_type": "numerical",
-      "topic": "ch8_area_curve (SQP 2024-25 Q18)",
-      "unit": 8,
-      "unit_title": "Application of Integrals",
-      "unrounded_setter": 71.0
-    },
-    {
-      "archetype_id": "10_f2cd805e",
-      "cand_idx": 147,
-      "candidate_id": "s25q15",
-      "chapter": 10,
-      "classification": {
-        "archetype_id": "10_f2cd805e",
-        "chapter": 10,
-        "chapter_title": "Vector Algebra",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [],
-        "ref": "ch10_dot (SQP 2025-26 Q15)",
-        "section_key": "ch10_dot",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "Q12",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 71.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 32,
-      "ref": "ch10_dot (SQP 2025-26 Q15)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 71.0,
-      "setter_score": 71.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "If 𝑎⃗ = 3𝑖̂ + 2𝑗̂ + 4𝑘̂ , 𝑏⃗⃗ = 𝑖̂ + 𝑗̂ − 3𝑘̂ and 𝑐⃗ = 6𝑖̂ − 𝑗̂ + 2𝑘̂ are three given vectors, 1 then (2𝑎⃗. 𝑖̂)𝑖̂ − (𝑏⃗⃗. 𝑗̂)𝑗̂ + (𝑐⃗. 𝑘̂)𝑘̂ is same as the vector (A) 𝑎⃗ (B) 𝑏⃗⃗ + 𝑐⃗ (C) 𝑎⃗ − 𝑏⃗⃗ (D) 𝑐⃗",
-      "task_type": "numerical",
-      "topic": "ch10_dot (SQP 2025-26 Q15)",
-      "unit": 10,
-      "unit_title": "Vector Algebra",
-      "unrounded_setter": 71.0
-    },
-    {
-      "archetype_id": "13_1926162a",
-      "cand_idx": 149,
-      "candidate_id": "s25q18",
-      "chapter": 13,
-      "classification": {
-        "archetype_id": "13_1926162a",
-        "chapter": 13,
-        "chapter_title": "Probability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [],
-        "ref": "ch13_conditional (SQP 2025-26 Q18)",
-        "section_key": "ch13_conditional",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "Q18",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 71.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 20.0,
-        "S3": 15.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 33,
-      "ref": "ch13_conditional (SQP 2025-26 Q18)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 1.0,
-        "S3": 1.0,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 71.0,
-      "setter_score": 71.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "A person observed the first 4 digits of your 6-digit PIN. What is the probability 1 that the person can guess your PIN? 1 1 1 (A) (B) (C) (D) 1 81 100 90 *Please note that the assessment scheme of the Academic Session 2024-25 will continue in the current session i.e. 2025-26. ASSERTION-REASON BASED QUESTIONS (Question numbers 19 and 20 are Assertion-Reason based questions carrying 1 mark each. Two statements are given, one labelled Assertion (A) and the other labelled Reason (R). Select the correct answer from the options (A), (B), (C) and (D) as given below.) (A) Both (A) and (R) are true and (R) is the correct explanation of (A). (B) Both (A) and (R) are true but (R) is not the correct explanation of (A). (C) (A) is true but (R) is false. (D) (A) is false but (R) is true.",
-      "task_type": "numerical",
-      "topic": "ch13_conditional (SQP 2025-26 Q18)",
-      "unit": 13,
-      "unit_title": "Probability",
-      "unrounded_setter": 71.0
+      "unrounded_setter": 67.75
     },
     {
       "archetype_id": "10_ccf8655b",
@@ -3205,11 +3223,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q24",
       "exam_section": "B",
       "fact_kind": "not_applicable",
-      "final_score": 71.0,
+      "final_score": 66.25,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -3220,6 +3237,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 16.0,
         "S2": 20.0,
         "S3": 9.0,
@@ -3228,9 +3246,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 34,
+      "precedence_rank": 33,
       "ref": "ch10_dot (SQP 2025-26 Q13)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.4,
         "S2": 1.0,
         "S3": 0.6,
@@ -3240,13 +3259,13 @@
         "S7": 1.0
       },
       "section": "B",
-      "selection_score": 71.0,
-      "setter_score": 66.0,
+      "selection_score": 66.25,
+      "setter_score": 66.25,
       "sibling_ids": [
         "m24q15"
       ],
       "sibling_tasks": [
-        "The vector with terminal point A (2, – 3, 5) and initial point B (3, – 4, 7) is : ^ ^ ^ ^ ^ ^ (A) i – j + 2k (B) i + j + 2 k ^ ^ ^ ^ ^ ^ (C) – i – j – 2k (D) – i + j – 2k"
+        "The vector with terminal point A (2, - 3, 5) and initial point B (3, - 4, 7) is : ^ ^ ^ ^ ^ ^ (A) i - j + 2k (B) i + j + 2 k ^ ^ ^ ^ ^ ^ (C) - i - j - 2k (D) - i + j - 2k"
       ],
       "slot_role": "MAIN",
       "source": "past_paper",
@@ -3256,7 +3275,82 @@
       "topic": "ch10_dot (SQP 2025-26 Q13)",
       "unit": 10,
       "unit_title": "Vector Algebra",
-      "unrounded_setter": 66.0
+      "unrounded_setter": 66.25
+    },
+    {
+      "archetype_id": "10_f2cd805e",
+      "cand_idx": 147,
+      "candidate_id": "s25q15",
+      "chapter": 10,
+      "classification": {
+        "archetype_id": "10_f2cd805e",
+        "chapter": 10,
+        "chapter_title": "Vector Algebra",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [],
+        "ref": "ch10_dot (SQP 2025-26 Q15)",
+        "section_key": "ch10_dot",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q25",
+      "exam_section": "B",
+      "fact_kind": "not_applicable",
+      "final_score": 66.25,
+      "format": "short answer",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 2,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 16.0,
+        "S2": 20.0,
+        "S3": 9.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 0.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 34,
+      "ref": "ch10_dot (SQP 2025-26 Q15)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.4,
+        "S2": 1.0,
+        "S3": 0.6,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.0,
+        "S7": 1.0
+      },
+      "section": "B",
+      "selection_score": 66.25,
+      "setter_score": 66.25,
+      "sibling_ids": [
+        "m23q22"
+      ],
+      "sibling_tasks": [
+        "Find all the vectors of magnitude 3 3 which are collinear to vector ^ ^ ^ i + j + k."
+      ],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 2,
+      "task": "If 𝑎⃗ = 3𝑖̂ + 2𝑗̂ + 4𝑘̂ , 𝑏⃗⃗ = 𝑖̂ + 𝑗̂ − 3𝑘̂ and 𝑐⃗ = 6𝑖̂ − 𝑗̂ + 2𝑘̂ are three given vectors, 1 then (2𝑎⃗. 𝑖̂)𝑖̂ − (𝑏⃗⃗. 𝑗̂)𝑗̂ + (𝑐⃗. 𝑘̂)𝑘̂ is same as the vector (A) 𝑎⃗ (B) 𝑏⃗⃗ + 𝑐⃗ (C) 𝑎⃗ − 𝑏⃗⃗ (D) 𝑐⃗",
+      "task_type": "numerical",
+      "topic": "ch10_dot (SQP 2025-26 Q15)",
+      "unit": 10,
+      "unit_title": "Vector Algebra",
+      "unrounded_setter": 66.25
     },
     {
       "archetype_id": "7_644dcd4d",
@@ -3279,11 +3373,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q10",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 70.0,
+      "final_score": 65.25,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -3294,6 +3387,7 @@
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 20.0,
         "S3": 9.0,
@@ -3305,6 +3399,7 @@
       "precedence_rank": 35,
       "ref": "ch7_partial (Board 2023 Q27)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 1.0,
         "S3": 0.6,
@@ -3314,8 +3409,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 70.0,
-      "setter_score": 65.0,
+      "selection_score": 65.25,
+      "setter_score": 65.25,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -3326,44 +3421,44 @@
       "topic": "ch7_partial (Board 2023 Q27)",
       "unit": 7,
       "unit_title": "Integrals",
-      "unrounded_setter": 65.0
+      "unrounded_setter": 65.25
     },
     {
-      "archetype_id": "6_5e67b4ab",
-      "cand_idx": 139,
-      "candidate_id": "s24q36",
-      "chapter": 6,
+      "archetype_id": "3_2c30b77f",
+      "cand_idx": 32,
+      "candidate_id": "m23q33",
+      "chapter": 3,
       "classification": {
-        "archetype_id": "6_5e67b4ab",
-        "chapter": 6,
-        "chapter_title": "Application of Derivatives",
+        "archetype_id": "3_2c30b77f",
+        "chapter": 3,
+        "chapter_title": "Matrices",
         "completeness": "complete",
         "fact_kind": "not_applicable",
         "format_fit": [
-          "4M_case"
+          "5M_LA"
         ],
         "paper_refs": [],
-        "ref": "ch6_maxima (SQP 2024-25 Q36)",
-        "section_key": "ch6_maxima",
+        "ref": "ch3_invertible (Board 2023 Q33)",
+        "section_key": "ch3_invertible",
         "source": "past_paper",
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q09",
+      "exam_q_label": "Q02",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 70.0,
+      "final_score": 65.25,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
-        "4M_case"
+        "5M_LA"
       ],
       "marks": 1,
       "paired_main_cand_idx": null,
       "paired_rank": null,
       "paper_refs": [],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 20.0,
         "S3": 9.0,
@@ -3373,8 +3468,9 @@
         "S7": 10.0
       },
       "precedence_rank": 36,
-      "ref": "ch6_maxima (SQP 2024-25 Q36)",
+      "ref": "ch3_invertible (Board 2023 Q33)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 1.0,
         "S3": 0.6,
@@ -3384,105 +3480,445 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 70.0,
-      "setter_score": 65.0,
+      "selection_score": 65.25,
+      "setter_score": 65.25,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
       "source": "past_paper",
       "target_m": 1,
-      "task": "Ramesh, the owner of a sweet selling shop, purchased some rectangular card board sheets of dimension 25 cm by 40 cm to make container packets without top. Let x cm be the length of the side of the square to be cut out from each corner to give that sheet the shape of the container by folding up the flaps. Based on the above information answer the following questions. (i) Express the volume (V) of each container as function of x only. 1 Mark  1 Mark  𝑑𝑉 (ii) Find 𝑑𝑥 (iii) (a) For what value of x , the volume of each container is maximum?  2 Marks  OR  2 Marks  65 (iii) (b) Check whether V has a point of inflection at x = 6 or not? Case Study-2",
+      "task": "(a) If A 1 3 0 and B 1 15 6 5 , find (AB) 1. 0 2 1 5 2 2 OR (b) Solve the following system of equations by matrix method : x + 2y + 3z = 6 2x y+z=2 3x + 2y 2z = 3",
       "task_type": "numerical",
-      "topic": "ch6_maxima (SQP 2024-25 Q36)",
-      "unit": 6,
-      "unit_title": "Application of Derivatives",
-      "unrounded_setter": 65.0
+      "topic": "ch3_invertible (Board 2023 Q33)",
+      "unit": 3,
+      "unit_title": "Matrices",
+      "unrounded_setter": 65.25
     },
     {
-      "archetype_id": "10_87618eab",
-      "cand_idx": 21,
-      "candidate_id": "m23q22",
-      "chapter": 10,
+      "archetype_id": "5_9d3c3187",
+      "cand_idx": 64,
+      "candidate_id": "m24q27",
+      "chapter": 5,
       "classification": {
-        "archetype_id": "10_87618eab",
-        "chapter": 10,
-        "chapter_title": "Vector Algebra",
+        "archetype_id": "5_9d3c3187",
+        "chapter": 5,
+        "chapter_title": "Continuity and Differentiability",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "ch5_logdiff (Board 2024 Q27)",
+        "section_key": "ch5_logdiff",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q07",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 65.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 9.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 37,
+      "ref": "ch5_logdiff (Board 2024 Q27)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 0.6,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 65.25,
+      "setter_score": 65.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "(a) If 1 - x2 + 1 - y 2 = a (x - y), prove that = . dx 1 - x2 OR dy (b) If y = (tan x)x, then find . dx",
+      "task_type": "numerical",
+      "topic": "ch5_logdiff (Board 2024 Q27)",
+      "unit": 5,
+      "unit_title": "Continuity and Differentiability",
+      "unrounded_setter": 65.25
+    },
+    {
+      "archetype_id": "6_d971b66d",
+      "cand_idx": 131,
+      "candidate_id": "s24q26",
+      "chapter": 6,
+      "classification": {
+        "archetype_id": "6_d971b66d",
+        "chapter": 6,
+        "chapter_title": "Application of Derivatives",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "ch6_rate (SQP 2024-25 Q26)",
+        "section_key": "ch6_rate",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q09",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 65.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 9.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 38,
+      "ref": "ch6_rate (SQP 2024-25 Q26)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 0.6,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 65.25,
+      "setter_score": 65.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "A kite is flying at a height of 3 metres and 5 metres of string is out. If the kite is moving away horizontally at the rate of 200 cm/s, find the rate at which the string is being released.",
+      "task_type": "numerical",
+      "topic": "ch6_rate (SQP 2024-25 Q26)",
+      "unit": 6,
+      "unit_title": "Application of Derivatives",
+      "unrounded_setter": 65.25
+    },
+    {
+      "archetype_id": "11_672cb388",
+      "cand_idx": 133,
+      "candidate_id": "s24q28",
+      "chapter": 11,
+      "classification": {
+        "archetype_id": "11_672cb388",
+        "chapter": 11,
+        "chapter_title": "Three Dimensional Geometry",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "ch11_line (SQP 2024-25 Q28(b))",
+        "section_key": "ch11_line",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q14",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 65.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 9.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 39,
+      "ref": "ch11_line (SQP 2024-25 Q28(b))",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 0.6,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 65.25,
+      "setter_score": 65.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "(b) Find the vector and the cartesian equation of the line that passes through (−1, 2, 7) and is perpendicular to the lines 𝑟⃗ = 2ı̂ + ȷ̂ − 3k̂ + λ(ı̂ + 2ȷ̂ + 5k̂) and 𝑟⃗ = 3ı̂ + 3ȷ̂ − 7k̂ + μ(3ı̂ − 2ȷ̂ + 5k̂).",
+      "task_type": "numerical",
+      "topic": "ch11_line (SQP 2024-25 Q28(b))",
+      "unit": 11,
+      "unit_title": "Three Dimensional Geometry",
+      "unrounded_setter": 65.25
+    },
+    {
+      "archetype_id": "5_ef2b4bd4",
+      "cand_idx": 155,
+      "candidate_id": "s25q24",
+      "chapter": 5,
+      "classification": {
+        "archetype_id": "5_ef2b4bd4",
+        "chapter": 5,
+        "chapter_title": "Continuity and Differentiability",
         "completeness": "complete",
         "fact_kind": "not_applicable",
         "format_fit": [
           "2M"
         ],
-        "paper_refs": [
-          [
-            1,
-            22,
-            0.83
-          ]
-        ],
-        "ref": "ch10_scalar (Board 2023 Q22)",
-        "section_key": "ch10_scalar",
+        "paper_refs": [],
+        "ref": "ch5_differentiability (SQP 2025-26 Q24)",
+        "section_key": "ch5_differentiability",
         "source": "past_paper",
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q25",
-      "exam_section": "B",
+      "exam_q_label": "Q08",
+      "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 68.5,
-      "format": "short answer",
+      "final_score": 65.25,
+      "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
         "2M"
       ],
-      "marks": 2,
+      "marks": 1,
       "paired_main_cand_idx": null,
       "paired_rank": null,
-      "paper_refs": [
-        [
-          1,
-          22,
-          0.83
-        ]
-      ],
+      "paper_refs": [],
       "points_breakdown": {
-        "S1": 16.0,
-        "S2": 12.0,
-        "S3": 15.0,
-        "S4": 4.5,
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 9.0,
+        "S4": 5.0,
         "S5": 6.0,
-        "S6": 0.0,
+        "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 37,
-      "ref": "ch10_scalar (Board 2023 Q22)",
+      "precedence_rank": 40,
+      "ref": "ch5_differentiability (SQP 2025-26 Q24)",
       "s_values": {
-        "S1": 0.4,
-        "S2": 0.6,
-        "S3": 1.0,
-        "S4": 0.9,
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 0.6,
+        "S4": 1.0,
         "S5": 0.6,
-        "S6": 0.0,
+        "S6": 0.9,
         "S7": 1.0
       },
-      "section": "B",
-      "selection_score": 68.5,
-      "setter_score": 63.5,
-      "sibling_ids": [
-        "m23q08"
-      ],
-      "sibling_tasks": [
-        "The value of p for which the vectors 2 i + p j + k and 4i 6 j + 26 k are perpendicular to each other, is : (a) 3 (b) 3 17 17 (c) (d) 3 3 ^ ^ ^ ^ ^ ^"
-      ],
+      "section": "A",
+      "selection_score": 65.25,
+      "setter_score": 65.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
       "slot_role": "MAIN",
       "source": "past_paper",
-      "target_m": 2,
-      "task": "Find all the vectors of magnitude 3 3 which are collinear to vector ^ ^ ^ i + j + k.",
+      "target_m": 1,
+      "task": "If 𝑓(𝑥 + 𝑦) = 𝑓(𝑥)𝑓(𝑦) for all 𝑥 , 𝑦 ∈ R and 𝑓(5)= 2, 𝑓 ′ (0) = 3, then using the 2 definition of derivatives, find 𝑓 ′ (5).",
       "task_type": "numerical",
-      "topic": "ch10_scalar (Board 2023 Q22)",
-      "unit": 10,
-      "unit_title": "Vector Algebra",
-      "unrounded_setter": 63.5
+      "topic": "ch5_differentiability (SQP 2025-26 Q24)",
+      "unit": 5,
+      "unit_title": "Continuity and Differentiability",
+      "unrounded_setter": 65.25
+    },
+    {
+      "archetype_id": "11_67883c5e",
+      "cand_idx": 162,
+      "candidate_id": "s25q29b",
+      "chapter": 11,
+      "classification": {
+        "archetype_id": "11_67883c5e",
+        "chapter": 11,
+        "chapter_title": "Three Dimensional Geometry",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "3M"
+        ],
+        "paper_refs": [],
+        "ref": "ch11_line (SQP 2025-26 Q29B)",
+        "section_key": "ch11_line",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q15",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 65.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "3M"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 9.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 41,
+      "ref": "ch11_line (SQP 2025-26 Q29B)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 0.6,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 65.25,
+      "setter_score": 65.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "Find the point of intersection of the line 𝑟⃗ = (3𝑖̂ + 𝑘̂) + 𝜇(𝑖̂ + 𝑗̂ + 𝑘̂) and the line through (2, −1,1) parallel to the z-axis. How far is this point from the z-axis? *Please note that the assessment scheme of the Academic Session 2024-25 will continue in the current session i.e. 2025-26.",
+      "task_type": "numerical",
+      "topic": "ch11_line (SQP 2025-26 Q29B)",
+      "unit": 11,
+      "unit_title": "Three Dimensional Geometry",
+      "unrounded_setter": 65.25
+    },
+    {
+      "archetype_id": "11_2a2d79f0",
+      "cand_idx": 166,
+      "candidate_id": "s25q35",
+      "chapter": 11,
+      "classification": {
+        "archetype_id": "11_2a2d79f0",
+        "chapter": 11,
+        "chapter_title": "Three Dimensional Geometry",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "5M_LA"
+        ],
+        "paper_refs": [],
+        "ref": "ch11_line (SQP 2025-26 Q35)",
+        "section_key": "ch11_line",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q16",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 65.25,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "5M_LA"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 20.0,
+        "S3": 9.0,
+        "S4": 5.0,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 42,
+      "ref": "ch11_line (SQP 2025-26 Q35)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 1.0,
+        "S3": 0.6,
+        "S4": 1.0,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 65.25,
+      "setter_score": 65.25,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "The two lines 𝑥−1 = −𝑦 , 𝑧 + 1 = 0 and −𝑥 = 𝑦+1 = 𝑧 + 2 intersect at a point 5 3 2 2 whose y-coordinate is 1. Find the co-ordinates of their point of intersection. Find the vector equation of a line perpendicular to both the given lines and passing through this point of intersection. SECTION- E This section comprises of 3 case-study/passage-based questions of 4 marks each with subparts. The first two case study questions have three subparts (I), (II), (III) of marks 1, 1, 2 respectively. The third case study question has two subparts of 2 marks each",
+      "task_type": "numerical",
+      "topic": "ch11_line (SQP 2025-26 Q35)",
+      "unit": 11,
+      "unit_title": "Three Dimensional Geometry",
+      "unrounded_setter": 65.25
     },
     {
       "archetype_id": "2_acce7fa5",
@@ -3511,11 +3947,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q21",
       "exam_section": "B",
       "fact_kind": "not_applicable",
-      "final_score": 68.5,
+      "final_score": 63.75,
       "format": "short answer",
       "format_fallback": false,
       "format_fit": [
@@ -3532,6 +3967,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 16.0,
         "S2": 12.0,
         "S3": 15.0,
@@ -3540,9 +3976,10 @@
         "S6": 0.0,
         "S7": 10.0
       },
-      "precedence_rank": 38,
+      "precedence_rank": 43,
       "ref": "ch2_principal (SQP 2024-25 Q21)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.4,
         "S2": 0.6,
         "S3": 1.0,
@@ -3552,8 +3989,8 @@
         "S7": 1.0
       },
       "section": "B",
-      "selection_score": 68.5,
-      "setter_score": 63.5,
+      "selection_score": 63.75,
+      "setter_score": 63.75,
       "sibling_ids": [
         "m23q19"
       ],
@@ -3568,7 +4005,7 @@
       "topic": "ch2_principal (SQP 2024-25 Q21)",
       "unit": 2,
       "unit_title": "Inverse Trigonometric Functions",
-      "unrounded_setter": 63.5
+      "unrounded_setter": 63.75
     },
     {
       "archetype_id": "4_c2801818",
@@ -3607,11 +4044,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q06",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 67.5,
+      "final_score": 62.75,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -3638,6 +4074,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 12.0,
         "S3": 15.0,
@@ -3646,9 +4083,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 39,
+      "precedence_rank": 44,
       "ref": "ch4_determinant (Board 2023 Q02)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 0.6,
         "S3": 1.0,
@@ -3658,8 +4096,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 67.5,
-      "setter_score": 62.5,
+      "selection_score": 62.75,
+      "setter_score": 62.75,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -3670,7 +4108,90 @@
       "topic": "ch4_determinant (Board 2023 Q02)",
       "unit": 4,
       "unit_title": "Determinants",
-      "unrounded_setter": 62.5
+      "unrounded_setter": 62.75
+    },
+    {
+      "archetype_id": "10_58757ded",
+      "cand_idx": 7,
+      "candidate_id": "m23q08",
+      "chapter": 10,
+      "classification": {
+        "archetype_id": "10_58757ded",
+        "chapter": 10,
+        "chapter_title": "Vector Algebra",
+        "completeness": "complete",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [
+          [
+            1,
+            8,
+            1.0
+          ]
+        ],
+        "ref": "ch10_dot (Board 2023 Q08)",
+        "section_key": "ch10_dot",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "complete",
+      "exam_q_label": "Q12",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 62.75,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          1,
+          8,
+          1.0
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 12.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 10.0
+      },
+      "precedence_rank": 45,
+      "ref": "ch10_dot (Board 2023 Q08)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 0.6,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 1.0
+      },
+      "section": "A",
+      "selection_score": 62.75,
+      "setter_score": 62.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "The value of p for which the vectors 2 i + p j + k and 4i 6 j + 26 k are perpendicular to each other, is : (a) 3 (b) 3 17 17 (c) (d) 3 3 ^ ^ ^ ^ ^ ^",
+      "task_type": "numerical",
+      "topic": "ch10_dot (Board 2023 Q08)",
+      "unit": 10,
+      "unit_title": "Vector Algebra",
+      "unrounded_setter": 62.75
     },
     {
       "archetype_id": "10_ed347aa8",
@@ -3709,11 +4230,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
       "exam_q_label": "Q13",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 67.5,
+      "final_score": 62.75,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -3740,6 +4260,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 12.0,
         "S3": 15.0,
@@ -3748,9 +4269,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 40,
+      "precedence_rank": 46,
       "ref": "ch10_addition (Board 2023 Q10)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 0.6,
         "S3": 1.0,
@@ -3760,8 +4282,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 67.5,
-      "setter_score": 62.5,
+      "selection_score": 62.75,
+      "setter_score": 62.75,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -3772,7 +4294,7 @@
       "topic": "ch10_addition (Board 2023 Q10)",
       "unit": 10,
       "unit_title": "Vector Algebra",
-      "unrounded_setter": 62.5
+      "unrounded_setter": 62.75
     },
     {
       "archetype_id": "3_f67522ba",
@@ -3801,11 +4323,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q02",
+      "exam_q_label": "Q03",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 67.5,
+      "final_score": 62.75,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -3822,6 +4343,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 12.0,
         "S3": 15.0,
@@ -3830,9 +4352,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 41,
+      "precedence_rank": 47,
       "ref": "ch3_types (Board 2024 Q02)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 0.6,
         "S3": 1.0,
@@ -3842,8 +4365,8 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 67.5,
-      "setter_score": 62.5,
+      "selection_score": 62.75,
+      "setter_score": 62.75,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
@@ -3854,191 +4377,7 @@
       "topic": "ch3_types (Board 2024 Q02)",
       "unit": 3,
       "unit_title": "Matrices",
-      "unrounded_setter": 62.5
-    },
-    {
-      "archetype_id": "5_a008a557",
-      "cand_idx": 40,
-      "candidate_id": "m24q03",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "5_a008a557",
-        "chapter": 5,
-        "chapter_title": "Continuity and Differentiability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [
-          [
-            2,
-            3,
-            0.86
-          ],
-          [
-            2,
-            11,
-            0.33
-          ],
-          [
-            2,
-            4,
-            0.27
-          ]
-        ],
-        "ref": "ch5_continuity (Board 2024 Q03)",
-        "section_key": "ch5_continuity",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q07",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 67.5,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          2,
-          3,
-          0.86
-        ],
-        [
-          2,
-          11,
-          0.33
-        ],
-        [
-          2,
-          4,
-          0.27
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 12.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 42,
-      "ref": "ch5_continuity (Board 2024 Q03)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 0.6,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 67.5,
-      "setter_score": 62.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "Which of the following statements is true for the function ìï x 2 + 3, x ¹ 0 f(x) = í ? ïî 1 , x = 0 (A) f(x) is continuous and differentiable ∀ x Î ℝ (B) f(x) is continuous ∀ x Î ℝ (C) f(x) is continuous and differentiable ∀ x Î ℝ – {0} (D) f(x) is discontinuous at infinitely many points",
-      "task_type": "numerical",
-      "topic": "ch5_continuity (Board 2024 Q03)",
-      "unit": 5,
-      "unit_title": "Continuity and Differentiability",
-      "unrounded_setter": 62.5
-    },
-    {
-      "archetype_id": "11_a38a368d",
-      "cand_idx": 53,
-      "candidate_id": "m24q16",
-      "chapter": 11,
-      "classification": {
-        "archetype_id": "11_a38a368d",
-        "chapter": 11,
-        "chapter_title": "Three Dimensional Geometry",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [
-          [
-            2,
-            16,
-            0.75
-          ]
-        ],
-        "ref": "ch11_distance (Board 2024 Q16)",
-        "section_key": "ch11_distance",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q14",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 67.5,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          2,
-          16,
-          0.75
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 12.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 43,
-      "ref": "ch11_distance (Board 2024 Q16)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 0.6,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 67.5,
-      "setter_score": 62.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "The distance of point P(a, b, c) from y-axis is : (A) b (B) b2 (C) a2 + c2 (D) a2 + c2",
-      "task_type": "numerical",
-      "topic": "ch11_distance (Board 2024 Q16)",
-      "unit": 11,
-      "unit_title": "Three Dimensional Geometry",
-      "unrounded_setter": 62.5
+      "unrounded_setter": 62.75
     },
     {
       "archetype_id": "3_5c9a1b86",
@@ -4072,11 +4411,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q03",
+      "exam_q_label": "Q04",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 67.5,
+      "final_score": 62.75,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -4098,413 +4436,41 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 12.0,
         "S3": 15.0,
         "S4": 4.5,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 44,
-      "ref": "ch3_operations (Board 2024 Q18)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 0.6,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 67.5,
-      "setter_score": 62.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "If A and B are two non-zero square matrices of same order such that (A + B)2 = A2 + B2, then : (A) AB = O (B) AB = – BA (C) BA = O (D) AB = BA Questions number 19 and 20 are Assertion and Reason based questions. Two statements are given, one labelled Assertion (A) and the other labelled Reason (R). Select the correct answer from the codes (A), (B), (C) and (D) as given below. (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A). (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A). (C) Assertion (A) is true, but Reason (R) is false. (D) Assertion (A) is false, but Reason (R) is true. 666 é 1 cos q 1 ù",
-      "task_type": "numerical",
-      "topic": "ch3_operations (Board 2024 Q18)",
-      "unit": 3,
-      "unit_title": "Matrices",
-      "unrounded_setter": 62.5
-    },
-    {
-      "archetype_id": "11_f0498c5c",
-      "cand_idx": 57,
-      "candidate_id": "m24q20",
-      "chapter": 11,
-      "classification": {
-        "archetype_id": "11_f0498c5c",
-        "chapter": 11,
-        "chapter_title": "Three Dimensional Geometry",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_AR"
-        ],
-        "paper_refs": [
-          [
-            2,
-            20,
-            0.88
-          ]
-        ],
-        "ref": "ch11_dc (Board 2024 Q20)",
-        "section_key": "ch11_dc",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q20",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 67.5,
-      "format": "Assertion-Reason",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_AR"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          2,
-          20,
-          0.88
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 12.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 45,
-      "ref": "ch11_dc (Board 2024 Q20)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 0.6,
-        "S3": 1.0,
-        "S4": 0.9,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 67.5,
-      "setter_score": 62.5,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "Assertion (A) : A line in space cannot be drawn perpendicular to x, y and z axes simultaneously. Reason (R) : For any line making angles, a, b, g with the positive directions of x, y and z axes respectively, cos2 a + cos2 b + cos2 g = 1. SECTION B This section comprises very short answer (VSA) type questions of 2 marks each.",
-      "task_type": "numerical",
-      "topic": "ch11_dc (Board 2024 Q20)",
-      "unit": 11,
-      "unit_title": "Three Dimensional Geometry",
-      "unrounded_setter": 62.5
-    },
-    {
-      "archetype_id": "3_2c30b77f",
-      "cand_idx": 32,
-      "candidate_id": "m23q33",
-      "chapter": 3,
-      "classification": {
-        "archetype_id": "3_2c30b77f",
-        "chapter": 3,
-        "chapter_title": "Matrices",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "5M_LA"
-        ],
-        "paper_refs": [],
-        "ref": "ch3_invertible (Board 2023 Q33)",
-        "section_key": "ch3_invertible",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "Q04",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 65.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "5M_LA"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 20.0,
-        "S3": 9.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 46,
-      "ref": "ch3_invertible (Board 2023 Q33)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 1.0,
-        "S3": 0.6,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 65.0,
-      "setter_score": 65.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "(a) If A 1 3 0 and B 1 15 6 5 , find (AB) 1. 0 2 1 5 2 2 OR (b) Solve the following system of equations by matrix method : x + 2y + 3z = 6 2x y+z=2 3x + 2y 2z = 3",
-      "task_type": "numerical",
-      "topic": "ch3_invertible (Board 2023 Q33)",
-      "unit": 3,
-      "unit_title": "Matrices",
-      "unrounded_setter": 65.0
-    },
-    {
-      "archetype_id": "5_9d3c3187",
-      "cand_idx": 64,
-      "candidate_id": "m24q27",
-      "chapter": 5,
-      "classification": {
-        "archetype_id": "5_9d3c3187",
-        "chapter": 5,
-        "chapter_title": "Continuity and Differentiability",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "ch5_logdiff (Board 2024 Q27)",
-        "section_key": "ch5_logdiff",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "Q08",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 65.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 20.0,
-        "S3": 9.0,
-        "S4": 5.0,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 10.0
-      },
-      "precedence_rank": 47,
-      "ref": "ch5_logdiff (Board 2024 Q27)",
-      "s_values": {
-        "S1": 0.2,
-        "S2": 1.0,
-        "S3": 0.6,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 65.0,
-      "setter_score": 65.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "(a) If 1 – x2 + 1 – y 2 = a (x – y), prove that = . dx 1 – x2 OR dy (b) If y = (tan x)x, then find . dx",
-      "task_type": "numerical",
-      "topic": "ch5_logdiff (Board 2024 Q27)",
-      "unit": 5,
-      "unit_title": "Continuity and Differentiability",
-      "unrounded_setter": 65.0
-    },
-    {
-      "archetype_id": "11_672cb388",
-      "cand_idx": 133,
-      "candidate_id": "s24q28",
-      "chapter": 11,
-      "classification": {
-        "archetype_id": "11_672cb388",
-        "chapter": 11,
-        "chapter_title": "Three Dimensional Geometry",
-        "completeness": "complete",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "3M"
-        ],
-        "paper_refs": [],
-        "ref": "ch11_line (SQP 2024-25 Q28(b))",
-        "section_key": "ch11_line",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "complete",
-      "diversity_bonus": 0.0,
-      "exam_q_label": "Q15",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 65.0,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "3M"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 20.0,
-        "S3": 9.0,
-        "S4": 5.0,
         "S5": 6.0,
         "S6": 9.0,
         "S7": 10.0
       },
       "precedence_rank": 48,
-      "ref": "ch11_line (SQP 2024-25 Q28(b))",
+      "ref": "ch3_operations (Board 2024 Q18)",
       "s_values": {
-        "S1": 0.2,
-        "S2": 1.0,
-        "S3": 0.6,
-        "S4": 1.0,
-        "S5": 0.6,
-        "S6": 0.9,
-        "S7": 1.0
-      },
-      "section": "A",
-      "selection_score": 65.0,
-      "setter_score": 65.0,
-      "sibling_ids": [],
-      "sibling_tasks": [],
-      "slot_role": "MAIN",
-      "source": "past_paper",
-      "target_m": 1,
-      "task": "(b) Find the vector and the cartesian equation of the line that passes through (−1, 2, 7) and is perpendicular to the lines 𝑟⃗ = 2ı̂ + ȷ̂ − 3k̂ + λ(ı̂ + 2ȷ̂ + 5k̂) and 𝑟⃗ = 3ı̂ + 3ȷ̂ − 7k̂ + μ(3ı̂ − 2ȷ̂ + 5k̂).",
-      "task_type": "numerical",
-      "topic": "ch11_line (SQP 2024-25 Q28(b))",
-      "unit": 11,
-      "unit_title": "Three Dimensional Geometry",
-      "unrounded_setter": 65.0
-    },
-    {
-      "archetype_id": "12_b7c252a1",
-      "cand_idx": 47,
-      "candidate_id": "m24q10",
-      "chapter": 12,
-      "classification": {
-        "archetype_id": "12_b7c252a1",
-        "chapter": 12,
-        "chapter_title": "Linear Programming",
-        "completeness": "needs_number",
-        "fact_kind": "not_applicable",
-        "format_fit": [
-          "1M_MCQ"
-        ],
-        "paper_refs": [
-          [
-            2,
-            10,
-            0.9
-          ]
-        ],
-        "ref": "ch12_formulation (Board 2024 Q10)",
-        "section_key": "ch12_formulation",
-        "source": "past_paper",
-        "task_type": "numerical"
-      },
-      "completeness": "needs_number",
-      "diversity_bonus": 5.0,
-      "exam_q_label": "Q17",
-      "exam_section": "A",
-      "fact_kind": "not_applicable",
-      "final_score": 63.5,
-      "format": "MCQ",
-      "format_fallback": false,
-      "format_fit": [
-        "1M_MCQ"
-      ],
-      "marks": 1,
-      "paired_main_cand_idx": null,
-      "paired_rank": null,
-      "paper_refs": [
-        [
-          2,
-          10,
-          0.9
-        ]
-      ],
-      "points_breakdown": {
-        "S1": 6.0,
-        "S2": 12.0,
-        "S3": 15.0,
-        "S4": 4.5,
-        "S5": 6.0,
-        "S6": 9.0,
-        "S7": 6.0
-      },
-      "precedence_rank": 49,
-      "ref": "ch12_formulation (Board 2024 Q10)",
-      "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 0.6,
         "S3": 1.0,
         "S4": 0.9,
         "S5": 0.6,
         "S6": 0.9,
-        "S7": 0.6
+        "S7": 1.0
       },
       "section": "A",
-      "selection_score": 63.5,
-      "setter_score": 58.5,
+      "selection_score": 62.75,
+      "setter_score": 62.75,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
       "source": "past_paper",
       "target_m": 1,
-      "task": "A linear programming problem deals with the optimization of a/an : (A) logarithmic function (B) linear function (C) quadratic function (D) exponential function",
+      "task": "If A and B are two non-zero square matrices of same order such that (A + B)2 = A2 + B2, then : (A) AB = O (B) AB = - BA (C) BA = O (D) AB = BA Questions number 19 and 20 are Assertion and Reason based questions. Two statements are given, one labelled Assertion (A) and the other labelled Reason (R). Select the correct answer from the codes (A), (B), (C) and (D) as given below. (A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A). (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A). (C) Assertion (A) is true, but Reason (R) is false. (D) Assertion (A) is false, but Reason (R) is true. 666 é 1 cos q 1 ù",
       "task_type": "numerical",
-      "topic": "ch12_formulation (Board 2024 Q10)",
-      "unit": 12,
-      "unit_title": "Linear Programming",
-      "unrounded_setter": 58.5
+      "topic": "ch3_operations (Board 2024 Q18)",
+      "unit": 3,
+      "unit_title": "Matrices",
+      "unrounded_setter": 62.75
     },
     {
       "archetype_id": "2_deca6be7",
@@ -4533,11 +4499,10 @@
         "task_type": "numerical"
       },
       "completeness": "complete",
-      "diversity_bonus": 0.0,
       "exam_q_label": "Q01",
       "exam_section": "A",
       "fact_kind": "not_applicable",
-      "final_score": 62.5,
+      "final_score": 62.75,
       "format": "MCQ",
       "format_fallback": false,
       "format_fit": [
@@ -4554,6 +4519,7 @@
         ]
       ],
       "points_breakdown": {
+        "N1": 0.25,
         "S1": 6.0,
         "S2": 12.0,
         "S3": 15.0,
@@ -4562,9 +4528,10 @@
         "S6": 9.0,
         "S7": 10.0
       },
-      "precedence_rank": 50,
+      "precedence_rank": 49,
       "ref": "ch2_principal (Board 2025 Q18)",
       "s_values": {
+        "N1": 0.125,
         "S1": 0.2,
         "S2": 0.6,
         "S3": 1.0,
@@ -4574,20 +4541,103 @@
         "S7": 1.0
       },
       "section": "A",
-      "selection_score": 62.5,
-      "setter_score": 62.5,
+      "selection_score": 62.75,
+      "setter_score": 62.75,
       "sibling_ids": [],
       "sibling_tasks": [],
       "slot_role": "MAIN",
       "source": "past_paper",
       "target_m": 1,
-      "task": "The graph of a trigonometric function is as shown. Which of the following will represent graph of its inverse ? Y T Qoa em. 2 1 1 (A) (B) — 71/2 0) n/2 —n/2 10) n/2 -1 -1 Siti BL aL? een (C) 1 (D) 2 w/2 0 -1 0 1 Assertion — Reason Based Questions Direction : Question numbers 19 and 20 are Assertion (A) and Reason (R) based questions carrying 1 mark each. Two statements are given, one labelled Assertion (A) and other labelled Reason (R). Select the correct answer from the options (A), (B), (C) and (D) as given below. (A) Both Assertion (A) and Reason (R) are true and the Reason (R) is the correct explanation of the Assertion (A). (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A). (C) Assertion (A) is true, but Reason (R) is false. (D) Assertion (A) is false, but Reason (R) is true.",
+      "task": "The graph of a trigonometric function is as shown. Which of the following will represent graph of its inverse ? Y T Qoa em. 2 1 1 (A) (B) - 71/2 0) n/2 -n/2 10) n/2 -1 -1 Siti BL aL? een (C) 1 (D) 2 w/2 0 -1 0 1 Assertion - Reason Based Questions Direction : Question numbers 19 and 20 are Assertion (A) and Reason (R) based questions carrying 1 mark each. Two statements are given, one labelled Assertion (A) and other labelled Reason (R). Select the correct answer from the options (A), (B), (C) and (D) as given below. (A) Both Assertion (A) and Reason (R) are true and the Reason (R) is the correct explanation of the Assertion (A). (B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A). (C) Assertion (A) is true, but Reason (R) is false. (D) Assertion (A) is false, but Reason (R) is true.",
       "task_type": "numerical",
       "topic": "ch2_principal (Board 2025 Q18)",
       "unit": 2,
       "unit_title": "Inverse Trigonometric Functions",
-      "unrounded_setter": 62.5
+      "unrounded_setter": 62.75
+    },
+    {
+      "archetype_id": "12_b7c252a1",
+      "cand_idx": 47,
+      "candidate_id": "m24q10",
+      "chapter": 12,
+      "classification": {
+        "archetype_id": "12_b7c252a1",
+        "chapter": 12,
+        "chapter_title": "Linear Programming",
+        "completeness": "needs_number",
+        "fact_kind": "not_applicable",
+        "format_fit": [
+          "1M_MCQ"
+        ],
+        "paper_refs": [
+          [
+            2,
+            10,
+            0.9
+          ]
+        ],
+        "ref": "ch12_formulation (Board 2024 Q10)",
+        "section_key": "ch12_formulation",
+        "source": "past_paper",
+        "task_type": "numerical"
+      },
+      "completeness": "needs_number",
+      "exam_q_label": "Q18",
+      "exam_section": "A",
+      "fact_kind": "not_applicable",
+      "final_score": 58.75,
+      "format": "MCQ",
+      "format_fallback": false,
+      "format_fit": [
+        "1M_MCQ"
+      ],
+      "marks": 1,
+      "paired_main_cand_idx": null,
+      "paired_rank": null,
+      "paper_refs": [
+        [
+          2,
+          10,
+          0.9
+        ]
+      ],
+      "points_breakdown": {
+        "N1": 0.25,
+        "S1": 6.0,
+        "S2": 12.0,
+        "S3": 15.0,
+        "S4": 4.5,
+        "S5": 6.0,
+        "S6": 9.0,
+        "S7": 6.0
+      },
+      "precedence_rank": 50,
+      "ref": "ch12_formulation (Board 2024 Q10)",
+      "s_values": {
+        "N1": 0.125,
+        "S1": 0.2,
+        "S2": 0.6,
+        "S3": 1.0,
+        "S4": 0.9,
+        "S5": 0.6,
+        "S6": 0.9,
+        "S7": 0.6
+      },
+      "section": "A",
+      "selection_score": 58.75,
+      "setter_score": 58.75,
+      "sibling_ids": [],
+      "sibling_tasks": [],
+      "slot_role": "MAIN",
+      "source": "past_paper",
+      "target_m": 1,
+      "task": "A linear programming problem deals with the optimization of a/an : (A) logarithmic function (B) linear function (C) quadratic function (D) exponential function",
+      "task_type": "numerical",
+      "topic": "ch12_formulation (Board 2024 Q10)",
+      "unit": 12,
+      "unit_title": "Linear Programming",
+      "unrounded_setter": 58.75
     }
   ],
-  "schema": "exam-predictor-manifest/2"
+  "schema": "exam-predictor-manifest/3"
 }

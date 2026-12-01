@@ -15,16 +15,17 @@ W = (S1 30.0, S2 20.0, S3 15.0, S4 5.0, S5 10.0, S6 10.0, S7 10.0)
 
 Score definition (never round the unrounded total):
 
-setter_score = sum of round(W_m * s_m, 2) over m = 1 to 7
+setter_score = sum of round(W_m * s_m, 2) over m = 1 to 7, plus round(2.00 * s_N1, 2)
+final_score = min(100.00, setter_score)
 
 Every s_m lies in [0, 1]. Every point value pts_m = round(W_m * s_m, 2).
-The SETTER score is the sum of the seven rounded point values. A
-diversity bonus of 5.00 is added at selection time when a question is
-the first from its NCERT section in its chapter; the final score is
-min(100.00, setter_score + diversity_bonus). The bonus is stored
-separately from the SETTER score, so the SETTER score always equals
-the sum of its signal points and any printed score recomputes exactly
-from its parts.
+The SETTER score is the sum of the seven rounded base point values
+plus the rounded N1 contribution. N1 is a frozen tie-breaker (weight
+2.00, see below), not a bonus added after scoring: the final score is
+the SETTER score capped at 100.00, so a question whose SETTER score
+exceeds 100.00 still prints a final score out of 100. The SETTER
+score always equals the sum of its signal points and any printed
+score recomputes exactly from its parts.
 
 ### #1 NCERT source, max 30.00
 
@@ -55,8 +56,9 @@ changes nothing. The pattern used is recorded as `section_pattern` in
 the manifest meta.
 
 Worked example: a text fact in a 1-mark slot, fresh (in 0 papers),
-native format, no bank anchor, complete. S1 30.00, S2 20.00, S3 15.00,
-S4 5.00, S5 6.00, S6 9.00, S7 10.00, setter_score 95.00.
+native format, no bank anchor, complete, alone in its (chapter,
+subtopic) cluster. S1 30.00, S2 20.00, S3 15.00, S4 5.00, S5 6.00,
+S6 9.00, S7 10.00, N1 0.25, setter_score 95.25.
 
 ### #2 Freshness, max 20.00
 
@@ -111,15 +113,48 @@ signal weighs 40.00 and fact kind weighs 0.00 there. The seven
 weights still sum to exactly 100.00 for every slot.
 
 Worked example: a derivation in a 3-mark slot, fresh (in 0 papers),
-native format, no bank anchor, complete. S1 40.00 (signal 6 weight
-moved), S2 14.00, S3 15.00, S4 5.00, S5 6.00, S6 0.00, S7 10.00,
-setter_score 90.00.
+native format, no bank anchor, complete, alone in its (chapter,
+subtopic) cluster. S1 40.00 (signal 6 weight moved), S2 14.00,
+S3 15.00, S4 5.00, S5 6.00, S6 0.00, S7 10.00, N1 0.25,
+setter_score 90.25.
 
 ### #7 Task completeness, max 10.00
 
 Complete 1.0, needs a number 0.6, fragment 0.3. A fragment cannot
 become a full exam question without invention, so it scores low even
 when its source is strong.
+
+### N1 Cluster richness, max 2.00 (frozen tie-breaker)
+
+How many NCERT items share the candidate's (chapter, subtopic)
+cluster, where subtopic is the NCERT section key (see section 3,
+item 10). s_N1 = min(cluster size, 8) / 8, points = round(2.00 *
+s_N1, 2). A lone item scores 0.25; a cluster of 8 or more scores
+2.00. Past-paper questions are not NCERT items and do not cluster.
+
+N1 is the only additional signal that survived ablation on the
+frozen backtest. The v2 ablation tested ten candidate signals and
+two objective terms against the 624-item pool and the frozen ground
+truth; N1 alone improved the global coverage (11/41 to 12/41) without
+hurting the cell-level number, so it entered the mechanism frozen at
+weight 2.00. The dropped candidates, with their ablation reasons:
+N2 neighbour density (passes alone at weights 1 and 2 but fails at 3
+and 6 and destroys the N1 gain in combination; not robust), N3
+conciseness (hurts at every weight tested; task length is confounded
+by type), N4 early-page position (hurts at weight 6), N5 prominence
+(hurts at weight 6; 0 of 49 true items carry the prominence flag),
+N6 number fidelity (hurts at weight 6; true items carry numbers at
+the pool base rate), N7/N8 Assertion-Reason pair structure (both hurt
+at weight 6; 0 of 49 true items carry an AR-pair ref), N9 rotation
+(neutral at weight 1, hurts at 2, 3, 6; Paper-3 same-cell subtopic
+agreement is 1/32), N10 rotation (hurts at weight 6), D diversity
+term in the objective (neutral alone on slot counts; hurts in
+combination with N1; left at 0.0), O OR-complement term (neutral at
+every weight tested; D6+O6 together hurt; left at 0.0). Frozen
+weights: S1 30.00, S2 20.00, S3 15.00, S4 5.00, S5 10.00, S6 10.00,
+S7 10.00, N1 2.00, D 0.0, O 0.0. The frozen mechanism is recorded in
+the manifest meta as mechanism_version v2 with frozen_signals
+[["N1", 2.0]], frozen_diversity_D 0.0, and frozen_or_complement_O 0.0.
 
 ## 2. Pool construction
 
@@ -166,8 +201,9 @@ judgement call.
 8. `completeness` (complete, needs_number, or fragment).
 9. `ref` (the exact inventory ref: Example number, Exercise number,
    section number, or Figure number).
-10. `section_key` (the NCERT section the item belongs to, for the
-    diversity bonus).
+10. `section_key` (the NCERT section the item belongs to, which
+    defines its N1 cluster: items sharing a (chapter, section key)
+    form one cluster).
 11. `unit` (syllabus unit number) and `unit_title` (exact book title),
     where the exam organises chapters into units.
 
@@ -208,17 +244,31 @@ with scores.
    never presented as exam slots. The PDF states, next to the first
    reserve rank, that reserve ranks are the next most likely questions
    beyond the blueprint slots.
-3. Selection order: largest marks first, E, D, C, B, A. A setter builds
-   the paper from the long questions down to the 1-mark facts, so the
-   pipeline selects in that order. One primary per blueprint cell.
-   The OR twin for a cell is selected after its MAIN, from the same
-   chapter and section, with a different archetype from the MAIN.
-   No archetype is used twice anywhere in the slate, and no candidate
-   is used twice, as a primary or as a sibling.
-4. Diversity bonus: at selection time, a candidate that is the first
-   from its NCERT section in its chapter earns 5.00 added to its
-   selection score. The bonus is printed next to every rank, and the
-   final score is min(100.00, setter_score + diversity_bonus).
+3. Selection is a constrained optimisation, not a per-cell sort.
+   Objective: maximise the sum of candidate SETTER scores over the
+   slate, plus D times the number of distinct subtopics covered,
+   plus O times the number of OR twins that complement their MAIN.
+   Both terms are frozen at zero (D 0.0, O 0.0), so the objective is
+   the plain sum of SETTER scores. Constraints: C1 one primary per
+   blueprint cell (41 in the physics demo); C2 no archetype twice;
+   C3 the OR twin's archetype differs from its MAIN twin; C4 the
+   pick is format-eligible (S3 > 0) unless no eligible candidate
+   exists in the cell, in which case the pick is flagged
+   `format_fallback`; C5 chapter marks equal the blueprint. The
+   solver is deterministic greedy in order E, D, C, B, A, chapter
+   ascending, MAIN before OR, picking the highest marginal gain at
+   each cell, with ties broken by score descending then candidate id
+   ascending; then a swap local search to a local optimum. One
+   primary per blueprint cell, and the OR twin for a cell is selected
+   after its MAIN, from the same chapter and section, with a
+   different archetype from the MAIN. No archetype is used twice
+   anywhere in the slate, and no candidate is used twice, as a
+   primary or as a sibling.
+4. N1 tie-breaker: at selection time the candidate's SETTER score
+   already includes its N1 cluster-richness points (up to 2.00), so
+   a candidate from a richer (chapter, subtopic) cluster wins a
+   near-tie. The N1 points are printed next to every rank, and the
+   final score is min(100.00, setter_score).
 5. Sibling pass: multi-part questions are filled from items topically
    closest to the primary, measured by token Jaccard similarity on
    the task text, same chapter, different archetype. A setter builds
@@ -244,9 +294,10 @@ with scores.
 
 ## 5. Sensitivity rules
 
-Perturb every signal value by plus or minus 0.01 and plus or minus
-0.02, one signal at a time, and re-run selection. Halve and double
-each signal weight and re-run selection. Report every rank that moves
+Perturb every base signal value by plus or minus 0.01 and plus or
+minus 0.02, one signal at a time, and re-run selection. Halve and
+double each base signal weight and the N1 weight (1.00 and 4.00) and
+re-run selection. Report every rank that moves
 by more than 2 positions as FRAGILE, with its stability note printed
 in the PDF next to the rank. Run a 500-seed Monte Carlo fuzz over the
 kernel inputs and require 0 violations for blueprint conservation,
@@ -359,25 +410,36 @@ The PDF design system embedded in this skill (Quicksand and Montserrat typograph
 
 Backtest the slate against a frozen ground-truth match file built from
 the actual exam paper, never against the paper the weights were tuned
-on without saying so. Two metrics are reported, and they must never be
-conflated. Global coverage: a slot is a hit when the union of its
-(chapter, section) cells' outputs (primaries plus siblings) contains
-every id of at least one match set. Per-section coverage: the same,
-but the set must be contained in the output of the cell with the
-slot's own role (MAIN or OR). Report both, with marks hit out of
-marks total for each.
+on without saying so. Four metrics are reported, and they must never
+be conflated. Global coverage: a slot is a hit when at least one match
+set is fully contained anywhere in the whole slate (primaries plus
+siblings), regardless of chapter and section. Primaries-only coverage:
+the same, counting primaries only. Per-section coverage: the set must
+be contained in the union of the slot's (chapter, section) cells'
+outputs. Same-role coverage: the set must be contained in the output
+of the cell with the slot's own role (MAIN or OR). Report all four,
+with marks hit out of marks total for the global and per-section
+numbers.
 
-Backtest result, 30 Nov 2026, actual CBSE Class 11 Physics
-Half-Yearly paper, frozen ground truth: global coverage 11/41 =
-26.8% (hit slots Q04, Q10, Q16, Q17-OR, Q20, Q20-OR, Q22-OR, Q23,
-Q25, Q25-OR, Q32; primaries only 9/41 = 22.0%), per-section coverage
-5/41 = 12.2% (hit slots Q04, Q10, Q22-OR, Q23, Q25-OR), marks
-global 26/97 = 26.8%, marks per-section 11/97 = 11.3%, ceiling 32/41
-= 78.0% (9 slots unmatchable from this pool: Q01, Q02, Q06, Q07, Q08,
-Q09, Q13, Q26, Q33-OR). Target 50% (21/41) NOT reached. Six tuning
-rounds were run and the loop was exhausted; further tuning would be
-overfitting.
+Backtest result, 1 Dec 2026, SETTER v2, actual CBSE Class 11 Physics
+Half-Yearly paper, frozen ground truth: global coverage 12/41 =
+29.3% (hit slots Q04, Q10, Q14, Q16, Q17-OR, Q18, Q20, Q20-OR,
+Q22-OR, Q23, Q25, Q32; primaries only 11/41 = 26.8%, hit slots Q04,
+Q10, Q14, Q16, Q17-OR, Q18, Q20, Q20-OR, Q22-OR, Q23, Q32),
+per-section coverage 6/41 = 14.6% on the 624-item pool (hit slots
+Q04, Q14, Q16, Q18, Q22-OR, Q23) and 4/41 = 9.8% on the widened
+698-item pool, same-role coverage 6/41 = 14.6%, marks global 26/97 =
+26.8%, marks per-section 11/97 = 11.3%, ceiling 32/41 = 78.0% on the
+624-item pool (9 slots unmatchable from this pool: Q01, Q02, Q06,
+Q07, Q08, Q09, Q13, Q26, Q33-OR) and 39/41 = 95.1% on the widened
+pool with extended truth (2 slots unmatchable: Q06, Q33-OR). Target
+75% (31/41) NOT reached. The v2 round added one frozen signal (N1)
+and widened the pool by 74 systematic NCERT additions; it moved the
+global number from 11/41 to 12/41 and the cell number from 5/41 to
+6/41 on the original pool.
 
 Calibration, to be stated with every backtest number: The backtest
 number is an upper bound, not a guarantee for a future paper, because
-the signal weights were tuned on this paper.
+the signals and weights were selected using this paper; a future paper
+set by a different teacher, or the same teacher with a different
+emphasis, will score lower.
