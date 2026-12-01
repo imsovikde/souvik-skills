@@ -4,11 +4,13 @@
 
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
 AUDIT_PATH = SKILL_DIR / "scripts" / "audit_cic_filing.py"
+BUILD_PATH = SKILL_DIR / "scripts" / "build_cic_pdf.py"
 
 
 def load_module(name: str, path: Path):
@@ -20,6 +22,7 @@ def load_module(name: str, path: Path):
 
 
 audit_mod = load_module("audit_cic_filing", AUDIT_PATH)
+build_mod = load_module("build_cic_pdf", BUILD_PATH)
 
 
 def build_valid_cic_portal_words(word_count: int = 472) -> str:
@@ -121,6 +124,54 @@ class TestCicSecondAppealSkill(unittest.TestCase):
             "scripts/audit_cic_filing.py",
         ]:
             self.assertTrue((SKILL_DIR / rel).exists(), f"Missing required asset: {rel}")
+
+    def test_08_write_strict_pdf14_deduplicates_objects_and_surfaces_api_errors(self):
+        class DeprecationError(Exception):
+            pass
+
+        class BrokenWriter:
+            pdf_header = "%PDF-1.4"
+            pages = []
+
+            def compress_identical_objects(self):
+                raise DeprecationError("removed arg")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(DeprecationError):
+                build_mod.write_strict_pdf14(BrokenWriter(), Path(tmp) / "broken.pdf")
+
+        if build_mod.pypdf is None:
+            return
+
+        from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, NumberObject
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            payload = bytes((i * 73 + 19) % 256 for i in range(12000))
+            writer = build_mod.pypdf.PdfWriter()
+            for idx in range(3):
+                ex_writer = build_mod.pypdf.PdfWriter()
+                pg = ex_writer.add_blank_page(595.28, 841.89)
+                stream = DecodedStreamObject()
+                stream.set_data(payload)
+                stream[NameObject("/Type")] = NameObject("/XObject")
+                stream[NameObject("/Subtype")] = NameObject("/Form")
+                stream[NameObject("/BBox")] = ArrayObject([NumberObject(0), NumberObject(0), NumberObject(100), NumberObject(100)])
+                pg[NameObject("/Resources")] = DictionaryObject({NameObject("/XObject"): DictionaryObject({NameObject("/Fm0"): stream})})
+                ex_path = tmp_dir / f"ex_{idx}.pdf"
+                with open(ex_path, "wb") as fp:
+                    ex_writer.write(fp)
+                writer.add_page(build_mod.pypdf.PdfReader(str(ex_path)).pages[0])
+
+            out_pdf = tmp_dir / "Sec_Appl.pdf"
+            written = build_mod.write_strict_pdf14(writer, out_pdf)
+            raw = out_pdf.read_bytes()
+            self.assertTrue(raw.startswith(b"%PDF-1.4"))
+            self.assertNotIn(b"/ObjStm", raw)
+            self.assertNotIn(b"/XRef", raw)
+            # Three 12 KB streams must collapse well below 2x payload size when pypdf supports deduplication (>= 5.0).
+            if hasattr(writer, "compress_identical_objects"):
+                self.assertLess(written, 20000)
 
 
 if __name__ == "__main__":

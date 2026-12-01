@@ -12,8 +12,9 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 SKILL_ROOT = SCRIPTS_DIR.parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
+import build_rti_pdf
 from audit_rti_filing import audit_draft_text, audit_pdf_file, audit_portal_text
-from build_rti_pdf import flatten_signature_to_data_uri, inject_signature_html, sha256_prefix
+from build_rti_pdf import flatten_signature_to_data_uri, inject_signature_html, merge_and_fit_budget, sha256_prefix
 
 try:
     from PIL import Image
@@ -142,6 +143,54 @@ class TestFinancialRtiFiler(unittest.TestCase):
             verdict, defects, stats = audit_pdf_file(minimal_pdf, max_bytes=950000, enforce_stem=True)
             self.assertEqual(stats["bytes"], minimal_pdf.stat().st_size)
             self.assertFalse(any(d["code"] in {"PDF_OVER_BUDGET", "FILENAME_RULE", "INVALID_PDF_HEADER"} for d in defects))
+
+    def test_08_merge_and_fit_budget_deduplicates_and_surfaces_api_errors(self):
+        class DeprecationError(Exception):
+            pass
+
+        class BrokenWriter:
+            def compress_identical_objects(self):
+                raise DeprecationError("removed arg")
+
+        with self.assertRaises(DeprecationError):
+            build_rti_pdf._compress_identical_objects(BrokenWriter())
+
+        if build_rti_pdf.pypdf is None:
+            return
+
+        from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, NumberObject
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            front_pdf = tmp_dir / "front.pdf"
+            fw = build_rti_pdf.pypdf.PdfWriter()
+            fw.add_blank_page(595.28, 841.89)
+            with open(front_pdf, "wb") as fp:
+                fw.write(fp)
+
+            payload = bytes((i * 73 + 19) % 256 for i in range(12000))
+            exhibits = []
+            for idx in range(3):
+                ex_writer = build_rti_pdf.pypdf.PdfWriter()
+                pg = ex_writer.add_blank_page(595.28, 841.89)
+                stream = DecodedStreamObject()
+                stream.set_data(payload)
+                stream[NameObject("/Type")] = NameObject("/XObject")
+                stream[NameObject("/Subtype")] = NameObject("/Form")
+                stream[NameObject("/BBox")] = ArrayObject([NumberObject(0), NumberObject(0), NumberObject(100), NumberObject(100)])
+                pg[NameObject("/Resources")] = DictionaryObject({NameObject("/XObject"): DictionaryObject({NameObject("/Fm0"): stream})})
+                ex_path = tmp_dir / f"ex_{idx}.pdf"
+                with open(ex_path, "wb") as fp:
+                    ex_writer.write(fp)
+                exhibits.append({"name": ex_path.name, "sha256": f"hash{idx}", "pdf_path": str(ex_path)})
+
+            out_pdf = tmp_dir / "BANKRTI01.pdf"
+            info = merge_and_fit_budget(front_pdf, exhibits, out_pdf, max_bytes=950000)
+            self.assertTrue(info["within_budget"])
+            self.assertEqual(info["total_pages"], 4)
+            # Three 12 KB streams must collapse well below 2x payload size when pypdf supports deduplication (>= 5.0).
+            if hasattr(build_rti_pdf.pypdf.PdfWriter, "compress_identical_objects"):
+                self.assertLess(info["bytes"], 20000)
 
 
 if __name__ == "__main__":
