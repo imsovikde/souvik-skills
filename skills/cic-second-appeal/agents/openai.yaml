@@ -1,0 +1,4 @@
+interface:
+  display_name: "CIC Second Appeal"
+  short_description: "Section 19(3) CIC Second Appeal and Section 18 Complaint drafting with strict PDF 1.4 Sec_Appl.pdf assembly"
+  default_prompt: "Use $cic-second-appeal with the Disposed First Appeal Registration Number to audit all prior RTI stages, verify 460 to 490 word NIC-safe copy, build compliant Sec_Appl.pdf (PDF 1.4), and draft the Rule 8 advance-service email."
