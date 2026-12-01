@@ -299,10 +299,14 @@ def write_strict_pdf14(writer, out_pdf: Path) -> int:
             pg.compress_content_streams()
         except Exception:
             pass
-    try:
-        writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
-    except Exception:
-        pass
+    if hasattr(writer, "compress_identical_objects"):
+        try:
+            writer.compress_identical_objects()
+        except Exception as exc:
+            # Never swallow API/deprecation errors (e.g. pypdf 7 DeprecationError) that silently disable size reduction.
+            if isinstance(exc, TypeError) or exc.__class__.__name__ == "DeprecationError":
+                raise
+            print(f"Warning: compress_identical_objects skipped: {exc}", file=sys.stderr)
 
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     with open(out_pdf, "wb") as fp:

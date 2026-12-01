@@ -231,6 +231,18 @@ def deduplicate_exhibits(exhibit_paths: list[Path], work_dir: Path) -> tuple[lis
     return included, skipped
 
 
+def _compress_identical_objects(writer) -> None:
+    """Deduplicate identical PDF objects; re-raise API errors so size-budget compression cannot fail silently."""
+    if not hasattr(writer, "compress_identical_objects"):
+        return
+    try:
+        writer.compress_identical_objects()
+    except Exception as exc:
+        if isinstance(exc, TypeError) or exc.__class__.__name__ == "DeprecationError":
+            raise
+        print(f"Warning: compress_identical_objects skipped: {exc}", file=sys.stderr)
+
+
 def merge_and_fit_budget(
     front_pdf: Path,
     exhibit_items: list[dict],
@@ -271,10 +283,7 @@ def merge_and_fit_budget(
             pg.compress_content_streams()
         except Exception:
             pass
-    try:
-        writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
-    except Exception:
-        pass
+    _compress_identical_objects(writer)
 
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
     with open(out_pdf, "wb") as fp:
@@ -301,10 +310,7 @@ def merge_and_fit_budget(
                         except Exception:
                             pass
                 re_writer.add_page(pg)
-            try:
-                re_writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
-            except Exception:
-                pass
+            _compress_identical_objects(re_writer)
             with open(out_pdf, "wb") as fp:
                 re_writer.write(fp)
             size_bytes = out_pdf.stat().st_size
