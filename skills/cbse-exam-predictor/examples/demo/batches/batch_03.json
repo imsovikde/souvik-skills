@@ -1,0 +1,143 @@
+{
+  "batch": 3,
+  "ranks": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "questions": [
+    {
+      "stem": "Derive that stress is the restoring force per unit area and strain is the fractional change in dimension, distinguishing longitudinal, shearing and volumetric strain.",
+      "options": [],
+      "subparts": [
+        "State that stress is the internal restoring force per unit area, that its SI unit is $\\mathrm{N\\,m^{-2}}$ or pascal, and that strain is the ratio of change in dimension to the original dimension and has no unit."
+      ],
+      "figure_svg": "",
+      "rank": 21,
+      "point_basis": "Final score 100.00 (SETTER 96.00, diversity bonus +5.00). Won the Unit 8 Section B cell on NCERT 8.2 (derivation); absent from all three past papers; not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.2 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following defines a unit vector correctly?",
+      "options": [
+        "A vector of unit magnitude that has the dimensions of length and specifies magnitude only.",
+        "A vector of any magnitude that points in a particular direction and has a unit.",
+        "A vector of unit magnitude that has a dimension and a unit and specifies both magnitude and direction.",
+        "A vector of unit magnitude that points in a particular direction, has no dimension and no unit, and is used to specify direction only; the unit vectors along $x$, $y$ and $z$ are $\\hat{i}$, $\\hat{j}$ and $\\hat{k}$. Their magnitudes are $|\\hat{i}| = |\\hat{j}| = |\\hat{k}| = 1$."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 22,
+      "point_basis": "Final score 100.00 (SETTER 96.00, diversity bonus +5.00). Won the Unit 3 Section A cell on NCERT 3.5 (text_fact); absent from all three past papers; KV bank rank 183.",
+      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.5 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "The motion of a rigid body is a combination of:",
+      "options": [
+        "translation of any fixed point and rotation about any fixed axis",
+        "translation of the centre of mass and rotation about an axis through the centre of mass",
+        "rotation about the centre of mass only, with no translation",
+        "translation of the centre of mass only, with no rotation"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 23,
+      "point_basis": "Final score 100.00 (SETTER 96.00, diversity bonus +5.00). Won the Unit 6 Section A cell on NCERT 6.1 (text_fact); absent from all three past papers; KV bank rank 158.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.1 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following statements about gravitation is correct?",
+      "options": [
+        "Gravitation is a universal force of attraction between any two masses; it is the weakest of the fundamental forces, yet it governs planetary motion.",
+        "Gravitation is a universal force of repulsion between any two masses and the strongest of the fundamental forces.",
+        "Gravitation acts only between the Earth and bodies on it, and it is the strongest of the fundamental forces.",
+        "Gravitation is a short-range force that governs atomic nuclei and planetary motion alike."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 24,
+      "point_basis": "Final score 100.00 (SETTER 96.00, diversity bonus +5.00). Won the Unit 7 Section A cell on NCERT 7.1 (text_fact); absent from all three past papers; KV bank rank 175.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.1 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Show that a calorie has magnitude $4.2\\ \\alpha^{-1} \\beta^{-2} \\gamma^{2}$ in a system of units where the unit of mass is $\\alpha\\ \\mathrm{kg}$, the unit of length is $\\beta\\ \\mathrm{m}$ and the unit of time is $\\gamma\\ \\mathrm{s}$, given that $1$ calorie is about $4.2\\ \\mathrm{J}$ and $1\\ \\mathrm{J} = 1\\ \\mathrm{kg\\,m^2\\,s^{-2}}$.",
+      "options": [],
+      "subparts": [
+        "Name the three older systems of units and the base units for length, mass and time in each: CGS (centimetre, gram, second); FPS (foot, pound, second); MKS (metre, kilogram, second).",
+        "Derive the expression for the time period of a simple pendulum using the method of dimensions, assuming it depends on its length $l$, the mass of the bob $m$ and the acceleration due to gravity $g$."
+      ],
+      "figure_svg": "",
+      "rank": 25,
+      "point_basis": "Final score 100.00 (SETTER 95.50, diversity bonus +5.00). Won the Unit 1 Section C cell on NCERT 1.3 (exercise); closest past-paper item Paper 2 Q17 (token similarity 0.29); not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 1 Units and Measurement, 1.3 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 2 Q17 (0.29)"
+    },
+    {
+      "stem": "Derive the parallelogram law of vector addition: the law of cosines $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$ for the magnitude of the resultant and the law of sines $\\frac{R}{\\sin\\theta} = \\frac{A}{\\sin\\beta} = \\frac{B}{\\sin\\alpha}$ for its direction.",
+      "options": [],
+      "subparts": [
+        "Resolve a vector $\\mathbf{A}$ into rectangular components $A_x = A\\cos\\theta$ and $A_y = A\\sin\\theta$, and obtain its magnitude $A = \\sqrt{A_x^2 + A_y^2}$ and direction $\\tan\\theta = \\frac{A_y}{A_x}$ from the components.",
+        "Interpret the parallelogram construction for the resultant of two vectors $\\mathbf{A}$ and $\\mathbf{B}$ at angle $\\theta$, used in the law of cosines and law of sines derivation."
+      ],
+      "figure_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 260' width='560' height='260' fill='none' stroke='#111827' stroke-width='1.5' font-family='sans-serif' font-size='14'><defs><marker id='arrow-r26' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#111827' stroke='none'/></marker></defs><line x1='90' y1='210' x2='330' y2='210' marker-end='url(#arrow-r26)'/><line x1='90' y1='210' x2='210' y2='70' marker-end='url(#arrow-r26)'/><line x1='330' y1='210' x2='450' y2='70' stroke='#9ca3af'/><line x1='210' y1='70' x2='450' y2='70' stroke='#9ca3af'/><line x1='90' y1='210' x2='450' y2='70' marker-end='url(#arrow-r26)' stroke-width='2'/><text x='200' y='228' stroke='none' fill='#111827'>A</text><text x='140' y='130' stroke='none' fill='#111827'>B</text><text x='280' y='130' stroke='none' fill='#111827'>R</text><text x='110' y='200' stroke='none' fill='#111827'>theta</text><text x='80' y='228' stroke='none' fill='#111827'>O</text></svg>",
+      "rank": 26,
+      "point_basis": "Final score 100.00 (SETTER 95.50, diversity bonus +5.00). Won the Unit 3 Section E cell on NCERT 3.6 / Example 3.2 (derivation); closest past-paper item Paper 2 Q32 (token similarity 0.27); not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.6 / Example 3.2 | [5 Marks] | derivation | Closest past-paper item by token similarity: Paper 2 Q32 (0.27)"
+    },
+    {
+      "stem": "A circular hole of radius $R/2$ is cut out of a uniform disk of radius $R$, with the hole centre at $R/2$ from the disc centre. Locate the centre of gravity of the resulting flat body.",
+      "options": [],
+      "subparts": [
+        "Consider a circular disc (uniform) of radius $R$. A small circular disc is cut out from its circumference. The radius of the small disc is $r = R/3$. Calculate the distance of the centre of mass of the remaining piece from the centre of the original disc.",
+        "State that the centre of gravity of a body is the point where the total gravitational torque on the body is zero, and that for a uniform body it coincides with the centre of mass."
+      ],
+      "figure_svg": "",
+      "rank": 27,
+      "point_basis": "Final score 100.00 (SETTER 95.50, diversity bonus +5.00). Won the Unit 6 Section C cell on NCERT 6.15 (exercise); closest past-paper item Paper 3 Q19 (token similarity 0.30); not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.15 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 3 Q19 (0.30)"
+    },
+    {
+      "stem": "Derive the maximum speed of a car on a level road, $v_{max} = \\sqrt{\\mu_s R g}$, from the condition that static friction provides the centripetal force, $\\frac{mv^2}{R} \\le \\mu_s N$, and show that it is independent of the mass of the car.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 28,
+      "point_basis": "Final score 100.00 (SETTER 100.00, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT 4.10 (derivation); absent from all three past papers; KV bank rank 18.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.10 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following states what a unit is?",
+      "options": [
+        "A unit is the numerical value of a measurement, reported without any standard.",
+        "A unit is the standard used for comparison, and the result of a measurement is expressed by a number accompanied by a unit.",
+        "A unit is a physical quantity itself, and a measurement is expressed by a unit alone.",
+        "A unit is an error in measurement, expressed as a number without a standard."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 29,
+      "point_basis": "Final score 100.00 (SETTER 95.00, diversity bonus +5.00). Won the Unit 1 Section A cell on NCERT 1.1 (text_fact); absent from all three past papers; not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 1 Units and Measurement, 1.1 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "When can an object be treated as a point object?",
+      "options": [
+        "When its size is much smaller than the distance it moves in a reasonable duration of time.",
+        "When its size is much larger than the distance it moves in a reasonable duration of time.",
+        "When it moves with uniform velocity, whatever its size.",
+        "Only when it is at rest."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 30,
+      "point_basis": "Final score 100.00 (SETTER 95.00, diversity bonus +5.00). Won the Unit 2 Section A cell on NCERT 2.1 (text_fact); absent from all three past papers; not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.1 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    }
+  ]
+}

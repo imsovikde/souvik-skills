@@ -498,6 +498,51 @@
         "favicon",
         "app-icon"
       ]
+    },
+    {
+      "name": "exam-predictor",
+      "source": "./skills/exam-predictor",
+      "description": "Predict ranked exam questions from previous year papers, the textbook, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF.",
+      "version": "0.19.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/exam-predictor",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Exam Preparation",
+      "tags": [
+        "exam-prediction",
+        "question-paper",
+        "previous-year-papers",
+        "setter",
+        "ranking",
+        "pdf"
+      ]
+    },
+    {
+      "name": "cbse-exam-predictor",
+      "source": "./skills/cbse-exam-predictor",
+      "description": "Predict ranked CBSE Class 11 and 12 exam questions from previous year papers, NCERT textbooks, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF.",
+      "version": "0.19.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/cbse-exam-predictor",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Exam Preparation",
+      "tags": [
+        "cbse",
+        "ncert",
+        "exam-prediction",
+        "question-paper",
+        "previous-year-papers",
+        "setter",
+        "pdf"
+      ]
     }
   ]
 }

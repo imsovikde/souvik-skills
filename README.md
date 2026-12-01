@@ -64,6 +64,8 @@ npm run build
 | `brand-naming` | Strategic brand naming — generate names from a brief or evaluate existing candidates using SMILE & SCRATCH, phonosemantics, Naming Matrix, Neumeier, and Catchword frameworks. |
 | `readable-pdf` | Turn any Markdown document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of equations, definitions, key results and cautions. |
 | `logocraft` | Design, build, optimize, and verify minimalist SVG logos, brand marks, monograms, favicons, and optional app-icon tiles from briefs, sketches, or raster sources. |
+| `exam-predictor` | Predict ranked exam questions from previous year papers, the textbook, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
+| `cbse-exam-predictor` | Predict ranked CBSE Class 11 and 12 exam questions from previous year papers, NCERT textbooks, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
 
 ## Cross-Agent Install
 
@@ -94,6 +96,8 @@ npx -y skills add imsovikde/souvik-skills --skill universal-video-downloader --a
 npx -y skills add imsovikde/souvik-skills --skill brand-naming --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill exam-predictor --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <agent>
 ```
 
 ### Global
@@ -121,6 +125,8 @@ npx -y skills add imsovikde/souvik-skills --skill universal-video-downloader --a
 npx -y skills add imsovikde/souvik-skills --skill brand-naming --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill exam-predictor --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <agent> -g
 ```
 
 ### Try Once
@@ -148,6 +154,8 @@ npx -y skills use imsovikde/souvik-skills@universal-video-downloader | <agent-cl
 npx -y skills use imsovikde/souvik-skills@brand-naming | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@readable-pdf | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@logocraft | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@exam-predictor | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@cbse-exam-predictor | <agent-cli>
 ```
 
 ## Claude Code Marketplace
@@ -184,6 +192,8 @@ Then install any skill you want:
 /plugin install brand-naming@souvik-skills
 /plugin install readable-pdf@souvik-skills
 /plugin install logocraft@souvik-skills
+/plugin install exam-predictor@souvik-skills
+/plugin install cbse-exam-predictor@souvik-skills
 ```
 
 Refresh to the latest catalog after new skills ship:
@@ -238,6 +248,8 @@ npx @imsovikde/skills install universal-video-downloader
 npx @imsovikde/skills install brand-naming
 npx @imsovikde/skills install readable-pdf
 npx @imsovikde/skills install logocraft
+npx @imsovikde/skills install exam-predictor
+npx @imsovikde/skills install cbse-exam-predictor
 ```
 
 Install every skill:
@@ -290,6 +302,8 @@ Use $universal-video-downloader to inspect, probe, and download this media strea
 Use $brand-naming to generate strategic name candidates from a brief or evaluate and score existing names for this brand.
 Use $readable-pdf to turn this document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of the important things.
 Use $logocraft to design, optimize, and verify a minimalist SVG logo, transparent favicon bundle, and monochrome variants for this brand.
+Use $exam-predictor to predict the ranked exam questions for this exam from its previous year papers, textbook, and blueprint, with a questions-only PDF.
+Use $cbse-exam-predictor to predict the ranked CBSE Class 11 or 12 exam questions for this subject from its previous year papers, NCERT textbook, and blueprint, with a questions-only PDF.
 ```
 
 ## Repository Standard

@@ -1,0 +1,444 @@
+{
+  "fragile": [
+    {
+      "cand_idx": 7,
+      "notes": [
+        "S2 halved: rank moves +3",
+        "S5 halved: rank moves -3",
+        "S6 doubled: rank moves -3"
+      ],
+      "precedence_rank": 25
+    },
+    {
+      "cand_idx": 22,
+      "notes": [
+        "S1 -0.01: rank moves +3",
+        "S1 -0.02: rank moves +3",
+        "S5 doubled: rank moves +10",
+        "S5 halved: rank moves -7",
+        "S6 +0.01: rank moves +3",
+        "S6 +0.02: rank moves +3",
+        "S6 doubled: rank moves -5",
+        "S6 halved: rank moves +3"
+      ],
+      "precedence_rank": 19
+    },
+    {
+      "cand_idx": 25,
+      "notes": [
+        "S2 halved: rank moves +6"
+      ],
+      "precedence_rank": 29
+    },
+    {
+      "cand_idx": 74,
+      "notes": [
+        "S2 +0.01: rank moves -3",
+        "S2 +0.02: rank moves -3",
+        "S2 halved: rank moves -13",
+        "S5 doubled: rank moves -6"
+      ],
+      "precedence_rank": 45
+    },
+    {
+      "cand_idx": 77,
+      "notes": [
+        "S1 halved: rank moves -8",
+        "S2 doubled: rank moves -10"
+      ],
+      "precedence_rank": 50
+    },
+    {
+      "cand_idx": 78,
+      "notes": [
+        "S2 halved: rank moves +6"
+      ],
+      "precedence_rank": 30
+    },
+    {
+      "cand_idx": 80,
+      "notes": [
+        "S2 halved: rank moves +6"
+      ],
+      "precedence_rank": 31
+    },
+    {
+      "cand_idx": 92,
+      "notes": [
+        "S5 doubled: rank moves -5"
+      ],
+      "precedence_rank": 8
+    },
+    {
+      "cand_idx": 95,
+      "notes": [
+        "S2 halved: rank moves +6",
+        "S5 doubled: rank moves -10",
+        "S5 halved: rank moves +5",
+        "S6 doubled: rank moves +6"
+      ],
+      "precedence_rank": 38
+    },
+    {
+      "cand_idx": 124,
+      "notes": [
+        "S5 doubled: rank moves +3",
+        "S5 halved: rank moves -4",
+        "S6 doubled: rank moves -5"
+      ],
+      "precedence_rank": 17
+    },
+    {
+      "cand_idx": 126,
+      "notes": [
+        "S2 +0.01: rank moves -3",
+        "S2 +0.02: rank moves -3",
+        "S5 doubled: rank moves -6"
+      ],
+      "precedence_rank": 46
+    },
+    {
+      "cand_idx": 131,
+      "notes": [
+        "S2 +0.01: rank moves +4",
+        "S2 +0.02: rank moves +4",
+        "S2 halved: rank moves +5",
+        "S5 halved: rank moves -3"
+      ],
+      "precedence_rank": 42
+    },
+    {
+      "cand_idx": 135,
+      "notes": [
+        "S2 halved: rank moves +3",
+        "S5 doubled: rank moves +7",
+        "S5 halved: rank moves -3",
+        "S6 doubled: rank moves -3"
+      ],
+      "precedence_rank": 26
+    },
+    {
+      "cand_idx": 139,
+      "notes": [
+        "S2 halved: rank moves -11",
+        "S3 doubled: rank moves -14",
+        "S3 halved: rank moves -4",
+        "S4 doubled: rank moves +3",
+        "S5 doubled: rank moves +8",
+        "S5 halved: rank moves -6"
+      ],
+      "precedence_rank": 41
+    },
+    {
+      "cand_idx": 153,
+      "notes": [
+        "S1 -0.01: rank moves -3",
+        "S1 -0.02: rank moves -3",
+        "S2 halved: rank moves +3",
+        "S5 doubled: rank moves +3",
+        "S5 halved: rank moves +3",
+        "S6 +0.01: rank moves -3",
+        "S6 +0.02: rank moves -3",
+        "S6 doubled: rank moves +4",
+        "S6 halved: rank moves -3"
+      ],
+      "precedence_rank": 22
+    },
+    {
+      "cand_idx": 198,
+      "notes": [
+        "S2 +0.01: rank moves +4",
+        "S2 +0.02: rank moves +4",
+        "S5 doubled: rank moves +4",
+        "S5 halved: rank moves -3"
+      ],
+      "precedence_rank": 43
+    },
+    {
+      "cand_idx": 199,
+      "notes": [
+        "S2 +0.01: rank moves +4",
+        "S2 +0.02: rank moves +4",
+        "S5 doubled: rank moves +4",
+        "S5 halved: rank moves -3"
+      ],
+      "precedence_rank": 44
+    },
+    {
+      "cand_idx": 210,
+      "notes": [
+        "S5 doubled: rank moves +3",
+        "S5 halved: rank moves -4",
+        "S6 doubled: rank moves -5"
+      ],
+      "precedence_rank": 18
+    },
+    {
+      "cand_idx": 215,
+      "notes": [
+        "S2 halved: rank moves +6",
+        "S5 doubled: rank moves -10",
+        "S6 doubled: rank moves -4"
+      ],
+      "precedence_rank": 33
+    },
+    {
+      "cand_idx": 224,
+      "notes": [
+        "S1 -0.01: rank moves +4",
+        "S1 -0.02: rank moves +4",
+        "S2 halved: rank moves +3",
+        "S4 doubled: rank moves -3",
+        "S5 +0.01: rank moves +4",
+        "S5 +0.02: rank moves +4",
+        "S5 doubled: rank moves -18",
+        "S5 halved: rank moves +4",
+        "S6 +0.01: rank moves +4",
+        "S6 +0.02: rank moves +4",
+        "S6 doubled: rank moves -3",
+        "S6 halved: rank moves +4"
+      ],
+      "precedence_rank": 28
+    },
+    {
+      "cand_idx": 255,
+      "notes": [
+        "S5 doubled: rank moves -5"
+      ],
+      "precedence_rank": 9
+    },
+    {
+      "cand_idx": 296,
+      "notes": [
+        "S2 doubled: rank moves -6",
+        "S3 halved: rank moves -15"
+      ],
+      "precedence_rank": 49
+    },
+    {
+      "cand_idx": 309,
+      "notes": [
+        "S2 halved: rank moves +37",
+        "S3 doubled: rank moves +31"
+      ],
+      "precedence_rank": 6
+    },
+    {
+      "cand_idx": 311,
+      "notes": [
+        "S2 halved: rank moves +6",
+        "S5 doubled: rank moves -3"
+      ],
+      "precedence_rank": 40
+    },
+    {
+      "cand_idx": 323,
+      "notes": [
+        "S5 halved: rank moves +5",
+        "S6 doubled: rank moves +5"
+      ],
+      "precedence_rank": 12
+    },
+    {
+      "cand_idx": 333,
+      "notes": [
+        "S5 halved: rank moves +5",
+        "S6 doubled: rank moves +5"
+      ],
+      "precedence_rank": 13
+    },
+    {
+      "cand_idx": 369,
+      "notes": [
+        "S5 halved: rank moves -3",
+        "S6 doubled: rank moves -3"
+      ],
+      "precedence_rank": 27
+    },
+    {
+      "cand_idx": 372,
+      "notes": [
+        "S2 halved: rank moves -32",
+        "S5 doubled: rank moves -31"
+      ],
+      "precedence_rank": 37
+    },
+    {
+      "cand_idx": 374,
+      "notes": [
+        "S2 halved: rank moves +40",
+        "S5 doubled: rank moves +32"
+      ],
+      "precedence_rank": 2
+    },
+    {
+      "cand_idx": 375,
+      "notes": [
+        "S2 halved: rank moves -16",
+        "S3 doubled: rank moves +12",
+        "S3 halved: rank moves -6",
+        "S5 doubled: rank moves -14",
+        "S5 halved: rank moves -3"
+      ],
+      "precedence_rank": 36
+    },
+    {
+      "cand_idx": 377,
+      "notes": [
+        "S2 doubled: rank moves +6",
+        "S2 halved: rank moves -15",
+        "S5 doubled: rank moves -8",
+        "S5 halved: rank moves +5"
+      ],
+      "precedence_rank": 39
+    },
+    {
+      "cand_idx": 385,
+      "notes": [
+        "S1 -0.01: rank moves -3",
+        "S1 -0.02: rank moves -3",
+        "S2 halved: rank moves +3",
+        "S5 halved: rank moves +3",
+        "S6 +0.01: rank moves -3",
+        "S6 +0.02: rank moves -3",
+        "S6 doubled: rank moves +4",
+        "S6 halved: rank moves -3"
+      ],
+      "precedence_rank": 23
+    },
+    {
+      "cand_idx": 400,
+      "notes": [
+        "S5 halved: rank moves +5",
+        "S6 doubled: rank moves +5"
+      ],
+      "precedence_rank": 14
+    },
+    {
+      "cand_idx": 442,
+      "notes": [
+        "S1 -0.01: rank moves +3",
+        "S1 -0.02: rank moves +3",
+        "S5 doubled: rank moves +10",
+        "S5 halved: rank moves -5",
+        "S6 +0.01: rank moves +3",
+        "S6 +0.02: rank moves +3",
+        "S6 doubled: rank moves -5",
+        "S6 halved: rank moves +3"
+      ],
+      "precedence_rank": 20
+    },
+    {
+      "cand_idx": 444,
+      "notes": [
+        "S2 doubled: rank moves +9",
+        "S2 halved: rank moves -23",
+        "S3 halved: rank moves +3",
+        "S5 doubled: rank moves -16",
+        "S5 halved: rank moves +3",
+        "S6 doubled: rank moves -5"
+      ],
+      "precedence_rank": 35
+    },
+    {
+      "cand_idx": 450,
+      "notes": [
+        "S1 -0.01: rank moves -3",
+        "S1 -0.02: rank moves -3",
+        "S2 halved: rank moves +3",
+        "S5 halved: rank moves +3",
+        "S6 +0.01: rank moves -3",
+        "S6 +0.02: rank moves -3",
+        "S6 doubled: rank moves +4",
+        "S6 halved: rank moves -3"
+      ],
+      "precedence_rank": 24
+    },
+    {
+      "cand_idx": 460,
+      "notes": [
+        "S5 halved: rank moves +5",
+        "S6 doubled: rank moves +5"
+      ],
+      "precedence_rank": 15
+    },
+    {
+      "cand_idx": 461,
+      "notes": [
+        "S2 halved: rank moves +6",
+        "S5 halved: rank moves +3",
+        "S6 doubled: rank moves +3"
+      ],
+      "precedence_rank": 34
+    },
+    {
+      "cand_idx": 462,
+      "notes": [
+        "S5 halved: rank moves +5",
+        "S6 doubled: rank moves +5"
+      ],
+      "precedence_rank": 16
+    },
+    {
+      "cand_idx": 480,
+      "notes": [
+        "S2 +0.01: rank moves -3",
+        "S2 +0.02: rank moves -3",
+        "S2 halved: rank moves -14",
+        "S5 doubled: rank moves -6"
+      ],
+      "precedence_rank": 48
+    },
+    {
+      "cand_idx": 496,
+      "notes": [
+        "S1 -0.01: rank moves +3",
+        "S1 -0.02: rank moves +3",
+        "S5 halved: rank moves -5",
+        "S6 +0.01: rank moves +3",
+        "S6 +0.02: rank moves +3",
+        "S6 doubled: rank moves -5",
+        "S6 halved: rank moves +3"
+      ],
+      "precedence_rank": 21
+    },
+    {
+      "cand_idx": 497,
+      "notes": [
+        "S1 -0.01: rank moves +5",
+        "S1 -0.02: rank moves +5",
+        "S5 doubled: rank moves +7",
+        "S6 +0.01: rank moves +5",
+        "S6 +0.02: rank moves +5",
+        "S6 halved: rank moves +5"
+      ],
+      "precedence_rank": 11
+    },
+    {
+      "cand_idx": 498,
+      "notes": [
+        "S2 +0.01: rank moves -3",
+        "S2 +0.02: rank moves -3",
+        "S2 halved: rank moves -14",
+        "S5 doubled: rank moves -6"
+      ],
+      "precedence_rank": 47
+    },
+    {
+      "cand_idx": 506,
+      "notes": [
+        "S2 halved: rank moves +6",
+        "S5 doubled: rank moves +4"
+      ],
+      "precedence_rank": 32
+    },
+    {
+      "cand_idx": 514,
+      "notes": [
+        "S5 doubled: rank moves +27"
+      ],
+      "precedence_rank": 5
+    }
+  ],
+  "fragile_count": 45
+}

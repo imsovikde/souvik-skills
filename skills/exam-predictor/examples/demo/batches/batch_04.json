@@ -1,0 +1,148 @@
+{
+  "batch": 4,
+  "ranks": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "questions": [
+    {
+      "stem": "A student observes an open-air honeybee nest on the branch of a tree, whose plane figure is of parabolic shape given by $x^2 = 4y$. Then the area (in sq units) of the region bounded by the parabola $x^2 = 4y$ and the line $y = 4$ is:",
+      "options": [
+        "$\\frac{32}{3}$",
+        "$\\frac{64}{3}$",
+        "$\\frac{128}{3}$",
+        "$\\frac{256}{3}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 31,
+      "point_basis": "Final score 71.00 (SETTER 71.00, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch8_area_curve (SQP 2024-25 Q18) (past_paper); absent from all three Board papers.",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 8 Application of Integrals, ch8_area_curve (SQP 2024-25 Q18) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "If $\\vec{a} = 3\\hat{i} + 2\\hat{j} + 4\\hat{k}$, $\\vec{b} = \\hat{i} + \\hat{j} - 3\\hat{k}$ and $\\vec{c} = 6\\hat{i} - \\hat{j} + 2\\hat{k}$ are three given vectors, then $(2\\vec{a} \\cdot \\hat{i})\\hat{i} - (\\vec{b} \\cdot \\hat{j})\\hat{j} + (\\vec{c} \\cdot \\hat{k})\\hat{k}$ is the same as the vector:",
+      "options": [
+        "$\\vec{a}$",
+        "$\\vec{b} + \\vec{c}$",
+        "$\\vec{a} - \\vec{b}$",
+        "$\\vec{c}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 32,
+      "point_basis": "Final score 71.00 (SETTER 71.00, no diversity bonus). Won the Chapter 10 Section A cell on NCERT ch10_dot (SQP 2025-26 Q15) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_dot (SQP 2025-26 Q15) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "A person observed the first $4$ digits of your $6$-digit PIN. What is the probability that the person can guess your PIN?",
+      "options": [
+        "$1$",
+        "$\\frac{1}{81}$",
+        "$\\frac{1}{100}$",
+        "$\\frac{1}{90}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 33,
+      "point_basis": "Final score 71.00 (SETTER 71.00, no diversity bonus). Won the Chapter 13 Section A cell on NCERT ch13_conditional (SQP 2025-26 Q18) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 13 Probability, ch13_conditional (SQP 2025-26 Q18) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "A bird flies through a distance in a straight line given by the vector $\\hat{i} + 2\\hat{j} + \\hat{k}$. A man standing beside a straight metro rail track given by $\\vec{r} = (3 + \\lambda)\\hat{i} + (2\\lambda - 1)\\hat{j} + 3\\lambda\\hat{k}$ is observing the bird. Find the projected length of its flight on the metro track.",
+      "options": [],
+      "subparts": [
+        "Find the vector with terminal point $A(2, -3, 5)$ and initial point $B(3, -4, 7)$."
+      ],
+      "figure_svg": "",
+      "rank": 34,
+      "point_basis": "Final score 71.00 (SETTER 66.00, diversity bonus +5.00). Won the Chapter 10 Section B cell on NCERT ch10_dot (SQP 2025-26 Q13) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_dot (SQP 2025-26 Q13) | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "The value of $\\int \\frac{1}{\\sqrt{x}(\\sqrt{x} + 1)(\\sqrt{x} + 2)} \\, dx$ is:",
+      "options": [
+        "$2\\log\\left|\\frac{\\sqrt{x} + 1}{\\sqrt{x} + 2}\\right| + C$",
+        "$\\log\\left|\\frac{\\sqrt{x} + 1}{\\sqrt{x} + 2}\\right| + C$",
+        "$2\\log\\left|\\frac{\\sqrt{x} + 2}{\\sqrt{x} + 1}\\right| + C$",
+        "$\\frac{1}{2}\\log\\left|\\frac{\\sqrt{x} + 1}{\\sqrt{x} + 2}\\right| + C$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 35,
+      "point_basis": "Final score 70.00 (SETTER 65.00, diversity bonus +5.00). Won the Chapter 7 Section A cell on NCERT ch7_partial (Board 2023 Q27) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 7 Integrals, ch7_partial (Board 2023 Q27) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Ramesh, the owner of a sweet selling shop, purchased some rectangular cardboard sheets of dimension $25$ cm by $40$ cm to make container packets without top. Let $x$ cm be the length of the side of the square to be cut out from each corner to give that sheet the shape of the container by folding up the flaps. The volume of each container is maximum when $x$ equals:",
+      "options": [
+        "$5$ cm",
+        "$10$ cm",
+        "$\\frac{25}{3}$ cm",
+        "$\\frac{50}{3}$ cm"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 36,
+      "point_basis": "Final score 70.00 (SETTER 65.00, diversity bonus +5.00). Won the Chapter 6 Section A cell on NCERT ch6_maxima (SQP 2024-25 Q36) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_maxima (SQP 2024-25 Q36) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Find all the vectors of magnitude $3\\sqrt{3}$ which are collinear to the vector $\\hat{i} + \\hat{j} + \\hat{k}$.",
+      "options": [],
+      "subparts": [
+        "Find the value of $p$ for which the vectors $2\\hat{i} + p\\hat{j} + \\hat{k}$ and $-4\\hat{i} - 6\\hat{j} + 26\\hat{k}$ are perpendicular to each other."
+      ],
+      "figure_svg": "",
+      "rank": 37,
+      "point_basis": "Final score 68.50 (SETTER 63.50, diversity bonus +5.00). Won the Chapter 10 Section B cell on NCERT ch10_scalar (Board 2023 Q22) (past_paper); closest past-paper item Board 2023 Q22 (token similarity 0.83).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_scalar (Board 2023 Q22) | [2 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q22 (0.83)"
+    },
+    {
+      "stem": "If $\\cot^{-1}(3x + 5) > \\frac{\\pi}{4}$, find the range of the values of $x$.",
+      "options": [],
+      "subparts": [
+        "Find the range of the function $f(x) = 2\\sin^{-1} x + \\frac{3\\pi}{2}$, where $x \\in [-1, 1]$."
+      ],
+      "figure_svg": "",
+      "rank": 38,
+      "point_basis": "Final score 68.50 (SETTER 63.50, diversity bonus +5.00). Won the Chapter 2 Section B cell on NCERT ch2_principal (SQP 2024-25 Q21) (past_paper); closest past-paper item Board 2024 Q5 (token similarity 0.25).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 2 Inverse Trigonometric Functions, ch2_principal (SQP 2024-25 Q21) | [2 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q5 (0.25)"
+    },
+    {
+      "stem": "If $|A| = 2$, where $A$ is a $2 \\times 2$ matrix, then $|4A^{-1}|$ equals:",
+      "options": [
+        "$4$",
+        "$\\frac{1}{2}$",
+        "$8$",
+        "$32$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 39,
+      "point_basis": "Final score 67.50 (SETTER 62.50, diversity bonus +5.00). Won the Chapter 4 Section A cell on NCERT ch4_determinant (Board 2023 Q02) (past_paper); closest past-paper item Board 2023 Q2 (token similarity 1.00).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 4 Determinants, ch4_determinant (Board 2023 Q02) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q2 (1.00)"
+    },
+    {
+      "stem": "If $\\vec{a} + \\vec{b} = \\hat{i}$ and $\\vec{a} = 2\\hat{i} - 2\\hat{j} + 2\\hat{k}$, then $|\\vec{b}|$ equals:",
+      "options": [
+        "$\\sqrt{14}$",
+        "$3$",
+        "$\\sqrt{12}$",
+        "$\\sqrt{17}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 40,
+      "point_basis": "Final score 67.50 (SETTER 62.50, diversity bonus +5.00). Won the Chapter 10 Section A cell on NCERT ch10_addition (Board 2023 Q10) (past_paper); closest past-paper item Board 2023 Q5 (token similarity 0.67).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_addition (Board 2023 Q10) | [1 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q5 (0.67)"
+    }
+  ]
+}

@@ -143,6 +143,18 @@
       "path": "skills/logocraft",
       "manifest": "skills/logocraft/SKILL.md",
       "agent": "skills/logocraft/agents/openai.yaml"
+    },
+    {
+      "name": "exam-predictor",
+      "path": "skills/exam-predictor",
+      "manifest": "skills/exam-predictor/SKILL.md",
+      "agent": "skills/exam-predictor/agents/openai.yaml"
+    },
+    {
+      "name": "cbse-exam-predictor",
+      "path": "skills/cbse-exam-predictor",
+      "manifest": "skills/cbse-exam-predictor/SKILL.md",
+      "agent": "skills/cbse-exam-predictor/agents/openai.yaml"
     }
   ]
 }

@@ -225,6 +225,26 @@
           "type": "json",
           "path": "skills/logocraft/.claude-plugin/plugin.json",
           "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": ".claude-plugin/marketplace.json",
+          "jsonpath": "$.plugins[22].version"
+        },
+        {
+          "type": "json",
+          "path": "skills/exam-predictor/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": ".claude-plugin/marketplace.json",
+          "jsonpath": "$.plugins[23].version"
+        },
+        {
+          "type": "json",
+          "path": "skills/cbse-exam-predictor/.claude-plugin/plugin.json",
+          "jsonpath": "$.version"
         }
       ]
     }

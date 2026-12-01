@@ -1,0 +1,94 @@
+{
+  "by_section": {
+    "A": {
+      "marks": "2/16",
+      "slots": "2/16"
+    },
+    "B": {
+      "marks": "0/16",
+      "slots": "0/8"
+    },
+    "C": {
+      "marks": "9/27",
+      "slots": "3/9"
+    },
+    "D": {
+      "marks": "0/8",
+      "slots": "0/2"
+    },
+    "E": {
+      "marks": "0/30",
+      "slots": "0/6"
+    }
+  },
+  "coverage": 5,
+  "global_coverage": 11,
+  "global_hit_slots": [
+    "Q04",
+    "Q10",
+    "Q16",
+    "Q17-OR",
+    "Q20",
+    "Q20-OR",
+    "Q22-OR",
+    "Q23",
+    "Q25",
+    "Q25-OR",
+    "Q32"
+  ],
+  "global_marks_hit": 26,
+  "global_marks_pct": 26.8,
+  "global_marks_total": 97,
+  "global_pct": 26.8,
+  "hit_slots": [
+    "Q04",
+    "Q10",
+    "Q22-OR",
+    "Q23",
+    "Q25-OR"
+  ],
+  "marks_hit": 11,
+  "marks_pct": 11.3,
+  "marks_total": 97,
+  "miss_slots": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q17-OR",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q20-OR",
+    "Q21",
+    "Q21-OR",
+    "Q22",
+    "Q24",
+    "Q25",
+    "Q26",
+    "Q27",
+    "Q28",
+    "Q29",
+    "Q30",
+    "Q31",
+    "Q31-OR",
+    "Q32",
+    "Q32-OR",
+    "Q33",
+    "Q33-OR"
+  ],
+  "pct": 12.2,
+  "same_role_coverage": 4,
+  "total": 41
+}

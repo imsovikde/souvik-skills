@@ -1,0 +1,136 @@
+{
+  "batch": 4,
+  "ranks": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "questions": [
+    {
+      "stem": "Which of the following defines instantaneous velocity correctly?",
+      "options": [
+        "Instantaneous velocity is $v = \\frac{\\Delta x}{\\Delta t}$ for any finite $\\Delta t$, and equals the slope of the chord of the position-time graph.",
+        "Instantaneous velocity is the average velocity over the whole motion, and equals the area under the position-time graph.",
+        "Instantaneous velocity is $v = \\frac{dx}{dt}$, the limit of average velocity as $\\Delta t$ tends to zero, and at an instant it equals the slope of the tangent to the position-time graph at that instant.",
+        "Instantaneous velocity is $v = \\frac{dt}{dx}$, the limit of average velocity as $\\Delta x$ tends to zero."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 31,
+      "point_basis": "Final score 100.00 (SETTER 95.00, diversity bonus +5.00). Won the Unit 2 Section A cell on NCERT 2.2 (text_fact); absent from all three past papers; not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.2 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following lists the regions of the stress-strain curve in the correct order?",
+      "options": [
+        "fracture point, ultimate tensile strength, yield point, elastic limit, proportional limit",
+        "proportional limit, yield point, fracture point, ultimate tensile strength, elastic limit",
+        "elastic limit, proportional limit, ultimate tensile strength, yield point, fracture point",
+        "proportional limit (up to which stress is proportional to strain), elastic limit, yield point, ultimate tensile strength, fracture point"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 32,
+      "point_basis": "Final score 100.00 (SETTER 95.00, diversity bonus +5.00). Won the Unit 8 Section A cell on NCERT 8.4 (text_fact); absent from all three past papers; not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.4 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Find the recoil speed of a gun of mass $100\\ \\mathrm{kg}$ when a shell of mass $0.020\\ \\mathrm{kg}$ is fired with a muzzle speed of $80\\ \\mathrm{m\\,s^{-1}}$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 33,
+      "point_basis": "Final score 99.00 (SETTER 99.00, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT 4.19 (exercise); absent from all three past papers; KV bank rank 46.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.19 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "How does the acceleration due to gravity vary with height above the Earth's surface?",
+      "options": [
+        "It increases with height as the square of the distance from the centre.",
+        "It decreases with height as the inverse square of the distance from the centre.",
+        "It stays constant with height up to the top of the atmosphere.",
+        "It decreases with height linearly with the distance from the centre."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 34,
+      "point_basis": "Final score 99.00 (SETTER 99.00, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT 7.7 (text_fact); absent from all three past papers; KV bank rank 4.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 7 Gravitation, 7.7 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the acceleration due to gravity at the Earth's surface as $g = \\frac{GM}{R^2}$ and show that $g$ does not depend on the mass of the falling body.",
+      "options": [],
+      "subparts": [
+        "Derive the acceleration due to gravity above the surface as $g(h) = g\\left(\\frac{R}{R+h}\\right)^2$, approximately $g\\left(1 - \\frac{2h}{R}\\right)$ for small $h$.",
+        "State that the acceleration due to gravity at the Earth's surface is $g = 9.8\\ \\mathrm{m\\,s^{-2}}$ and that all bodies fall with the same acceleration in the absence of air resistance."
+      ],
+      "figure_svg": "",
+      "rank": 35,
+      "point_basis": "Final score 99.00 (SETTER 94.00, diversity bonus +5.00). Won the Unit 7 Section C cell on NCERT 7.5 (derivation); absent from all three past papers; KV bank rank 4.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.5 | [3 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the magnitude and direction of the vector product of two vectors, $|\\mathbf{a} \\times \\mathbf{b}| = ab\\sin\\theta$, and show that it is perpendicular to the plane of $\\mathbf{a}$ and $\\mathbf{b}$.",
+      "options": [],
+      "subparts": [
+        "Interpret Fig. 6.16, the vector product of two vectors with magnitude $ab\\sin\\theta$ and direction given by the right-hand rule.",
+        "State that torque is the rotational analogue of force, $\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}$, with magnitude $\\tau = rF\\sin\\theta$."
+      ],
+      "figure_svg": "",
+      "rank": 36,
+      "point_basis": "Final score 98.50 (SETTER 93.50, diversity bonus +5.00). Won the Unit 6 Section E cell on NCERT 6.5 (derivation); closest past-paper item Paper 1 Q14 (token similarity 0.25); KV bank rank 129.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.5 | [5 Marks] | derivation | Closest past-paper item by token similarity: Paper 1 Q14 (0.25)"
+    },
+    {
+      "stem": "Derive the position of the centre of mass of a system of particles as $\\mathbf{R} = \\frac{m_1 \\mathbf{r}_1 + m_2 \\mathbf{r}_2 + \\cdots}{m_1 + m_2 + \\cdots}$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 37,
+      "point_basis": "Final score 98.00 (SETTER 98.00, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT 6.2 (derivation); absent from all three past papers; KV bank rank 75.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.2 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Assertion (A): The kinematic equations of motion are true only when acceleration is constant in magnitude and direction. Reason (R): The definitions of instantaneous velocity and acceleration are exact and always correct, while the kinematic equations hold only for constant acceleration.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is not the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 38,
+      "point_basis": "Final score 98.00 (SETTER 98.00, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT Points to Ponder 6 / AR pair (text_fact); absent from all three past papers; KV bank rank 44.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, Points to Ponder 6 / AR pair | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive that the rate of change of total angular momentum equals the total external torque, $\\frac{d\\mathbf{L}}{dt} = \\boldsymbol{\\tau}_{ext}$.",
+      "options": [],
+      "subparts": [
+        "Derive the conservation of angular momentum: when the net external torque is zero, the total angular momentum $L = I\\omega$ remains constant.",
+        "State that the work done by a torque in rotating a body equals the change in its rotational kinetic energy."
+      ],
+      "figure_svg": "",
+      "rank": 39,
+      "point_basis": "Final score 98.00 (SETTER 93.00, diversity bonus +5.00). Won the Unit 6 Section E cell on NCERT 6.7 (derivation); absent from all three past papers; KV bank rank 40.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.7 | [5 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the work done by a variable force as the area under the force-displacement graph, $W = \\int_{x_i}^{x_f} F\\,dx$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 40,
+      "point_basis": "Final score 97.50 (SETTER 97.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT 5.5 (derivation); closest past-paper item Paper 3 Q27 (token similarity 0.25); KV bank rank 52.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.5 | [3 Marks] | derivation | Closest past-paper item by token similarity: Paper 3 Q27 (0.25)"
+    }
+  ]
+}

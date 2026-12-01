@@ -61,7 +61,9 @@
     "!skills/*/scripts/**/*.pyc",
     "!skills/*/scripts/**/*.pyo",
     "skills/*/references/**",
-    "skills/*/examples/**"
+    "skills/*/examples/**",
+    "skills/exam-predictor",
+    "skills/cbse-exam-predictor"
   ],
   "scripts": {
     "dev": "next dev",
@@ -84,9 +86,11 @@
     "audit:presscraft": "node skills/presscraft/scripts/audit-presscraft.cjs",
     "audit:ars": "node skills/ars/scripts/audit-ars.cjs .",
     "audit:wpcraft": "node skills/wpcraft/scripts/audit-wpcraft.cjs .",
-    "test": "npm run validate:skills && npm run test:delink-github && npm run test:score2md && npm run test:claude-md-init && npm run test:skill-ship && npm run test:pdf-vector-engine && npm run test:local-systematic-verification-ocr && npm run test:gemini-skill-packager && npm run test:indian-legal-verification && npm run test:readable-pdf && npm run test:logocraft && npm run audit:ars && npm run audit:presscraft && npm run audit:wpcraft && npm run audit:apex-bug-hunter && npm run audit:merge-gate",
+    "test": "npm run validate:skills && npm run test:delink-github && npm run test:score2md && npm run test:claude-md-init && npm run test:skill-ship && npm run test:pdf-vector-engine && npm run test:local-systematic-verification-ocr && npm run test:gemini-skill-packager && npm run test:indian-legal-verification && npm run test:readable-pdf && npm run test:logocraft && npm run test:exam-predictor && npm run test:cbse-exam-predictor && npm run audit:ars && npm run audit:presscraft && npm run audit:wpcraft && npm run audit:apex-bug-hunter && npm run audit:merge-gate",
     "audit:apex-bug-hunter": "node skills/apex-bug-hunter/scripts/audit-apex-bug-hunter.cjs",
-    "audit:merge-gate": "node skills/merge-gate/scripts/validate-skill-md5.js"
+    "audit:merge-gate": "node skills/merge-gate/scripts/validate-skill-md5.js",
+    "test:exam-predictor": "node skills/exam-predictor/scripts/test_predictor.cjs",
+    "test:cbse-exam-predictor": "node skills/cbse-exam-predictor/scripts/test_predictor.cjs"
   },
   "engines": {
     "node": ">=20.9.0"

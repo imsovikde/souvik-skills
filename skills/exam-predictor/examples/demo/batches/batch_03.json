@@ -1,0 +1,127 @@
+{
+  "batch": 3,
+  "ranks": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "questions": [
+    {
+      "stem": "If $f(x + y) = f(x)f(y)$ for all $x, y \\in \\mathbb{R}$ and $f(5) = 2$, $f'(0) = 3$, then using the definition of derivatives, find $f'(5)$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 21,
+      "point_basis": "Final score 72.00 (SETTER 72.00, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch5_differentiability (SQP 2025-26 Q24) (past_paper); absent from all three Board papers.",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 5 Continuity and Differentiability, ch5_differentiability (SQP 2025-26 Q24) | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "A tank, formed using a combination of a cylinder and a cone, offers better drainage as compared to a flat bottomed tank. A tap is connected to such a tank whose conical part is full of water. Water is dripping out from a tap at the bottom at the uniform rate of $2$ cm$^3$/s. The semi-vertical angle of the conical tank is $45^\\circ$. On the basis of the given information, answer the following questions:",
+      "options": [],
+      "subparts": [
+        "Find the volume of water in the tank in terms of its radius $r$.",
+        "Find the rate of change of radius at an instant when $r = 2\\sqrt{2}$ cm.",
+        "OR (Attempt either A or B.)\n(A) Find the rate at which the wet surface of the conical tank is decreasing at an instant when radius $r = 2\\sqrt{2}$ cm.\n(B) Find the rate of change of height $h$ at an instant when slant height is $4$ cm."
+      ],
+      "figure_svg": "",
+      "rank": 22,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch6_rate (Board 2023 Q37) (past_paper); closest past-paper item Board 2023 Q37 (token similarity 0.89).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_rate (Board 2023 Q37) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q37 (0.89)"
+    },
+    {
+      "stem": "The traffic police has installed Over Speed Violation Detection (OSVD) system at various locations in a city. These cameras can capture a speeding vehicle from a distance of $300$ m and even function in the dark. A camera is installed on a pole at the height of $5$ m. It detects a car travelling away from the pole at the speed of $20$ m/s. At any point, $x$ m away from the base of the pole, the angle of elevation of the speed camera from the car $C$ is $\\theta$. On the basis of the above information, answer the following questions:",
+      "options": [],
+      "subparts": [
+        "Express $\\theta$ in terms of the height of the camera installed on the pole and $x$.",
+        "Find $\\frac{d\\theta}{dx}$.",
+        "OR (Attempt either A or B.)\n(A) Find the rate of change of angle of elevation with respect to time at an instant when the car is $50$ m away from the pole.\n(B) If the rate of change of angle of elevation with respect to time of another car at a distance of $50$ m from the base of the pole is $\\frac{3}{101}$ rad/s, then find the speed of the car."
+      ],
+      "figure_svg": "",
+      "rank": 23,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch6_rate (Board 2024 Q36) (past_paper); closest past-paper item Board 2024 Q36 (token similarity 0.88).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_rate (Board 2024 Q36) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q36 (0.88)"
+    },
+    {
+      "stem": "According to recent research, air turbulence has increased in various regions around the world due to climate change. Turbulence makes flights bumpy and often delays the flights. Assume that, an airplane observes severe turbulence, moderate turbulence or light turbulence with equal probabilities. Further, the chance of an airplane reaching late to the destination are 55%, 37% and 17% due to severe, moderate and light turbulence respectively. On the basis of the above information, answer the following questions:",
+      "options": [],
+      "subparts": [
+        "Find the probability that an airplane reached its destination late.",
+        "If the airplane reached its destination late, find the probability that it was due to moderate turbulence."
+      ],
+      "figure_svg": "",
+      "rank": 24,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch13_conditional (Board 2024 Q37) (past_paper); closest past-paper item Board 2024 Q37 (token similarity 0.91).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 13 Probability, ch13_conditional (Board 2024 Q37) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q37 (0.91)"
+    },
+    {
+      "stem": "Verify that the lines given by $\\vec{r} = (1 - \\lambda)\\hat{i} + (\\lambda - 2)\\hat{j} + (3 - 2\\lambda)\\hat{k}$ and $\\vec{r} = (\\mu + 1)\\hat{i} + (2\\mu - 1)\\hat{j} - (2\\mu + 1)\\hat{k}$ are skew lines. Hence, find the shortest distance between the lines.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 25,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch11_shortest (Board 2025 Q29) (past_paper); closest past-paper item Board 2025 Q29 (token similarity 0.88).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_shortest (Board 2025 Q29) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q29 (0.88)"
+    },
+    {
+      "stem": "The probability distribution for the number of students being absent in a class on a Saturday is as follows: $X$: 0, 2, 4, 5; $P(X)$: $p$, $2p$, $3p$, $p$, where $X$ is the number of students absent. Calculate (i) $p$, (ii) the mean of the number of absent students on Saturday.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 26,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch13_randomvar (Board 2025 Q30) (past_paper); closest past-paper item Board 2025 Q30 (token similarity 0.86).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 13 Probability, ch13_randomvar (Board 2025 Q30) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q30 (0.86)"
+    },
+    {
+      "stem": "A technical company is designing a rectangular solar panel installation on a roof using $300$ metres of boundary material. The design includes a partition running parallel to one of the sides dividing the area (roof) into two sections. Let the length of the side perpendicular to the partition be $x$ metres and the side parallel to the partition be $y$ metres. On the basis of the above information, answer the following questions:",
+      "options": [],
+      "subparts": [
+        "Find the equation in $x$ and $y$ using the total boundary material used in the boundary and the parallel partition.",
+        "Write the area of the solar panel as a function of $x$.",
+        "OR (Attempt either A or B.)\n(A) Find the critical points of the area function. Find, using the second derivative test, the critical point at which the area is maximum. Also find the maximum area.\n(B) Using the first derivative test, find the maximum area of the enclosed region using $300$ m boundary material, where the parallel partition is also taken."
+      ],
+      "figure_svg": "",
+      "rank": 27,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch6_maxima (Board 2025 Q36) (past_paper); closest past-paper item Board 2025 Q36 (token similarity 0.81).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_maxima (Board 2025 Q36) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q36 (0.81)"
+    },
+    {
+      "stem": "Evaluate: $\\int \\{\\log x - (\\log x)^2\\} \\, dx$, where $x > 1$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 28,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch7_indefinite (SQP 2024-25 Q29(a)) (past_paper); closest past-paper item Board 2023 Q31 (token similarity 0.25).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 7 Integrals, ch7_indefinite (SQP 2024-25 Q29(a)) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q31 (0.25)"
+    },
+    {
+      "stem": "Using integration, find the area of the region $\\{(x, y) : x^2 - 4y \\leq 0, y - x \\leq 0\\}$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 29,
+      "point_basis": "Final score 71.50 (SETTER 71.50, no diversity bonus). Reserve rank: top reserve by best-section SETTER score. NCERT ch8_area_between (SQP 2025-26 Q28B) (past_paper); closest past-paper item Board 2023 Q35 (token similarity 0.30).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 8 Application of Integrals, ch8_area_between (SQP 2025-26 Q28B) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q35 (0.30)"
+    },
+    {
+      "stem": "A linear programming problem (LPP) has the objective function $Z = 18x + 10y$, which has to be minimized. The smallest value of the objective function $Z$ is $134$ and is obtained at the corner point $(3, 8)$. The optimal solution of the above linear programming problem __________.",
+      "options": [
+        "does not exist as the feasible region is unbounded.",
+        "does not exist as the inequality $18x + 10y < 134$ does not have any point in common with the feasible region.",
+        "exists as the inequality $18x + 10y > 134$ has infinitely many points in common with the feasible region.",
+        "exists as the inequality $18x + 10y < 134$ does not have any point in common with the feasible region."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 30,
+      "point_basis": "Final score 71.00 (SETTER 71.00, no diversity bonus). Won the Chapter 12 Section A cell on NCERT ch12_graphical (SQP 2024-25 Q16) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 12 Linear Programming, ch12_graphical (SQP 2024-25 Q16) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    }
+  ]
+}
