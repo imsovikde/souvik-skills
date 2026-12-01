@@ -143,6 +143,18 @@
       "path": "skills/logocraft",
       "manifest": "skills/logocraft/SKILL.md",
       "agent": "skills/logocraft/agents/openai.yaml"
+    },
+    {
+      "name": "financial-rti-filer",
+      "path": "skills/financial-rti-filer",
+      "manifest": "skills/financial-rti-filer/SKILL.md",
+      "agent": "skills/financial-rti-filer/agents/openai.yaml"
+    },
+    {
+      "name": "cic-second-appeal",
+      "path": "skills/cic-second-appeal",
+      "manifest": "skills/cic-second-appeal/SKILL.md",
+      "agent": "skills/cic-second-appeal/agents/openai.yaml"
     }
   ]
 }

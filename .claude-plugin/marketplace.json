@@ -498,6 +498,52 @@
         "favicon",
         "app-icon"
       ]
+    },
+    {
+      "name": "financial-rti-filer",
+      "source": "./skills/financial-rti-filer",
+      "description": "Draft, verify, and compile filing-ready Initial RTI applications (Section 6(1)) and First Appeals (Section 19(1)) for India's financial regulators and PSU banks on rtionline.gov.in, with Second Brain lifecycle tracking, Gmail print-view exhibit links, Google Drive signature recovery, Indian legal verification, voice-matched human prose, and signed under-1-MB selectable vector PDFs. Use when filing an Initial RTI or First Appeal against the Reserve Bank of India (ORBIO, CRPC, CEPD, DoS, DoR, Governor Secretariat), any PSU bank under Section 2(h), or DFS, auditing a CPIO reply for evasion, or running a post-PDF upgrade before submission.",
+      "version": "0.19.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/financial-rti-filer",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Legal & Compliance",
+      "tags": [
+        "rti",
+        "rbi",
+        "ombudsman",
+        "psu-bank",
+        "first-appeal",
+        "rtionline",
+        "indian-law"
+      ]
+    },
+    {
+      "name": "cic-second-appeal",
+      "source": "./skills/cic-second-appeal",
+      "description": "Draft, verify, and package Central Information Commission (CIC) Second Appeals (Section 19(3)) and concurrent Complaints (Section 18(1)) under Rule 8 of the RTI Rules, 2012 for dss.cic.gov.in, tailored for RBI and PSU bank disputes. Use when escalating a rejected or inadequate First Appeal Order or deemed FAA refusal to the CIC, generating auto-fetch portal copy, building the compliant PDF 1.4 Sec_Appl.pdf upload, or preparing Rule 8 advance-service emails with Second Brain tracking.",
+      "version": "0.19.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/cic-second-appeal",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Legal & Compliance",
+      "tags": [
+        "cic",
+        "second-appeal",
+        "rti",
+        "dss-cic",
+        "rule-8",
+        "section-18",
+        "indian-law"
+      ]
     }
   ]
 }

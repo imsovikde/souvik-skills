@@ -214,6 +214,27 @@ function validateMarketplaceManifests(skills) {
     if (version && marketplace.metadata && marketplace.metadata.version && marketplace.metadata.version !== version) {
       fail(`marketplace.json metadata.version ${marketplace.metadata.version} must match package version ${version}.`);
     }
+
+    const releaseCfgPath = path.join(rootDir, "release-please-config.json");
+    if (fs.existsSync(releaseCfgPath)) {
+      const releaseCfg = readJson(releaseCfgPath, "release-please-config.json");
+      const extraFiles = releaseCfg && releaseCfg.packages && releaseCfg.packages["."] && Array.isArray(releaseCfg.packages["."]["extra-files"])
+        ? releaseCfg.packages["."]["extra-files"]
+        : [];
+      const cfgPaths = new Set(extraFiles.map((e) => e && e.path).filter(Boolean));
+      const cfgJsonPaths = new Set(extraFiles.map((e) => e && e.jsonpath).filter(Boolean));
+      for (let i = 0; i < pluginEntries.length; i++) {
+        const pname = pluginEntries[i].name;
+        const pJsonPath = `skills/${pname}/.claude-plugin/plugin.json`;
+        const mJsonPath = `$.plugins[${i}].version`;
+        if (!cfgPaths.has(pJsonPath)) {
+          fail(`release-please-config.json missing extra-files entry for ${pJsonPath}`);
+        }
+        if (!cfgJsonPaths.has(mJsonPath)) {
+          fail(`release-please-config.json missing extra-files jsonpath ${mJsonPath} (${pname})`);
+        }
+      }
+    }
   }
 
   if (codexManifest) {
