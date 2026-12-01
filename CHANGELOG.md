@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.20.1](https://github.com/imsovikde/souvik-skills/compare/v0.20.0...v0.20.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **pdf:** fix compress_identical_objects() for pypdf 7 and surface API errors ([#76](https://github.com/imsovikde/souvik-skills/issues/76)) ([8dd1c92](https://github.com/imsovikde/souvik-skills/commit/8dd1c92ad82023d436ff46e2626743e59d92bc18))
+
 ## [0.20.0](https://github.com/imsovikde/souvik-skills/compare/v0.19.0...v0.20.0) (2026-12-01)
 
 
