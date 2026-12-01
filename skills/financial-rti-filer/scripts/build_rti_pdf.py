@@ -272,7 +272,7 @@ def merge_and_fit_budget(
         except Exception:
             pass
     try:
-        writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+        writer.compress_identical_objects()
     except Exception:
         pass
 
@@ -302,7 +302,7 @@ def merge_and_fit_budget(
                             pass
                 re_writer.add_page(pg)
             try:
-                re_writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+                re_writer.compress_identical_objects()
             except Exception:
                 pass
             with open(out_pdf, "wb") as fp:

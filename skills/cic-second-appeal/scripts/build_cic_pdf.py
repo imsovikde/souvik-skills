@@ -300,7 +300,7 @@ def write_strict_pdf14(writer, out_pdf: Path) -> int:
         except Exception:
             pass
     try:
-        writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+        writer.compress_identical_objects()
     except Exception:
         pass
 
