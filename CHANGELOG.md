@@ -2,6 +2,20 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.20.0](https://github.com/imsovikde/souvik-skills/compare/v0.19.0...v0.20.0) (2026-12-01)
+
+
+### Features
+
+* add readable-pdf skill for Bionic-highlighted, easy-to-read PDFs ([#72](https://github.com/imsovikde/souvik-skills/issues/72)) ([a1f0dfb](https://github.com/imsovikde/souvik-skills/commit/a1f0dfbb1f5b4859285e2d3f59034628ada738b1))
+* **logocraft:** add clean-room minimalist logo craft skill ([#73](https://github.com/imsovikde/souvik-skills/issues/73)) ([0024f8e](https://github.com/imsovikde/souvik-skills/commit/0024f8efde203b013ec45668b97debf9ec5057f1))
+* **skills:** add financial-rti-filer, cic-second-appeal, and fix release parity ([#75](https://github.com/imsovikde/souvik-skills/issues/75)) ([73d1eb2](https://github.com/imsovikde/souvik-skills/commit/73d1eb26356cc5e3ca5123982f3bb1cf841ff843))
+
+
+### Bug Fixes
+
+* **brand-naming:** align version to 0.19.0 to match package version ([#70](https://github.com/imsovikde/souvik-skills/issues/70)) ([3e84ec6](https://github.com/imsovikde/souvik-skills/commit/3e84ec6665ce30ec77e969295167a5c96fd627e3))
+
 ## [0.19.0](https://github.com/imsovikde/souvik-skills/compare/v0.18.0...v0.19.0) (2026-11-09)
 
 
