@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{DOC_TITLE}}</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 18mm 18mm 18mm;
+      background: #FFFFFF;
+      @bottom-left {
+        content: "{{FOOTER_LEFT}}";
+        font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
+        font-size: 8.5pt;
+        color: #111111;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
+        font-size: 8.5pt;
+        color: #111111;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: #111111;
+      font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif;
+      font-size: 10.5pt;
+      line-height: 1.48;
+    }
+    @media screen {
+      body { max-width: 820px; margin: 0 auto; padding: 28px 36px; }
+    }
+    .court-heading {
+      text-align: center;
+      font-weight: 700;
+      font-size: 12pt;
+      text-transform: uppercase;
+      margin: 0 0 4px 0;
+    }
+    .court-subheading {
+      text-align: center;
+      font-weight: 700;
+      font-size: 10.5pt;
+      margin: 0 0 12px 0;
+    }
+    .caption-box {
+      border-top: 1.5px solid #111111;
+      border-bottom: 1.5px solid #111111;
+      padding: 8px 0;
+      margin: 8px 0 14px 0;
+    }
+    .parties-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin: 6px 0;
+    }
+    .parties-left { width: 72%; }
+    .parties-right { width: 26%; text-align: right; font-weight: 700; }
+    h2 {
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 2px;
+      margin: 14px 0 6px 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; text-align: justify; }
+    ol { margin: 4px 0 8px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; text-align: justify; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9pt;
+      line-height: 1.35;
+    }
+    th, td {
+      border: 0.75px solid #111111;
+      padding: 5px 6px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { font-weight: 700; background: #F3F4F6; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    .verification-block {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #111111;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sig-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .sig-box { text-align: right; min-width: 220px; }
+    .sig-img { display: inline-block; max-height: 44px; max-width: 170px; object-fit: contain; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="court-heading">Before the {{STATE_INFORMATION_COMMISSION_NAME}}</h1>
+    <p class="court-heading">{{SIC_BENCH_ADDRESS}}</p>
+    <!-- Parameterize exclusively as Second Appeal u/s 19(3) OR Complaint u/s 18(1) -->
+    <p class="court-subheading">{{APPEAL_TYPE_CAPTION}}</p>
+
+    <div class="caption-box">
+      <div class="parties-row">
+        <div class="parties-left">
+          <strong>{{APPELLANT_NAME}}</strong><br>
+          {{APPELLANT_ADDRESS_AND_CONTACT}}
+        </div>
+        <div class="parties-right">... Appellant</div>
+      </div>
+      <p style="text-align:center; font-weight:700; margin:6px 0;">VERSUS</p>
+      <div class="parties-row">
+        <div class="parties-left">
+          1. State Public Information Officer (SPIO), {{PUBLIC_AUTHORITY_NAME}}<br>
+          2. First Appellate Authority (FAA), {{PUBLIC_AUTHORITY_NAME}}
+        </div>
+        <div class="parties-right">... Respondents</div>
+      </div>
+    </div>
+
+    <h2>Part A - Index Under Applicable State RTI Rules &amp; Enclosures</h2>
+    <!-- 4 columns: Sr. | Particulars of Document | Origin / Mode | Pages / Status -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:9%;">Sr.</th>
+          <th style="width:55%;">Particulars of Document</th>
+          <th style="width:20%;">Origin / Mode</th>
+          <th style="width:16%;">Pages / Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{INDEX_ROWS}}
+      </tbody>
+    </table>
+
+    <h2>Part B - Statutory Particulars, Fee &amp; State Rule Compliance</h2>
+    <!-- 2 columns: Field | Details & Verification Status -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36%;">Particular</th>
+          <th style="width:64%;">Details &amp; Fee / Jurisdiction Record</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{STATUTORY_PARTICULARS_ROWS}}
+      </tbody>
+    </table>
+
+    <h2>Part C - Chronological Sequence of Events</h2>
+    <!-- 3 columns: Date | Event / Postal Dispatch | Reference / Tracking ID -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%;">Date</th>
+          <th style="width:58%;">Event / Postal Dispatch / Statutory Default</th>
+          <th style="width:26%;">Reference / Tracking ID</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{CHRONOLOGY_ROWS}}
+      </tbody>
+    </table>
+
+    <h2>Part D - Cross-Stage 6-Column Chronological Breach Matrix</h2>
+    <!-- 6 columns: Pt. | Original Demand | SPIO Reply & Defect | First Appeal Ground | FAA Order & Breach | Statutory Relief -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:7%;">Pt.</th>
+          <th style="width:18%;">Original Sec 6(1) Demand</th>
+          <th style="width:19%;">SPIO Reply &amp; Defect</th>
+          <th style="width:18%;">First Appeal Ground</th>
+          <th style="width:19%;">FAA Order &amp; Breach</th>
+          <th style="width:19%;">Sec 19(3) / 19(8) / 20 Relief</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{BREACH_MATRIX_ROWS}}
+      </tbody>
+    </table>
+
+    <h2>Part E - Detailed Grounds &amp; Maintainability</h2>
+    <p><strong>Maintainability &amp; Zero New Queries Declaration:</strong> Every information demand pressed in this Second Appeal originates directly from the Section 6(1) application dated {{INITIAL_RTI_DATE}} (Ref: {{INITIAL_RTI_REG_NO}}). No fresh Section 6(1) query is introduced at the appellate stage.</p>
+    {{GROUNDS_HTML}}
+
+    <h2>Part F - Concise Appeal Summary &amp; Statutory Prayers</h2>
+    <p>{{PORTAL_SUMMARY_TEXT}}</p>
+    <ol>
+      {{PRAYER_ITEMS}}
+    </ol>
+
+    <div class="verification-block">
+      <h2>Verification &amp; Advance Service Declaration (Applicable State RTI Rules u/s 27(2))</h2>
+      <p>I, <strong>{{APPELLANT_NAME}}</strong>{{APPELLANT_PARENT_CLAUSE}}, residing at {{APPELLANT_ADDRESS_AND_CONTACT}}, verify at {{APPELLANT_CITY}} that Parts A to F above are true and correct to the best of my knowledge derived from official postal receipts, SPIO/FAA correspondence, and public records. Copy of this petition along with attested Part 2 enclosures has been served in advance upon Respondents 1 and 2 on {{ADVANCE_SERVICE_DATE}} via {{ADVANCE_SERVICE_RECIPIENTS}}.</p>
+
+      <h2>Section 63(4), Bharatiya Sakshya Adhiniyam, 2023 Certificate (Schedule Part A)</h2>
+      <p>I, <strong>{{APPELLANT_NAME}}</strong>{{APPELLANT_PARENT_CLAUSE}}, residing at {{APPELLANT_ADDRESS_AND_CONTACT}}, certify under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023 (Schedule Part A) that the electronic printouts and SHA-256 verified copies enclosed in Part 2 were generated on devices owned, maintained, and operated by me in lawful control and working properly at all material times, without unauthorized alteration.</p>
+      <p><strong>Part A Device &amp; Hash Record (Device Type | Make/Model | Serial/Cloud ID | Hash Algorithm):</strong> {{BSA_DEVICE_INFO}}</p>
+
+      <div class="sig-row">
+        <div class="sig-box">
+          {{SIGNATURE_IMG_TAG}}<br>
+          <strong>{{APPELLANT_NAME}}</strong><br>
+          Appellant / Petitioner<br>
+          Place: {{APPELLANT_CITY}} | Date: {{FILING_DATE}} | Time (IST): {{BSA_TIMESTAMP_IST}}
+        </div>
+      </div>
+    </div>
+
+    <h2>Schedule of Part 2 External Supporting Proofs &amp; Enclosures</h2>
+    <!-- 4 columns: Exhibit | Document Description | Relevant Breach Point | Page Span & SHA-256 Prefix -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">Exhibit</th>
+          <th style="width:42%;">Document Description</th>
+          <th style="width:26%;">Relevant Breach / Ground</th>
+          <th style="width:22%;">Page Span &amp; SHA-256 Prefix</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{SCHEDULE_ROWS}}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

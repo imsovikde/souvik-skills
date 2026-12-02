@@ -1,0 +1,6 @@
+{
+  "name": "rti-filer",
+  "version": "0.1.0",
+  "description": "Universal Initial RTI (Section 6(1), including 48-hour Section 7(1) Life and Liberty provisos) and First Appeal (Section 19(1)) engine for any Indian public authority under Section 2(h) across central, state, municipal, PSU, and regulatory bodies.",
+  "keywords": ["rti", "indian-law", "rtionline", "first-appeal", "pdf"]
+}

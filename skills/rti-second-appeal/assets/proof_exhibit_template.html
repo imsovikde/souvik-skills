@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{DOC_TITLE}}</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: local('Montserrat SemiBold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Segoe UI Semibold');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: local('Montserrat Bold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Segoe UI Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: local('Quicksand Regular'), local('Quicksand'), local('Segoe UI'), local('Arial');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: local('Quicksand Bold'), local('Segoe UI Bold'), local('Arial Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --primary: #7A1C24;
+      --accent:  #1E3A5F;
+      --text:    #1F2937;
+      --bg:      #FFFFFF;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm 16mm 16mm 16mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "{{FOOTER_LEFT}}";
+        font-family: 'Quicksand', 'Segoe UI', sans-serif;
+        font-size: 8.2pt;
+        color: #4B5563;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Quicksand', 'Segoe UI', sans-serif;
+        font-size: 8.2pt;
+        color: #4B5563;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.50;
+      color: var(--text);
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 900px; margin: 0 auto; padding: 28px 36px; }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+    * { border: none; border-radius: 0; box-shadow: none; background: transparent; outline: none; }
+
+    h1 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      line-height: 1.24;
+      margin: 0 0 6px 0;
+      color: #FFFFFF;
+    }
+    h2 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 11pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 13px 0 5px 0;
+      color: var(--primary);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; text-align: left; }
+
+    .header-banner {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .header-meta {
+      font-size: 8.6pt;
+      color: #F3F4F6;
+      line-height: 1.38;
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px 0;
+      font-size: 8.9pt;
+      line-height: 1.42;
+      border-top: 1.8px solid var(--primary);
+      border-bottom: 1.8px solid var(--primary);
+    }
+    thead tr { border-bottom: 1px solid var(--primary); }
+    tbody tr { border-bottom: 0.5px solid #E5E7EB; break-inside: avoid; page-break-inside: avoid; }
+    tbody tr:last-child { border-bottom: none; }
+    th, td { padding: 6px 7px; vertical-align: top; text-align: left; }
+    th {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+    }
+
+    .cert-block {
+      border-top: 1.5px solid var(--primary);
+      padding-top: 8px;
+      margin-top: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .section-label {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-weight: 700;
+      font-size: 9.5pt;
+      color: var(--accent);
+      margin: 10px 0 3px 0;
+    }
+    .sig-box { margin-top: 10px; }
+    .sig-img { display: block; max-height: 44px; max-width: 170px; object-fit: contain; margin-bottom: 3px; }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+    <div class="header-banner">
+      <h1>{{HEADER_TITLE}}</h1>
+      <p class="header-meta">{{HEADER_META}}</p>
+    </div>
+
+    <h2>1. Appellate Relevance &amp; Statutory Scope</h2>
+    <p>{{RELEVANCE_SUMMARY}}</p>
+
+    <h2>2. Chronological Evidence Matrix</h2>
+    <!-- 3 columns: Date / Time | Source / Custody Record | Key Verified Fact & Breach Contradiction -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%;">Date / Time</th>
+          <th style="width:28%;">Source / Custody Record</th>
+          <th style="width:56%;">Key Verified Fact &amp; Breach Contradiction</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{EVIDENCE_ROWS}}
+      </tbody>
+    </table>
+
+    {{EXTRA_SECTIONS}}
+
+    <div class="cert-block">
+      <h2>3. Section 63(4), Bharatiya Sakshya Adhiniyam, 2023 Certificate (Schedule Part A)</h2>
+      <p>I, <b>{{APPELLANT_NAME}}</b>{{APPELLANT_PARENT_CLAUSE}}, residing at {{APPELLANT_ADDRESS_PUBLIC}}, certify under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023 (Schedule Part A) that the records, extracts, and correspondence printed above are accurate reproductions generated from computing devices and accounts owned, maintained, and operated by me in lawful control and working properly at all relevant times.</p>
+      <p><b>Part A Device &amp; Hash Record (Device Type | Make/Model | Serial/Cloud ID | Hash Algorithm):</b> {{BSA_DEVICE_INFO}}</p>
+      <div class="sig-box">
+        {{SIGNATURE_IMG_TAG}}<br>
+        <b>{{APPELLANT_NAME}}</b> | Place: {{APPELLANT_CITY}} | Date: {{FILING_DATE}} | Time (IST): {{BSA_TIMESTAMP_IST}}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

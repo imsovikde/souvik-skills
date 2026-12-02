@@ -66,6 +66,8 @@ npm run build
 | `logocraft` | Design, build, optimize, and verify minimalist SVG logos, brand marks, monograms, favicons, and optional app-icon tiles from briefs, sketches, or raster sources. |
 | `financial-rti-filer` | Draft, verify, and compile filing-ready Initial RTI applications (Section 6(1)) and First Appeals (Section 19(1)) on `rtionline.gov.in` against RBI and PSU banks with Second Brain tracking, Gmail `view=pt` print links, signature flattening, and signed under-1-MB vector PDFs. |
 | `cic-second-appeal` | Draft, verify, and package CIC Second Appeals (Section 19(3)) and concurrent Complaints (Section 18(1)) under Rule 8 on `dss.cic.gov.in` with auto-fetch portal copy, strict PDF 1.4 `Sec_Appl.pdf` signature split, and advance-service emails. |
+| `rti-filer` | Draft, verify, and compile universal Initial Right to Information (RTI Act, 2005) applications (Section 6(1), including Section 7(1) 48-hour Life and Liberty provisos) and First Appeals (Section 19(1)) for `rtionline.gov.in`, all 28 State and 8 Union Territory portals, and postal public authorities under Section 2(h) with zero-document research and under-1-MB vector PDFs. |
+| `rti-second-appeal` | Draft, verify, and assemble universal Second Appeals (Section 19(3)) and Complaints (Section 18(1)) under Rule 8 of the RTI Rules, 2012 and Regulation 10 of the CIC Management Regulations, 2007 for `dss.cic.gov.in` and State Information Commissions with First Appeal auto-fetch, 460-to-490-word National Informatics Centre (NIC) ASCII copy, PDF 1.4 `Sec_Appl.pdf`, and advance-service emails. |
 | `exam-predictor` | Predict ranked exam questions from previous year papers, the textbook, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
 | `cbse-exam-predictor` | Predict ranked CBSE Class 11 and 12 exam questions from previous year papers, NCERT textbooks, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
 
@@ -100,6 +102,8 @@ npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill financial-rti-filer --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill cic-second-appeal --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill rti-filer --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill rti-second-appeal --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill exam-predictor --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <agent>
 ```
@@ -131,6 +135,8 @@ npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent> -
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill financial-rti-filer --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill cic-second-appeal --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill rti-filer --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill rti-second-appeal --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill exam-predictor --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <agent> -g
 ```
@@ -162,6 +168,8 @@ npx -y skills use imsovikde/souvik-skills@readable-pdf | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@logocraft | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@financial-rti-filer | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@cic-second-appeal | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@rti-filer | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@rti-second-appeal | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@exam-predictor | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@cbse-exam-predictor | <agent-cli>
 ```
@@ -202,6 +210,8 @@ Then install any skill you want:
 /plugin install logocraft@souvik-skills
 /plugin install financial-rti-filer@souvik-skills
 /plugin install cic-second-appeal@souvik-skills
+/plugin install rti-filer@souvik-skills
+/plugin install rti-second-appeal@souvik-skills
 /plugin install exam-predictor@souvik-skills
 /plugin install cbse-exam-predictor@souvik-skills
 ```
@@ -260,6 +270,8 @@ npx @imsovikde/skills install readable-pdf
 npx @imsovikde/skills install logocraft
 npx @imsovikde/skills install financial-rti-filer
 npx @imsovikde/skills install cic-second-appeal
+npx @imsovikde/skills install rti-filer
+npx @imsovikde/skills install rti-second-appeal
 npx @imsovikde/skills install exam-predictor
 npx @imsovikde/skills install cbse-exam-predictor
 ```
@@ -316,6 +328,8 @@ Use $readable-pdf to turn this document into a beautiful, easy-to-read A4 PDF wi
 Use $logocraft to design, optimize, and verify a minimalist SVG logo, transparent favicon bundle, and monochrome variants for this brand.
 Use $financial-rti-filer to verify case records across Second Brain, Gmail, and Google Drive, draft a portal-ready Initial RTI or First Appeal within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF.
 Use $cic-second-appeal with the Disposed First Appeal Registration Number to audit all prior RTI stages, verify 460 to 490 word NIC-safe copy, build compliant Sec_Appl.pdf (PDF 1.4), and draft the Rule 8 advance-service email.
+Use $rti-filer to research the competent public authority under Section 2(h), draft a portal-safe Initial RTI (Section 6(1)) or First Appeal (Section 19(1)) within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF.
+Use $rti-second-appeal with the Disposed First Appeal Registration Number to verify auto-fetch scope on dss.cic.gov.in, draft a 460-to-490-word NIC-safe summary, assemble strict PDF 1.4 Sec_Appl.pdf, and prepare the Regulation 10 advance-service email.
 Use $exam-predictor to predict the ranked exam questions for this exam from its previous year papers, textbook, and blueprint, with a questions-only PDF.
 Use $cbse-exam-predictor to predict the ranked CBSE Class 11 or 12 exam questions for this subject from its previous year papers, NCERT textbook, and blueprint, with a questions-only PDF.
 ```
