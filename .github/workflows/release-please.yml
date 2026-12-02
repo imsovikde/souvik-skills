@@ -53,6 +53,14 @@ jobs:
       - name: Update npm for OIDC trusted publishing
         run: npm install -g npm@latest
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip pypdf pillow pypdfium2
+
       - name: Install dependencies
         run: npm ci
 
@@ -94,6 +102,14 @@ jobs:
           cache: npm
           registry-url: https://npm.pkg.github.com
           scope: "@imsovikde"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip pypdf pillow pypdfium2
 
       - name: Install dependencies
         run: npm ci
