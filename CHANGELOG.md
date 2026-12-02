@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.22.0](https://github.com/imsovikde/souvik-skills/compare/v0.21.0...v0.22.0) (2026-12-02)
+
+
+### Features
+
+* add universal rti-filer and rti-second-appeal skills ([#80](https://github.com/imsovikde/souvik-skills/issues/80)) ([4818002](https://github.com/imsovikde/souvik-skills/commit/4818002c5973d33547987bac81800aaa25a2cfa5))
+
 ## [0.21.0](https://github.com/imsovikde/souvik-skills/compare/v0.20.1...v0.21.0) (2026-12-02)
 
 
