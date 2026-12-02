@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.21.0](https://github.com/imsovikde/souvik-skills/compare/v0.20.1...v0.21.0) (2026-12-02)
+
+
+### Features
+
+* add independent per-skill versioning, sanitize skills, and ship exam predictors ([#78](https://github.com/imsovikde/souvik-skills/issues/78)) ([4be3566](https://github.com/imsovikde/souvik-skills/commit/4be3566e6affa73cddf82f9eb6d4ce2f8272b2cf))
+
 ## [0.20.1](https://github.com/imsovikde/souvik-skills/compare/v0.20.0...v0.20.1) (2026-12-01)
 
 
