@@ -92,6 +92,12 @@ const telemetryPatterns = [
   { label: "usage ping", regex: new RegExp("\\bphone_?home\\b|\\busage_?ping\\b|\\btrack_?event\\b", "i") }
 ];
 
+const personalLeaks = [
+  { label: "local Windows user directory", regex: new RegExp("[A-Za-z]:[/\\\\]Users[/\\\\](?!(?:example|user|<))[A-Za-z0-9._-]+", "i") },
+  { label: "personal nickname marker", regex: new RegExp("\\bro" + "hit\\b", "i") },
+  { label: "personal domain marker", regex: new RegExp("imsovik" + "de\\.me", "i") }
+];
+
 function scanContents(skillDir, skillName) {
   const files = walk(skillDir);
 
@@ -117,6 +123,16 @@ function scanContents(skillDir, skillName) {
     for (const { label, regex } of secretPatterns) {
       if (regex.test(contents)) {
         fail(`${relative}: possible hardcoded ${label} — remove it and rotate the credential`);
+      }
+    }
+
+    const base = path.basename(file);
+    const isTestOrAudit = /^test_/.test(base) || /^audit[-_]/.test(base) || base === "preflight.cjs";
+    if (!isTestOrAudit) {
+      for (const { label, regex } of personalLeaks) {
+        if (regex.test(contents)) {
+          fail(`${relative}: personal ${label} found — replace with generic placeholders or sample data`);
+        }
       }
     }
 

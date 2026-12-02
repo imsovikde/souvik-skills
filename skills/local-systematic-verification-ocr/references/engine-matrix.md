@@ -35,7 +35,7 @@ The primary justification for multi-engine deterministic cross-checking over pur
 ### Docling Text Exclusion
 In empirical precision testing on a controlled 3-line input:
 - **Line 1**: "Precision test 12345"
-- **Line 2**: "Rohit OCR check Rs 100"
+- **Line 2**: "Sample OCR check Rs 100"
 - **Line 3**: "No hallucination allowed"
 
 Docling scrambled word ordering across lines and hallucinated an invented word ("a"). Consequently, Docling is **permanently excluded as an authoritative text source of truth**. It may only be referenced for preliminary bounding-box layout proposals, never for transcription characters.

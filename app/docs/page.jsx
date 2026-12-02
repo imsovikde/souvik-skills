@@ -24,8 +24,8 @@ const standards = [
   },
   {
     icon: ShieldCheck,
-    title: "Validation before release",
-    body: "npm run validate:skills checks naming, metadata, README coverage, install commands, and context hygiene."
+    title: "Validation & per-skill lock",
+    body: "npm run validate:skills verifies naming, zero-PII hygiene, and per-skill SHA-256 content hashes in skill-versions.lock.json."
   }
 ];
 
@@ -85,7 +85,7 @@ export default function DocsPage() {
             <ul className="list">
               {skills.map((skill) => (
                 <li key={skill.name}>
-                  <strong>{skill.name}</strong> - {skill.shortDescription}
+                  <strong>{skill.name}</strong> (v{skill.version}) - {skill.shortDescription}
                 </li>
               ))}
             </ul>

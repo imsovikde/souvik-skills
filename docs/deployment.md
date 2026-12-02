@@ -83,14 +83,11 @@ npm pack --dry-run
 
 ## Release automation
 
-This repository uses Release Please for versioning and changelog management:
+This repository separates independent per-skill versioning from the root `@imsovikde/skills` package release flow:
 
-1. Conventional commits land on `main`.
-2. `.github/workflows/release-please.yml` opens or updates a release PR.
-3. The release PR updates `package.json`, `package-lock.json`, `.release-please-manifest.json`, and `CHANGELOG.md`.
-4. Merging the release PR creates a GitHub Release and tag, and the same workflow's `publish-npm` and
-   `publish-github-packages` jobs run immediately after (gated on `releases_created`), checking out
-   the release commit, validating, testing, building, and publishing.
+1. **Per-skill automatic tracking**: `scripts/sync-skill-versions.mjs` hashes each `skills/<name>/` tree against `skill-versions.lock.json`, automatically bumps only modified skills (via `.githooks/pre-commit` locally or `.github/workflows/skill-version-sync.yml` on PRs), updates `skills/<name>/.claude-plugin/plugin.json`, `skills/<name>/CHANGELOG.md`, `.claude-plugin/marketplace.json`, and `codex-plugin.json`, and publishes annotated `<skill-name>/v<version>` GitHub releases when bumped commits land on `main`.
+2. **Root CLI bundle releases**: Conventional commits landing on `main` update `.github/workflows/release-please.yml` for the `@imsovikde/skills` npm meta-package (`package.json`, `package-lock.json`, `.release-please-manifest.json`, `.claude-plugin/marketplace.json` `$.metadata.version`, `codex-plugin.json` `$.version`, and `CHANGELOG.md`).
+3. Merging the Release Please PR creates the root `vX.Y.Z` GitHub Release and tag, and `publish-npm` / `publish-github-packages` publish immediately after validation, tests, and static build pass.
 
 The publish jobs intentionally use npm trusted publishing and provenance instead of an npm token in
 repository secrets. Trusted publishing (OIDC) requires npm CLI 11.5.1 or later; both publish

@@ -14,147 +14,185 @@
   "skills": [
     {
       "name": "agy-skill-installer",
+      "version": "0.20.2",
       "path": "skills/agy-skill-installer",
       "manifest": "skills/agy-skill-installer/SKILL.md",
       "agent": "skills/agy-skill-installer/agents/openai.yaml"
     },
     {
       "name": "ars",
+      "version": "0.20.1",
       "path": "skills/ars",
       "manifest": "skills/ars/SKILL.md",
       "agent": "skills/ars/agents/openai.yaml"
     },
     {
       "name": "claude-md-init",
+      "version": "0.20.1",
       "path": "skills/claude-md-init",
       "manifest": "skills/claude-md-init/SKILL.md",
       "agent": "skills/claude-md-init/agents/openai.yaml"
     },
     {
       "name": "delink-github",
+      "version": "0.20.2",
       "path": "skills/delink-github",
       "manifest": "skills/delink-github/SKILL.md",
       "agent": "skills/delink-github/agents/openai.yaml"
     },
     {
       "name": "gh-ready",
+      "version": "0.20.2",
       "path": "skills/gh-ready",
       "manifest": "skills/gh-ready/SKILL.md",
       "agent": "skills/gh-ready/agents/openai.yaml"
     },
     {
       "name": "magento-team-lead",
+      "version": "0.20.1",
       "path": "skills/magento-team-lead",
       "manifest": "skills/magento-team-lead/SKILL.md",
       "agent": "skills/magento-team-lead/agents/openai.yaml"
     },
     {
       "name": "motioncraft",
+      "version": "0.20.1",
       "path": "skills/motioncraft",
       "manifest": "skills/motioncraft/SKILL.md",
       "agent": "skills/motioncraft/agents/openai.yaml"
     },
     {
       "name": "score2md",
+      "version": "0.20.1",
       "path": "skills/score2md",
       "manifest": "skills/score2md/SKILL.md",
       "agent": "skills/score2md/agents/openai.yaml"
     },
     {
       "name": "skill-ship",
+      "version": "0.20.2",
       "path": "skills/skill-ship",
       "manifest": "skills/skill-ship/SKILL.md",
       "agent": "skills/skill-ship/agents/openai.yaml"
     },
     {
       "name": "presscraft",
+      "version": "0.20.2",
       "path": "skills/presscraft",
       "manifest": "skills/presscraft/SKILL.md",
       "agent": "skills/presscraft/agents/openai.yaml"
     },
     {
       "name": "pdf-vector-engine",
+      "version": "0.20.1",
       "path": "skills/pdf-vector-engine",
       "manifest": "skills/pdf-vector-engine/SKILL.md",
       "agent": "skills/pdf-vector-engine/agents/openai.yaml"
     },
     {
       "name": "browser-triage",
+      "version": "0.20.1",
       "path": "skills/browser-triage",
       "manifest": "skills/browser-triage/SKILL.md",
       "agent": "skills/browser-triage/agents/openai.yaml"
     },
     {
       "name": "wpcraft",
+      "version": "0.20.2",
       "path": "skills/wpcraft",
       "manifest": "skills/wpcraft/SKILL.md",
       "agent": "skills/wpcraft/agents/openai.yaml"
     },
     {
       "name": "apex-bug-hunter",
+      "version": "0.20.1",
       "path": "skills/apex-bug-hunter",
       "manifest": "skills/apex-bug-hunter/SKILL.md",
       "agent": "skills/apex-bug-hunter/agents/openai.yaml"
     },
     {
       "name": "merge-gate",
+      "version": "0.20.2",
       "path": "skills/merge-gate",
       "manifest": "skills/merge-gate/SKILL.md",
       "agent": "skills/merge-gate/agents/openai.yaml"
     },
     {
       "name": "local-systematic-verification-ocr",
+      "version": "0.20.2",
       "path": "skills/local-systematic-verification-ocr",
       "manifest": "skills/local-systematic-verification-ocr/SKILL.md",
       "agent": "skills/local-systematic-verification-ocr/agents/openai.yaml"
     },
     {
       "name": "gemini-skill-packager",
+      "version": "0.20.1",
       "path": "skills/gemini-skill-packager",
       "manifest": "skills/gemini-skill-packager/SKILL.md",
       "agent": "skills/gemini-skill-packager/agents/openai.yaml"
     },
     {
       "name": "indian-legal-verification",
+      "version": "0.20.1",
       "path": "skills/indian-legal-verification",
       "manifest": "skills/indian-legal-verification/SKILL.md",
       "agent": "skills/indian-legal-verification/agents/openai.yaml"
     },
     {
       "name": "universal-video-downloader",
+      "version": "0.20.1",
       "path": "skills/universal-video-downloader",
       "manifest": "skills/universal-video-downloader/SKILL.md",
       "agent": "skills/universal-video-downloader/agents/openai.yaml"
     },
     {
       "name": "brand-naming",
+      "version": "0.20.1",
       "path": "skills/brand-naming",
       "manifest": "skills/brand-naming/SKILL.md",
       "agent": "skills/brand-naming/agents/openai.yaml"
     },
     {
       "name": "readable-pdf",
+      "version": "0.20.2",
       "path": "skills/readable-pdf",
       "manifest": "skills/readable-pdf/SKILL.md",
       "agent": "skills/readable-pdf/agents/openai.yaml"
     },
     {
       "name": "logocraft",
+      "version": "0.20.1",
       "path": "skills/logocraft",
       "manifest": "skills/logocraft/SKILL.md",
       "agent": "skills/logocraft/agents/openai.yaml"
     },
     {
       "name": "financial-rti-filer",
+      "version": "0.20.1",
       "path": "skills/financial-rti-filer",
       "manifest": "skills/financial-rti-filer/SKILL.md",
       "agent": "skills/financial-rti-filer/agents/openai.yaml"
     },
     {
       "name": "cic-second-appeal",
+      "version": "0.20.1",
       "path": "skills/cic-second-appeal",
       "manifest": "skills/cic-second-appeal/SKILL.md",
       "agent": "skills/cic-second-appeal/agents/openai.yaml"
+    },
+    {
+      "name": "cbse-exam-predictor",
+      "version": "0.1.0",
+      "path": "skills/cbse-exam-predictor",
+      "manifest": "skills/cbse-exam-predictor/SKILL.md",
+      "agent": "skills/cbse-exam-predictor/agents/openai.yaml"
+    },
+    {
+      "name": "exam-predictor",
+      "version": "0.1.0",
+      "path": "skills/exam-predictor",
+      "manifest": "skills/exam-predictor/SKILL.md",
+      "agent": "skills/exam-predictor/agents/openai.yaml"
     }
   ]
 }

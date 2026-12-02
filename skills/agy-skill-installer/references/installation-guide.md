@@ -7,7 +7,7 @@ This document outlines the standard mechanisms for discovering, registering, and
 Anti-Gravity IDE discovers agent skills across four primary root levels:
 
 1. **Global Skills Root (Machine-Wide):**
-   - Path: `~/.gemini/config/skills/<skill-name>/` (`C:\Users\<user>\.gemini\config\skills\<skill-name>\` on Windows)
+   - Path: `~/.gemini/config/skills/<skill-name>/` (`%USERPROFILE%\.gemini\config\skills\<skill-name>\` on Windows)
    - Available across all projects and conversations on the machine.
 
 2. **Workspace Skills Root (Project-Specific):**

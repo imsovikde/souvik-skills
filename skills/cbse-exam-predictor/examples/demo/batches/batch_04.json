@@ -1,0 +1,143 @@
+{
+  "batch": 4,
+  "ranks": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "questions": [
+    {
+      "stem": "A stone of mass $0.25\\ \\mathrm{kg}$ tied to the end of a string is whirled in a circle of radius $1.5\\ \\mathrm{m}$ at $40\\ \\mathrm{rev/min}$ in a horizontal plane. Find the tension in the string, and the maximum speed with which the stone can be whirled if the string can withstand a maximum tension of $200\\ \\mathrm{N}$.",
+      "options": [],
+      "subparts": [
+        "A particle of mass $m$ moves in a circle with speed $v$ on a smooth horizontal table, tied by a string of length $l$ to a peg. Choose the correct alternative for the net force on the particle, directed towards the centre: (i) $T$ (ii) $T - \\frac{mv^2}{l}$ (iii) $T + \\frac{mv^2}{l}$ (iv) $0$, where $T$ is the tension in the string.",
+        "Explain why a force is needed to change the direction of momentum even when its magnitude is constant, for a stone rotated in a horizontal circle by a string."
+      ],
+      "figure_svg": "",
+      "rank": 31,
+      "point_basis": "Final score 97.75 (SETTER 97.75, N1 cluster +0.25). Won the Unit 4 Section C cell on NCERT 4.21 (exercise); closest past-paper item Paper 3 Q18 (token similarity 0.27); KV bank rank 57.",
+      "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.21 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 3 Q18 (0.27)"
+    },
+    {
+      "stem": "Choose the correct alternative for how acceleration due to gravity changes with altitude and with depth, whether it is independent of the mass of the Earth or of the body, and which formula for potential energy difference is more accurate.",
+      "options": [],
+      "subparts": [
+        "Choose the correct alternative for whether the total energy of an orbiting satellite is the negative of its kinetic or potential energy, and whether more or less energy is needed to launch an orbiting satellite out of Earth's influence than a stationary object at the same height."
+      ],
+      "figure_svg": "",
+      "rank": 32,
+      "point_basis": "Final score 97.75 (SETTER 97.75, N1 cluster +1.75). Won the Unit 7 Section B cell on NCERT 7.2 (exercise); absent from all three past papers; not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.2 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Assertion (A): The trailing zeros in $4.700\\ \\mathrm{m}$ are significant. Reason (R): They convey the precision of measurement and a mere change of units cannot change the number of significant figures.",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A.",
+        "Both A and R are true but R is not the correct explanation of A.",
+        "A is true but R is false.",
+        "A is false but R is true."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 33,
+      "point_basis": "Final score 97.75 (SETTER 97.75, N1 cluster +1.75). Won the Unit 1 Section A cell on NCERT 1.3 / AR pair (text_fact); absent from all three past papers; KV bank rank 195.",
+      "provenance": "NCERT Class 11 Physics, Chapter 1 Units and Measurement, 1.3 / AR pair | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following defines a unit vector correctly?",
+      "options": [
+        "A vector of unit magnitude that has the dimensions of length and specifies magnitude only.",
+        "A vector of any magnitude that points in a particular direction and has a unit.",
+        "A vector of unit magnitude that has a dimension and a unit and specifies both magnitude and direction.",
+        "A vector of unit magnitude that points in a particular direction, has no dimension and no unit, and is used to specify direction only; the unit vectors along $x$, $y$ and $z$ are $\\hat{i}$, $\\hat{j}$ and $\\hat{k}$. Their magnitudes are $|\\hat{i}| = |\\hat{j}| = |\\hat{k}| = 1$."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 34,
+      "point_basis": "Final score 97.50 (SETTER 97.50, N1 cluster +1.50). Won the Unit 3 Section A cell on NCERT 3.5 (text_fact); absent from all three past papers; KV bank rank 183.",
+      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.5 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Show that a calorie has magnitude $4.2\\ \\alpha^{-1} \\beta^{-2} \\gamma^{2}$ in a system of units where the unit of mass is $\\alpha\\ \\mathrm{kg}$, the unit of length is $\\beta\\ \\mathrm{m}$ and the unit of time is $\\gamma\\ \\mathrm{s}$, given that $1$ calorie is about $4.2\\ \\mathrm{J}$ and $1\\ \\mathrm{J} = 1\\ \\mathrm{kg\\,m^2\\,s^{-2}}$.",
+      "options": [],
+      "subparts": [
+        "Name the three older systems of units and the base units for length, mass and time in each: CGS (centimetre, gram, second); FPS (foot, pound, second); MKS (metre, kilogram, second).",
+        "Derive the expression for the time period of a simple pendulum using the method of dimensions, assuming it depends on its length $l$, the mass of the bob $m$ and the acceleration due to gravity $g$."
+      ],
+      "figure_svg": "",
+      "rank": 35,
+      "point_basis": "Final score 97.25 (SETTER 97.25, N1 cluster +1.75). Won the Unit 1 Section C cell on NCERT 1.3 (exercise); closest past-paper item Paper 2 Q17 (token similarity 0.29); not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 1 Units and Measurement, 1.3 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 2 Q17 (0.29)"
+    },
+    {
+      "stem": "Which of the following statements from Table 8.1 is correct?",
+      "options": [
+        "Rubber has Young's modulus about $2.0 \\times 10^{11}\\ \\mathrm{N\\,m^{-2}}$ and is more elastic than steel.",
+        "Steel has Young's modulus about $2.0 \\times 10^{11}\\ \\mathrm{N\\,m^{-2}}$ and is more elastic than rubber.",
+        "Steel has Young's modulus about $2.0 \\times 10^{9}\\ \\mathrm{N\\,m^{-2}}$ and is less elastic than rubber.",
+        "Copper has Young's modulus about $2.0 \\times 10^{11}\\ \\mathrm{N\\,m^{-2}}$ and steel is less elastic than rubber."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 36,
+      "point_basis": "Final score 97.25 (SETTER 97.25, N1 cluster +1.25). Won the Unit 8 Section A cell on NCERT Table 8.1 (text_fact); absent from all three past papers; KV bank rank 180.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, Table 8.1 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Find the maximum horizontal distance a ball thrown with speed $40\\ \\mathrm{m\\,s^{-1}}$ can go without hitting the ceiling of a long hall $25\\ \\mathrm{m}$ high.",
+      "options": [],
+      "subparts": [
+        "Find how high above the ground a cricketer can throw a ball if he can throw it to a maximum horizontal distance of $100\\ \\mathrm{m}$.",
+        "A cricket ball is thrown at $28\\ \\mathrm{m\\,s^{-1}}$ in a direction $30^\\circ$ above the horizontal. Calculate (a) the maximum height, (b) the time taken to return to the same level and (c) the distance from the thrower to the point of return."
+      ],
+      "figure_svg": "",
+      "rank": 37,
+      "point_basis": "Final score 97.00 (SETTER 97.00, N1 cluster +0.50). Won the Unit 3 Section C cell on NCERT 3.12 (exercise); closest past-paper item Paper 1 Q5 (token similarity 0.31); KV bank rank 119.",
+      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.12 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 1 Q5 (0.31)"
+    },
+    {
+      "stem": "Figure 4.16 of the NCERT textbook shows the position-time graph of a particle of mass $4\\ \\mathrm{kg}$. From the graph, find (a) the force on the particle for $t < 0$, $t > 4\\ \\mathrm{s}$ and $0 < t < 4\\ \\mathrm{s}$, and (b) the impulse at $t = 0$ and $t = 4\\ \\mathrm{s}$. Consider one-dimensional motion only.",
+      "options": [],
+      "subparts": [
+        "Interpret the position-time graph of the particle of mass $4\\ \\mathrm{kg}$ used in Exercise 4.14: find the force in the intervals $t < 0$, $t > 4\\ \\mathrm{s}$ and $0 < t < 4\\ \\mathrm{s}$ and the impulse at $t = 0$ and $t = 4\\ \\mathrm{s}$.",
+        "Find the force acting on a particle of mass $m$ whose motion is described by $y = ut + \\frac{1}{2} g t^2$.",
+        "State the SI unit of force: one newton is the force that causes an acceleration of $1\\ \\mathrm{m\\,s^{-2}}$ to a mass of $1\\ \\mathrm{kg}$, so $1\\ \\mathrm{N} = 1\\ \\mathrm{kg\\,m\\,s^{-2}}$."
+      ],
+      "figure_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 260' width='560' height='260' fill='none' stroke='#111827' stroke-width='1.5' font-family='sans-serif' font-size='13'><defs><marker id='arrow-r18' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#111827' stroke='none'/></marker></defs><line x1='70' y1='230' x2='70' y2='15' marker-end='url(#arrow-r18)'/><line x1='70' y1='230' x2='530' y2='230' marker-end='url(#arrow-r18)'/><text x='78' y='30' stroke='none' fill='#111827'>x (m)</text><text x='500' y='222' stroke='none' fill='#111827'>t (s)</text><line x1='70' y1='230' x2='170' y2='230' stroke='#9ca3af'/><line x1='170' y1='230' x2='370' y2='80' stroke='#111827' stroke-width='2'/><line x1='370' y1='80' x2='520' y2='80' stroke='#9ca3af'/><circle cx='370' cy='80' r='4' fill='#111827' stroke='none'/><text x='378' y='72' stroke='none' fill='#111827'>(4 s, 3 m)</text><text x='176' y='222' stroke='none' fill='#111827'>0</text><text x='60' y='84' stroke='none' fill='#111827'>3</text><text x='362' y='248' stroke='none' fill='#111827'>4</text></svg>",
+      "rank": 38,
+      "point_basis": "Final score 97.00 (SETTER 97.00, N1 cluster +0.50). Won the Unit 4 Section D cell on NCERT 4.14 (exercise); closest past-paper item Paper 2 Q24 (token similarity 0.32); KV bank rank 197.",
+      "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.14 | [4 Marks] | numerical | Closest past-paper item by token similarity: Paper 2 Q24 (0.32)"
+    },
+    {
+      "stem": "Derive the parallelogram law of vector addition: the law of cosines $R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$ for the magnitude of the resultant and the law of sines $\\frac{R}{\\sin\\theta} = \\frac{A}{\\sin\\beta} = \\frac{B}{\\sin\\alpha}$ for its direction.",
+      "options": [],
+      "subparts": [
+        "Resolve a vector $\\mathbf{A}$ into rectangular components $A_x = A\\cos\\theta$ and $A_y = A\\sin\\theta$, and obtain its magnitude $A = \\sqrt{A_x^2 + A_y^2}$ and direction $\\tan\\theta = \\frac{A_y}{A_x}$ from the components.",
+        "Interpret the parallelogram construction for the resultant of two vectors $\\mathbf{A}$ and $\\mathbf{B}$ at angle $\\theta$, used in the law of cosines and law of sines derivation."
+      ],
+      "figure_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='70 60 390 180' width='390' height='180' fill='none' stroke='#111827' stroke-width='1.5' font-family='sans-serif' font-size='14'><defs><marker id='arrow-r26' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#111827' stroke='none'/></marker></defs><line x1='90' y1='210' x2='330' y2='210' marker-end='url(#arrow-r26)'/><line x1='90' y1='210' x2='210' y2='70' marker-end='url(#arrow-r26)'/><line x1='330' y1='210' x2='450' y2='70' stroke='#9ca3af'/><line x1='210' y1='70' x2='450' y2='70' stroke='#9ca3af'/><line x1='90' y1='210' x2='450' y2='70' marker-end='url(#arrow-r26)' stroke-width='2'/><text x='200' y='228' stroke='none' fill='#111827'>A</text><text x='140' y='130' stroke='none' fill='#111827'>B</text><text x='280' y='130' stroke='none' fill='#111827'>R</text><text x='110' y='200' stroke='none' fill='#111827'>theta</text><text x='80' y='228' stroke='none' fill='#111827'>O</text></svg>",
+      "rank": 39,
+      "point_basis": "Final score 96.75 (SETTER 96.75, N1 cluster +1.25). Won the Unit 3 Section E cell on NCERT 3.6 / Example 3.2 (derivation); closest past-paper item Paper 2 Q32 (token similarity 0.27); not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.6 / Example 3.2 | [5 Marks] | derivation | Closest past-paper item by token similarity: Paper 2 Q32 (0.27)"
+    },
+    {
+      "stem": "A circular hole of radius $R/2$ is cut out of a uniform disk of radius $R$, with the hole centre at $R/2$ from the disc centre. Locate the centre of gravity of the resulting flat body.",
+      "options": [],
+      "subparts": [
+        "Consider a circular disc (uniform) of radius $R$. A small circular disc is cut out from its circumference. The radius of the small disc is $r = R/3$. Calculate the distance of the centre of mass of the remaining piece from the centre of the original disc.",
+        "State that the centre of gravity of a body is the point where the total gravitational torque on the body is zero, and that for a uniform body it coincides with the centre of mass."
+      ],
+      "figure_svg": "",
+      "rank": 40,
+      "point_basis": "Final score 95.75 (SETTER 95.75, N1 cluster +0.25). Won the Unit 6 Section C cell on NCERT 6.15 (exercise); closest past-paper item Paper 3 Q19 (token similarity 0.30); not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.15 | [3 Marks] | numerical | Closest past-paper item by token similarity: Paper 3 Q19 (0.30)"
+    }
+  ]
+}

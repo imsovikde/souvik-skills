@@ -1,0 +1,139 @@
+{
+  "batch": 1,
+  "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "questions": [
+    {
+      "stem": "Derive the maximum speed of a car on a level road, $v_{max} = \\sqrt{\\mu_s R g}$, from the condition that static friction provides the centripetal force, $\\frac{mv^2}{R} \\le \\mu_s N$, and show that it is independent of the mass of the car.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 1,
+      "point_basis": "Final score 100.00 (SETTER 101.75, N1 cluster +1.75). Reserve rank: top reserve by best-section SETTER score. NCERT 4.10 (derivation); absent from all three past papers; KV bank rank 18.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.10 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the potential energy of a spring as $V(x) = \\frac{1}{2} k x^2$ and find the work done in stretching it.",
+      "options": [],
+      "subparts": [
+        "Find the maximum compression of the spring in Example 5.8 when the coefficient of friction is $0.5$, using the work-energy theorem instead of energy conservation."
+      ],
+      "figure_svg": "",
+      "rank": 2,
+      "point_basis": "Final score 100.00 (SETTER 101.00, N1 cluster +1.00). Won the Unit 5 Section B cell on NCERT 5.9 (derivation); absent from all three past papers; KV bank rank 7.",
+      "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.9 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the law of conservation of linear momentum for a system of particles when the net external force is zero.",
+      "options": [],
+      "subparts": [
+        "State that a body is in mechanical equilibrium when the net external force and the net external torque on it are both zero."
+      ],
+      "figure_svg": "",
+      "rank": 3,
+      "point_basis": "Final score 100.00 (SETTER 101.00, N1 cluster +1.00). Won the Unit 6 Section B cell on NCERT 6.4 (derivation); absent from all three past papers; KV bank rank 19.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.4 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the work-energy theorem: the work done by the net force equals the change in kinetic energy, $W = K_f - K_i$.",
+      "options": [],
+      "subparts": [
+        "A body of mass $2\\ \\mathrm{kg}$ starts from rest on a table with coefficient of kinetic friction $0.1$. A $7\\ \\mathrm{N}$ applied force acts for $10\\ \\mathrm{s}$. Compute the work done by the applied force in $10\\ \\mathrm{s}$, the work done by friction in $10\\ \\mathrm{s}$, the work done by the net force, and the change in kinetic energy, and interpret the results.",
+        "State and prove the work-energy theorem for a variable force."
+      ],
+      "figure_svg": "",
+      "rank": 4,
+      "point_basis": "Final score 100.00 (SETTER 100.75, N1 cluster +1.25). Won the Unit 5 Section C cell on NCERT 5.6 (derivation); closest past-paper item Paper 3 Q27 (token similarity 0.36); KV bank rank 9.",
+      "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.6 | [3 Marks] | derivation | Closest past-paper item by token similarity: Paper 3 Q27 (0.36)"
+    },
+    {
+      "stem": "Which of the following statements about the acceleration due to gravity at the Earth's surface is correct?",
+      "options": [
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ and all bodies fall with the same acceleration in the absence of air resistance.",
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ and heavier bodies fall faster than lighter bodies even in the absence of air resistance.",
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ at the equator only, and bodies fall with the same acceleration only in air.",
+        "$g = 9.8\\ \\mathrm{m\\,s^{-2}}$ and the acceleration of a falling body depends on its mass."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 5,
+      "point_basis": "Final score 100.00 (SETTER 100.50, N1 cluster +1.50). Won the Unit 7 Section A cell on NCERT 7.5 (text_fact); absent from all three past papers; KV bank rank 4.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.5 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following statements about the conservation of momentum is correct?",
+      "options": [
+        "The total momentum of a system of interacting particles is conserved only when the collision is elastic.",
+        "The total momentum of an isolated system of interacting particles is conserved, whether the collision is elastic or inelastic; in elastic collisions the total kinetic energy is also conserved.",
+        "The total momentum of an isolated system increases in an inelastic collision and decreases in an elastic collision.",
+        "Momentum is conserved only when no external force acts and the colliding bodies stick together after impact."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 6,
+      "point_basis": "Final score 100.00 (SETTER 100.25, N1 cluster +1.25). Won the Unit 4 Section A cell on NCERT 4.7 (text_fact); absent from all three past papers; KV bank rank 19.",
+      "provenance": "NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.7 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following statements about the law of conservation of linear momentum is correct?",
+      "options": [
+        "The total momentum of an isolated system is conserved only when the collision is elastic.",
+        "The total momentum of an isolated system of particles is conserved, whether the collision is elastic or inelastic.",
+        "The total momentum of a system increases whenever the colliding bodies stick together after impact.",
+        "Momentum is conserved only when no external force acts and the bodies move with the same velocity after impact."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 7,
+      "point_basis": "Final score 100.00 (SETTER 100.00, N1 cluster +1.00). Won the Unit 6 Section A cell on NCERT 6.4 (text_fact); absent from all three past papers; KV bank rank 19.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.4 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "How does the acceleration due to gravity vary with height above the Earth's surface?",
+      "options": [
+        "It increases with height as the square of the distance from the centre.",
+        "It decreases with height as the inverse square of the distance from the centre.",
+        "It stays constant with height up to the top of the atmosphere.",
+        "It decreases with height linearly with the distance from the centre."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 8,
+      "point_basis": "Final score 100.00 (SETTER 100.00, N1 cluster +1.00). Won the Unit 7 Section A cell on NCERT 7.7 (text_fact); absent from all three past papers; KV bank rank 4.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.7 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "The elastic potential energy stored per unit volume of a stretched wire is:",
+      "options": [
+        "$\\mathrm{stress} \\times \\mathrm{strain}$",
+        "$\\frac{1}{2} \\times \\mathrm{stress} \\times \\mathrm{strain}^2$",
+        "$\\frac{1}{2} \\times \\mathrm{stress} \\times \\mathrm{strain}$",
+        "$2 \\times \\mathrm{stress} \\times \\mathrm{strain}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 9,
+      "point_basis": "Final score 99.50 (SETTER 99.50, N1 cluster +0.50). Won the Unit 8 Section A cell on NCERT 8.5.5 (text_fact); absent from all three past papers; KV bank rank 14.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.5.5 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Find the recoil speed of a gun of mass $100\\ \\mathrm{kg}$ when a shell of mass $0.020\\ \\mathrm{kg}$ is fired with a muzzle speed of $80\\ \\mathrm{m\\,s^{-1}}$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 10,
+      "point_basis": "Final score 99.25 (SETTER 99.25, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT 4.19 (exercise); absent from all three past papers; KV bank rank 46.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.19 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    }
+  ]
+}

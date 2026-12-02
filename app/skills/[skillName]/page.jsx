@@ -55,7 +55,9 @@ export default async function SkillPage({ params }) {
           <div className="detail-grid">
             <div style={{ display: "grid", gap: 20, minWidth: 0 }}>
               <div className="content-card">
-                <p className="eyebrow">{skill.category}</p>
+                <p className="eyebrow">
+                  {skill.category} · v{skill.version}
+                </p>
                 <h1 className="skill-title">{skill.displayName}</h1>
                 <p className="lede" style={{ marginTop: 20 }}>
                   {skill.description}

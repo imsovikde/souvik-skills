@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "skills": {
+    "agy-skill-installer": {
+      "version": "0.20.2",
+      "contentSha256": "135928fa7000695b29e3946b97860957f83af3297f01098f694a2c851296cd57",
+      "fileCount": 7,
+      "updatedAt": "2026-12-02"
+    },
+    "apex-bug-hunter": {
+      "version": "0.20.1",
+      "contentSha256": "89891099090a902cccec5db2a770d6973170af1376409ee874940426d22027cb",
+      "fileCount": 13,
+      "updatedAt": "2026-12-02"
+    },
+    "ars": {
+      "version": "0.20.1",
+      "contentSha256": "4d52ff9b77fa29e3ec7dfc615c0b7858a2193b9666cbfcec797f3643bf7534dd",
+      "fileCount": 14,
+      "updatedAt": "2026-12-02"
+    },
+    "brand-naming": {
+      "version": "0.20.1",
+      "contentSha256": "114c0bbb71f8109152934a25b9f7644d2f44cd6587979c4e5ae4c57e4640a283",
+      "fileCount": 5,
+      "updatedAt": "2026-12-02"
+    },
+    "browser-triage": {
+      "version": "0.20.1",
+      "contentSha256": "7ecd7ca0879f24465d18a3915308f5f9cb989aa1953e7acaf7f1e9c285432801",
+      "fileCount": 9,
+      "updatedAt": "2026-12-02"
+    },
+    "cbse-exam-predictor": {
+      "version": "0.1.0",
+      "contentSha256": "f9decd13990012d59e41a9d089cabe74bce822ed0737e0d568f84ade4b55c191",
+      "fileCount": 22,
+      "updatedAt": "2026-12-02"
+    },
+    "cic-second-appeal": {
+      "version": "0.20.1",
+      "contentSha256": "5cec0fa0f4ed9e695b5bc6765a995dc78c2d2ba629ace5d7d88f3676293fdcb2",
+      "fileCount": 10,
+      "updatedAt": "2026-12-02"
+    },
+    "claude-md-init": {
+      "version": "0.20.1",
+      "contentSha256": "b53686a41373c3413c1890cd5845ce690603eb3f4951a2c88012f5c7469ff7d5",
+      "fileCount": 7,
+      "updatedAt": "2026-12-02"
+    },
+    "delink-github": {
+      "version": "0.20.2",
+      "contentSha256": "2a317f5aabc71d9ed7882bd0fca74404c43ef87828539c08575fd2118047533a",
+      "fileCount": 5,
+      "updatedAt": "2026-12-02"
+    },
+    "exam-predictor": {
+      "version": "0.1.0",
+      "contentSha256": "a86d8e2d867707e99d99b335baaa8503057842595b594db4aecbaa1a52998f0c",
+      "fileCount": 21,
+      "updatedAt": "2026-12-02"
+    },
+    "financial-rti-filer": {
+      "version": "0.20.1",
+      "contentSha256": "df84196d662b8a9be4b5c192e07a4725778110d8c73f9a126ce59b5dc2547255",
+      "fileCount": 9,
+      "updatedAt": "2026-12-02"
+    },
+    "gemini-skill-packager": {
+      "version": "0.20.1",
+      "contentSha256": "de9745ab1e30f96c9d61a8d545a0699dea759f009159ad778a8354d807cc3d18",
+      "fileCount": 10,
+      "updatedAt": "2026-12-02"
+    },
+    "gh-ready": {
+      "version": "0.20.2",
+      "contentSha256": "f88440a850b15416a48a4a0d21059f335c7219ce265f497e2d87827369e76e0f",
+      "fileCount": 14,
+      "updatedAt": "2026-12-02"
+    },
+    "indian-legal-verification": {
+      "version": "0.20.1",
+      "contentSha256": "3535cfc9f70d4943ddb8e7c4525e48b39920f7b69c3de7c3eebb9b7eba0f904c",
+      "fileCount": 10,
+      "updatedAt": "2026-12-02"
+    },
+    "local-systematic-verification-ocr": {
+      "version": "0.20.2",
+      "contentSha256": "e8bc7e7a5b98373468f92d961d55002f4c7e15cd2798921c8d311908e358b02c",
+      "fileCount": 17,
+      "updatedAt": "2026-12-02"
+    },
+    "logocraft": {
+      "version": "0.20.1",
+      "contentSha256": "4a6960c28cd88bfbdb20c89e89a06765df3a56bcc904012bf40983d16199908e",
+      "fileCount": 15,
+      "updatedAt": "2026-12-02"
+    },
+    "magento-team-lead": {
+      "version": "0.20.1",
+      "contentSha256": "3770e570ee9d5718eeeb4efb43c00a1e56c33e402d5335e65e2d500c144e5380",
+      "fileCount": 4,
+      "updatedAt": "2026-12-02"
+    },
+    "merge-gate": {
+      "version": "0.20.2",
+      "contentSha256": "1c09a1565bfbcc6f376d4a871f8df80baf1afb0de35b0a129e1ec59d0ca8db13",
+      "fileCount": 9,
+      "updatedAt": "2026-12-02"
+    },
+    "motioncraft": {
+      "version": "0.20.1",
+      "contentSha256": "dab8a89ee9a322fe3c91a4bbc01b68eed6c23e3b6c256dc85c87940d658c6bee",
+      "fileCount": 10,
+      "updatedAt": "2026-12-02"
+    },
+    "pdf-vector-engine": {
+      "version": "0.20.1",
+      "contentSha256": "68f82e8300df79c62f6184027891fc6785a2e855db62294e456e7e5fa954110e",
+      "fileCount": 11,
+      "updatedAt": "2026-12-02"
+    },
+    "presscraft": {
+      "version": "0.20.2",
+      "contentSha256": "cbe9698a5a12870d163188eae0f2b144905387778a4f168dae51c92525abfb2e",
+      "fileCount": 30,
+      "updatedAt": "2026-12-02"
+    },
+    "readable-pdf": {
+      "version": "0.20.2",
+      "contentSha256": "8bf2f0a36dba858bdf4f2ae4b7951669958ef5651f127d96dd87bffc3746cd93",
+      "fileCount": 14,
+      "updatedAt": "2026-12-02"
+    },
+    "score2md": {
+      "version": "0.20.1",
+      "contentSha256": "78a867d51057ec08c79197648d2661bacc3e90ddf8bc0397452e510e611f2920",
+      "fileCount": 18,
+      "updatedAt": "2026-12-02"
+    },
+    "skill-ship": {
+      "version": "0.20.2",
+      "contentSha256": "403593e0b0dcd898e78a67edc5726a0d87472b97b1a56643c8c58a76ffec5976",
+      "fileCount": 6,
+      "updatedAt": "2026-12-02"
+    },
+    "universal-video-downloader": {
+      "version": "0.20.1",
+      "contentSha256": "fbe216b2a6354dacb42a83e5fb8a839123981742ee99c7869f97d69d480606ef",
+      "fileCount": 10,
+      "updatedAt": "2026-12-02"
+    },
+    "wpcraft": {
+      "version": "0.20.2",
+      "contentSha256": "64b655c585a90d7c3476625786f4df4aa854739d53670d15ad81161d8b3f0e40",
+      "fileCount": 12,
+      "updatedAt": "2026-12-02"
+    }
+  }
+}

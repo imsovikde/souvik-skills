@@ -17,7 +17,7 @@ WordPress Core (5.6+) supports Application Passwords, which allow API access wit
 2. Pass credentials using HTTP Basic Auth:
    ```bash
    # Base64 encoded user:app_password
-   AUTH_HEADER="Authorization: Basic $(echo -n 'imsovik:xxxx xxxx xxxx xxxx' | base64)"
+   AUTH_HEADER="Authorization: Basic $(echo -n '<WP_USERNAME>:xxxx xxxx xxxx xxxx' | base64)"
    ```
 
 ---
@@ -30,11 +30,11 @@ Template parts are reusable structural components stored in the database or file
 ```bash
 # List all template parts for active theme
 curl -s -H "$AUTH_HEADER" \
-  "https://imsovikde.me/wp-json/wp/v2/template-parts?theme=frost"
+  "https://example.com/wp-json/wp/v2/template-parts?theme=frost"
 
 # Get specific template part (e.g., frost//header)
 curl -s -H "$AUTH_HEADER" \
-  "https://imsovikde.me/wp-json/wp/v2/template-parts/frost//header"
+  "https://example.com/wp-json/wp/v2/template-parts/frost//header"
 ```
 
 ### Updating or Creating a Template Part
@@ -47,7 +47,7 @@ curl -s -X POST -H "$AUTH_HEADER" -H "Content-Type: application/json" \
     "title": "Header (WPCraft Liquid Nav)",
     "content": "<!-- wp:html -->\n<div class=\"wpcraft-nav-wrapper\">...</div>\n<!-- /wp:html -->"
   }' \
-  "https://imsovikde.me/wp-json/wp/v2/template-parts/frost//header"
+  "https://example.com/wp-json/wp/v2/template-parts/frost//header"
 ```
 
 ---
@@ -60,7 +60,7 @@ Templates govern full page layouts (`templates/home.html`, `templates/index.html
 ```bash
 # Inspect the active home template
 curl -s -H "$AUTH_HEADER" \
-  "https://imsovikde.me/wp-json/wp/v2/templates/frost//home"
+  "https://example.com/wp-json/wp/v2/templates/frost//home"
 ```
 
 ### Updating or Creating a Block Template
@@ -73,7 +73,7 @@ curl -s -X POST -H "$AUTH_HEADER" -H "Content-Type: application/json" \
     "title": "Home",
     "content": "<!-- wp:template-part {\"slug\":\"header\",\"theme\":\"frost\"} /-->\n<!-- wp:group {\"layout\":{\"type\":\"constrained\"}} -->\n<main class=\"wp-block-group\">...</main>\n<!-- /wp:group -->\n<!-- wp:template-part {\"slug\":\"footer\",\"theme\":\"frost\"} /-->"
   }' \
-  "https://imsovikde.me/wp-json/wp/v2/templates/frost//home"
+  "https://example.com/wp-json/wp/v2/templates/frost//home"
 ```
 
 ---
@@ -86,7 +86,7 @@ WordPress manages user-defined styles and design tokens (from `theme.json`) in t
 ```bash
 # Locate active user style customization ID
 curl -s -H "$AUTH_HEADER" \
-  "https://imsovikde.me/wp-json/wp/v2/global-styles"
+  "https://example.com/wp-json/wp/v2/global-styles"
 ```
 
 ### Mutating Global Styles
@@ -110,7 +110,7 @@ curl -s -X POST -H "$AUTH_HEADER" -H "Content-Type: application/json" \
       "color": { "background": "#fbfbfb", "text": "#111111" }
     }
   }' \
-  "https://imsovikde.me/wp-json/wp/v2/global-styles/<id>"
+  "https://example.com/wp-json/wp/v2/global-styles/<id>"
 ```
 
 ---
@@ -136,7 +136,7 @@ To transform a specific section (e.g. only the hero, only the footer, or only a 
 
 1. **Fetch Existing Template Content**:
    ```bash
-   TEMPLATE_JSON=$(curl -s -H "$AUTH_HEADER" "https://imsovikde.me/wp-json/wp/v2/templates/{theme}//home")
+   TEMPLATE_JSON=$(curl -s -H "$AUTH_HEADER" "https://example.com/wp-json/wp/v2/templates/{theme}//home")
    CONTENT=$(echo "$TEMPLATE_JSON" | jq -r '.content.raw')
    ```
 2. **Surgically Replace Target Block**:
@@ -145,7 +145,7 @@ To transform a specific section (e.g. only the hero, only the footer, or only a 
    ```bash
    curl -s -X POST -H "$AUTH_HEADER" -H "Content-Type: application/json" \
      -d "{\"content\": $(echo "$NEW_CONTENT" | jq -sR .)}" \
-     "https://imsovikde.me/wp-json/wp/v2/templates/{theme}//home"
+     "https://example.com/wp-json/wp/v2/templates/{theme}//home"
    ```
 
 ---
@@ -159,20 +159,20 @@ When reverting customized templates or template parts back to the theme's origin
    ```bash
    # Revert Home & Index templates
    curl -s -X DELETE -H "$AUTH_HEADER" \
-     "https://imsovikde.me/wp-json/wp/v2/templates/frost//home?force=true"
+     "https://example.com/wp-json/wp/v2/templates/frost//home?force=true"
 
    curl -s -X DELETE -H "$AUTH_HEADER" \
-     "https://imsovikde.me/wp-json/wp/v2/templates/frost//index?force=true"
+     "https://example.com/wp-json/wp/v2/templates/frost//index?force=true"
    ```
 
 2. **Delete Custom Template Part Overrides**:
    ```bash
    # Revert Header & Footer template parts
    curl -s -X DELETE -H "$AUTH_HEADER" \
-     "https://imsovikde.me/wp-json/wp/v2/template-parts/frost//header?force=true"
+     "https://example.com/wp-json/wp/v2/template-parts/frost//header?force=true"
 
    curl -s -X DELETE -H "$AUTH_HEADER" \
-     "https://imsovikde.me/wp-json/wp/v2/template-parts/frost//footer?force=true"
+     "https://example.com/wp-json/wp/v2/template-parts/frost//footer?force=true"
    ```
 
 3. **Reset User Global Styles**:
@@ -180,7 +180,7 @@ When reverting customized templates or template parts back to the theme's origin
    ```bash
    curl -s -X POST -H "$AUTH_HEADER" -H "Content-Type: application/json" \
      -d '{"settings": {}, "styles": {}}' \
-     "https://imsovikde.me/wp-json/wp/v2/global-styles/<id>"
+     "https://example.com/wp-json/wp/v2/global-styles/<id>"
    ```
 
 4. **Verify Clean Theme Fallback**:
@@ -200,11 +200,11 @@ Deployments to production environments with aggressive caching (e.g. LiteSpeed C
    ```
 2. **Via HTTP Purge Header**:
    ```bash
-   curl -s -X PURGE "https://imsovikde.me/*"
+   curl -s -X PURGE "https://example.com/*"
    ```
 3. **Verification**:
    Inspect response headers:
    ```bash
-   curl -I "https://imsovikde.me/" | grep -E "x-litespeed-cache|cf-cache-status"
+   curl -I "https://example.com/" | grep -E "x-litespeed-cache|cf-cache-status"
    ```
    Ensure `x-litespeed-cache: miss` on immediate subsequent query, confirming cache invalidation.

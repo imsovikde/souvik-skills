@@ -23,6 +23,8 @@ class DelinkScriptTests(unittest.TestCase):
         env = os.environ.copy()
         env.update(
             {
+                "GIT_CONFIG_NOSYSTEM": "1",
+                "GIT_CONFIG_GLOBAL": os.devnull,
                 "GIT_AUTHOR_NAME": "Souvik Dey",
                 "GIT_AUTHOR_EMAIL": "imsovikde@gmail.com",
                 "GIT_COMMITTER_NAME": "Souvik Dey",

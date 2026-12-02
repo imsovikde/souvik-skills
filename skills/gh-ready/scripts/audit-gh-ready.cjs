@@ -86,8 +86,8 @@ function detectPrivateTraceHints(files) {
     /npm_[A-Za-z0-9]{20,}/,
     /gh[pousr]_[A-Za-z0-9_]{20,}/,
     /AKIA[0-9A-Z]{16}/,
-    /-----BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----/,
-    /C:\\Users\\/i,
+    /-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----[\r\n]+[A-Za-z0-9+/=]{16,}/,
+    /C:\\Users\\(?!(?:<|example|user\\b))[A-Za-z0-9._-]+/i,
     /\/Users\/[^/\s]+\/(Desktop|Downloads|Projects)\//i
   ];
 

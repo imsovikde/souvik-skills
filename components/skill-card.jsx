@@ -37,7 +37,10 @@ export function SkillCard({ skill, index = 0 }) {
       <div className="skill-card-body">
         <div className="card-meta">
           <span className="badge">{skill.category}</span>
-          {skill.hasResources ? <span className="badge">resources</span> : null}
+          <div className="card-badges">
+            <span className="badge badge-version">v{skill.version}</span>
+            {skill.hasResources ? <span className="badge">resources</span> : null}
+          </div>
         </div>
         <h3>{skill.displayName}</h3>
         <p className="description">{skill.description}</p>

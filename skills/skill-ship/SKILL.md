@@ -47,8 +47,8 @@ Follow `references/skill-ship.md` for the exact file list. In summary:
 
 1. Confirm GitHub auth is usable, and that the working tree is the real repository (clone it first if running from another project).
 2. Place the skill at `skills/<skill-name>/` with `SKILL.md`, `agents/openai.yaml`, `.claude-plugin/plugin.json`, and only the resources it needs.
-3. Update every surface together: `.claude-plugin/marketplace.json`, `codex-plugin.json`, `README.md`, and `package.json` when a test script is added.
-4. Set the new entry's `version` to the current `package.json` version. Release-please owns version bumps; never hand-bump.
+3. Update every surface together by running `npm run skills:sync` (`skills/<name>/.claude-plugin/plugin.json`, `skills/<name>/CHANGELOG.md`, `skill-versions.lock.json`, `.claude-plugin/marketplace.json`, `codex-plugin.json`), updating `README.md`, and updating `package.json` only when a test script is added.
+4. Set a new skill's initial `version` to `"0.1.0"` (or let `npm run skills:sync` initialize it); existing skills bump independently only when their own folder hash changes, without coupling unrelated skills.
 5. Run `npm run validate:skills`, `npm test`, and `npm run build`. All must pass.
 6. Commit on a feature branch with `Souvik Dey <imsovikde@gmail.com>`, a Conventional Commit subject starting `feat:`, and **no** `Co-Authored-By` or assistant-identity trailers.
 7. Push, open a pull request, and merge it through the GitHub API or web UI so GitHub signs the squash commit and it lands **Verified**. A direct unsigned push to `main` is not an acceptable substitute.

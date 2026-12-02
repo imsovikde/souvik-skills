@@ -13,7 +13,7 @@ permissions:
 jobs:
   publish-npm:
     name: Publish to npm
-    if: github.repository == 'imsovikde/souvik-skills' && github.event.release.prerelease == false
+    if: github.repository == 'imsovikde/souvik-skills' && github.event.release.prerelease == false && startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     env:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -25,7 +25,7 @@ jobs:
           ref: ${{ github.event.release.tag_name }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -57,7 +57,7 @@ jobs:
 
   publish-github-packages:
     name: Publish to GitHub Packages
-    if: github.repository == 'imsovikde/souvik-skills' && github.event.release.prerelease == false
+    if: github.repository == 'imsovikde/souvik-skills' && github.event.release.prerelease == false && startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
 
     steps:
@@ -67,7 +67,7 @@ jobs:
           ref: ${{ github.event.release.tag_name }}
 
       - name: Set up Node.js for GitHub Packages
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm

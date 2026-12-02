@@ -26,7 +26,7 @@ skills/<skill-name>/
 
 `agents/openai.yaml` must define `interface.display_name`, `interface.short_description`, and `interface.default_prompt`, and the default prompt must mention the skill as `$<skill-name>`.
 
-`.claude-plugin/plugin.json` must set `name` equal to the folder name, `version` equal to the current `package.json` version, and `description` **byte-identical** to that skill's `description` in `.claude-plugin/marketplace.json`. `npm run validate:skills` fails on any drift.
+`.claude-plugin/plugin.json` must set `name` equal to the folder name, `version` as an independent SemVer matching `skill-versions.lock.json`, `.claude-plugin/marketplace.json`, and `codex-plugin.json`, and `description` **byte-identical** to that skill's `description` in `.claude-plugin/marketplace.json`. `npm run validate:skills` fails on any drift or personal data leak.
 
 ### Why the per-skill plugin.json matters
 
@@ -36,20 +36,18 @@ Equally: **never** point a marketplace entry at the repository root (`"source": 
 
 ## Files To Update When Adding A Skill
 
-All of these change together, in the same commit:
+Run `npm run skills:sync` after writing `skills/<name>/` so manifests stay synchronized cleanly:
 
 | File | Change |
 | --- | --- |
-| `skills/<name>/**` | the skill itself, including `.claude-plugin/plugin.json` |
-| `.claude-plugin/marketplace.json` | new entry: `name`, `source: "./skills/<name>"`, `description`, `version`, `author`, `homepage`, `repository`, `license`, `category`, `tags` |
-| `codex-plugin.json` | new entry: `name`, `path`, `manifest`, `agent` |
+| `skills/<name>/**` | the skill itself, including `.claude-plugin/plugin.json` (`0.1.0` default) and `CHANGELOG.md` |
+| `skill-versions.lock.json` | deterministic SHA-256 content digest and independent version record |
+| `.claude-plugin/marketplace.json` | plugin entry (`source: "./skills/<name>"`, `version` synced per skill) |
+| `codex-plugin.json` | skill entry (`name`, `version`, `path`, `manifest`, `agent`) |
 | `README.md` | catalog table row, the three cross-agent install commands, the Codex package install line, the Claude Code marketplace install line, and an example `$<name>` prompt |
 | `package.json` | only when the skill adds a test script; add it to `scripts` and to the `test` chain |
-| `release-please-config.json` | **two** new `extra-files` entries: `$.plugins[<next-index>].version` in `.claude-plugin/marketplace.json`, and `$.version` in `skills/<name>/.claude-plugin/plugin.json` |
 
-Missing the `release-please-config.json` step is silent until release time: release-please bumps `package.json` but leaves that skill's manifests on the old version, and `npm run validate:skills` then fails on `main` and blocks the npm publish. Add both entries in the same commit as the skill.
-
-Marketplace `source` must be `./skills/<name>` — its own folder, never shared with another entry. Set the entry `version` to the current `package.json` version; release-please owns bumps.
+Do not couple individual skills inside `release-please-config.json`. Only root metadata (`marketplace.json` `$.metadata.version` and `codex-plugin.json` `$.version`) tracks the root `@imsovikde/skills` package version; per-skill changes trigger independent `<skill-name>/v<version>` tags and releases via `.github/workflows/skill-version-sync.yml`.
 
 `package.json` `files` globs already cover `skills/*/SKILL.md`, `skills/*/.claude-plugin/plugin.json`, `skills/*/agents/openai.yaml`, and the optional resource directories, so a new skill ships in the npm tarball without editing `files`.
 

@@ -1,0 +1,138 @@
+{
+  "batch": 5,
+  "ranks": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "questions": [
+    {
+      "stem": "Derive the acceleration due to gravity at the Earth's surface as $g = \\frac{GM}{R^2}$ and show that $g$ does not depend on the mass of the falling body.",
+      "options": [],
+      "subparts": [
+        "Derive the acceleration due to gravity above the surface as $g(h) = g\\left(\\frac{R}{R+h}\\right)^2$, approximately $g\\left(1 - \\frac{2h}{R}\\right)$ for small $h$.",
+        "State that the escape speed from the Earth's surface is $11.2\\ \\mathrm{km\\,s^{-1}}$ and is independent of the mass of the escaping body."
+      ],
+      "figure_svg": "",
+      "rank": 41,
+      "point_basis": "Final score 95.50 (SETTER 95.50, N1 cluster +1.50). Won the Unit 7 Section C cell on NCERT 7.5 (derivation); absent from all three past papers; KV bank rank 4.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.5 | [3 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the magnitude and direction of the vector product of two vectors, $|\\mathbf{a} \\times \\mathbf{b}| = ab\\sin\\theta$, and show that it is perpendicular to the plane of $\\mathbf{a}$ and $\\mathbf{b}$.",
+      "options": [],
+      "subparts": [
+        "Interpret Fig. 6.16, the vector product of two vectors with magnitude $ab\\sin\\theta$ and direction given by the right-hand rule.",
+        "State that torque is the rotational analogue of force, $\\boldsymbol{\\tau} = \\mathbf{r} \\times \\mathbf{F}$, with magnitude $\\tau = rF\\sin\\theta$."
+      ],
+      "figure_svg": "",
+      "rank": 42,
+      "point_basis": "Final score 94.75 (SETTER 94.75, N1 cluster +1.25). Won the Unit 6 Section E cell on NCERT 6.5 (derivation); closest past-paper item Paper 1 Q14 (token similarity 0.25); KV bank rank 129.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.5 | [5 Marks] | derivation | Closest past-paper item by token similarity: Paper 1 Q14 (0.25)"
+    },
+    {
+      "stem": "Derive the time of maximum height $t_m = \\frac{v_0 \\sin\\theta_0}{g}$ and the time of flight $T_f = \\frac{2v_0 \\sin\\theta_0}{g}$ for a projectile, and show that $T_f = 2t_m$.",
+      "options": [],
+      "subparts": [
+        "Derive the maximum height of a projectile $h_m = \\frac{(v_0 \\sin\\theta_0)^2}{2g}$.",
+        "State that at the point of maximum height of a projectile $v_y = 0$, so the direction of velocity is horizontal there."
+      ],
+      "figure_svg": "",
+      "rank": 43,
+      "point_basis": "Final score 94.50 (SETTER 94.50, N1 cluster +2.00). Won the Unit 3 Section E cell on NCERT 3.9 (derivation); closest past-paper item Paper 2 Q31 (token similarity 0.28); not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.9 | [5 Marks] | derivation | Closest past-paper item by token similarity: Paper 2 Q31 (0.28)"
+    },
+    {
+      "stem": "Derive that the rate of change of total angular momentum equals the total external torque, $\\frac{d\\mathbf{L}}{dt} = \\boldsymbol{\\tau}_{ext}$.",
+      "options": [],
+      "subparts": [
+        "Derive the conservation of angular momentum: when the net external torque is zero, the total angular momentum $L = I\\omega$ remains constant.",
+        "State that the work done by a torque in rotating a body equals the change in its rotational kinetic energy."
+      ],
+      "figure_svg": "",
+      "rank": 44,
+      "point_basis": "Final score 94.25 (SETTER 94.25, N1 cluster +1.25). Won the Unit 6 Section E cell on NCERT 6.7 (derivation); absent from all three past papers; KV bank rank 40.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.7 | [5 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the kinematic equations $v = v_0 + at$, $x = v_0 t + \\frac{1}{2} a t^2$ and $v^2 = v_0^2 + 2ax$ for uniformly accelerated motion from the area under the $v$-$t$ graph.",
+      "options": [],
+      "subparts": [
+        "Use the area under the $v$-$t$ curve for uniformly accelerated motion, triangle $ABC$ plus rectangle $OACD$, to obtain the displacement.",
+        "Write the general kinematic equations when the position at $t = 0$ is $x_0$: $v = v_0 + at$, $x = x_0 + v_0 t + \\frac{1}{2} a t^2$, $v^2 = v_0^2 + 2a(x - x_0)$."
+      ],
+      "figure_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 260' width='560' height='260' fill='none' stroke='#111827' stroke-width='1.5' font-family='sans-serif' font-size='13'><defs><marker id='arrow-r45' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#111827' stroke='none'/></marker></defs><line x1='70' y1='230' x2='70' y2='15' marker-end='url(#arrow-r45)'/><line x1='70' y1='230' x2='530' y2='230' marker-end='url(#arrow-r45)'/><text x='78' y='30' stroke='none' fill='#111827'>v</text><text x='500' y='222' stroke='none' fill='#111827'>t</text><line x1='170' y1='180' x2='420' y2='80' stroke='#111827' stroke-width='2'/><line x1='170' y1='180' x2='170' y2='230' stroke='#9ca3af' stroke-dasharray='3 4'/><line x1='420' y1='80' x2='420' y2='230' stroke='#9ca3af' stroke-dasharray='3 4'/><line x1='170' y1='180' x2='420' y2='180' stroke='#9ca3af' stroke-dasharray='3 4'/><text x='150' y='172' stroke='none' fill='#111827'>A (u)</text><text x='428' y='72' stroke='none' fill='#111827'>B (v)</text><text x='428' y='172' stroke='none' fill='#111827'>C</text><text x='412' y='248' stroke='none' fill='#111827'>D (t)</text><text x='60' y='248' stroke='none' fill='#111827'>O</text><text x='240' y='210' stroke='none' fill='#6b7280'>rectangle OACD + triangle ABC</text></svg>",
+      "rank": 45,
+      "point_basis": "Final score 94.00 (SETTER 94.00, N1 cluster +2.00). Won the Unit 2 Section E cell on NCERT 2.4 (derivation); absent from all three past papers; KV bank rank 84.",
+      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.4 | [5 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive the horizontal range of a projectile $R = \\frac{v_0^2 \\sin 2\\theta_0}{g}$ and show it is maximum when $\\theta_0 = 45^\\circ$, with maximum range $R_m = \\frac{v_0^2}{g}$.",
+      "options": [],
+      "subparts": [
+        "A projectile is launched with an initial velocity $\\mathbf{u} = (6\\hat{i} + 8\\hat{j})\\ \\mathrm{m\\,s^{-1}}$. If the acceleration due to gravity is $g = 10\\ \\mathrm{m\\,s^{-2}}$, find the horizontal range of the projectile.",
+        "State from the parabolic path of a projectile that the horizontal component of velocity is constant and the vertical component changes, with $v_y = 0$ at maximum height."
+      ],
+      "figure_svg": "",
+      "rank": 46,
+      "point_basis": "Final score 94.00 (SETTER 94.00, N1 cluster +2.00). Won the Unit 3 Section C cell on NCERT 3.9 (derivation); absent from all three past papers; KV bank rank 80.",
+      "provenance": "NCERT Class 11 Physics, Chapter 3 Motion in a Plane, 3.9 | [3 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Find the work done by the constant force $\\mathbf{F} = -\\hat{i} + 2\\hat{j} + 3\\hat{k}\\ \\mathrm{N}$ in moving a body $4\\ \\mathrm{m}$ along the $z$-axis.",
+      "options": [],
+      "subparts": [
+        "Derive kinetic energy $K = \\frac{1}{2}mv^2$ from the work done by a force accelerating a body from rest.",
+        "Find the work done by the net force on a $0.5\\ \\mathrm{kg}$ body travelling with velocity $v = ax^{3/2}$, where $a = 5\\ \\mathrm{m^{-1/2}\\,s^{-1}}$, during displacement from $x = 0$ to $x = 2\\ \\mathrm{m}$.",
+        "Derive that the work done by a conservative force equals the negative change in potential energy, and that the potential energy of a body at height $h$ is $mgh$."
+      ],
+      "figure_svg": "",
+      "rank": 47,
+      "point_basis": "Final score 93.25 (SETTER 93.25, N1 cluster +1.75). Won the Unit 5 Section D cell on NCERT 5.11 (exercise); closest past-paper item Paper 1 Q11 (token similarity 0.25); KV bank rank 52.",
+      "provenance": "NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.11 | [4 Marks] | numerical | Closest past-paper item by token similarity: Paper 1 Q11 (0.25)"
+    },
+    {
+      "stem": "Find the ratio of Young's modulus of steel to that of copper when a steel wire $4.7\\ \\mathrm{m}$ long with cross-section $3.0 \\times 10^{-5}\\ \\mathrm{m^2}$ stretches by the same amount as a copper wire $3.5\\ \\mathrm{m}$ long with cross-section $4.0 \\times 10^{-5}\\ \\mathrm{m^2}$ under the same load.",
+      "options": [],
+      "subparts": [
+        "Calculate the stress, the elongation and the strain on a structural steel rod of radius $10\\ \\mathrm{mm}$ and length $1.0\\ \\mathrm{m}$ when a $100\\ \\mathrm{kN}$ force stretches it, given Young's modulus $2.0 \\times 10^{11}$ $\\mathrm{N\\,m^{-2}}$.",
+        "Obtain the load applied when a copper wire of length $2.2\\ \\mathrm{m}$ and a steel wire of length $1.6\\ \\mathrm{m}$, both of diameter $3.0\\ \\mathrm{mm}$, connected end to end, stretch by a net $0.70\\ \\mathrm{mm}$."
+      ],
+      "figure_svg": "",
+      "rank": 48,
+      "point_basis": "Final score 93.25 (SETTER 93.25, N1 cluster +1.25). Won the Unit 8 Section C cell on NCERT 8.1 (exercise); absent from all three past papers; KV bank rank 99.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.1 | [3 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive Young's modulus as $Y = \\frac{(F/A)}{(\\Delta L / L)} = \\frac{FL}{A\\Delta L}$ from the definitions of longitudinal stress and strain.",
+      "options": [],
+      "subparts": [
+        "Derive the shear modulus as $G = \\frac{(F/A)}{(\\Delta x / L)}$ from the definitions of shearing stress and shearing strain.",
+        "Find Young's modulus and the approximate yield strength of a material from the strain-stress curve in Fig. 8.9."
+      ],
+      "figure_svg": "",
+      "rank": 49,
+      "point_basis": "Final score 92.50 (SETTER 92.50, N1 cluster +0.50). Won the Unit 8 Section C cell on NCERT 8.5.1 (derivation); absent from all three past papers; KV bank rank 93.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.5.1 | [3 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Show that the area under the $v$-$t$ curve between two times equals the displacement, proved for constant velocity $u$ over time $T$ as area $u \\times T = uT$.",
+      "options": [],
+      "subparts": [
+        "Use the figure to state that the area under a $v$-$t$ curve equals the displacement of the object over a given time interval.",
+        "The displacement of a particle is $x = t^3 - 12t + 5$. At what time is the velocity zero?"
+      ],
+      "figure_svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 260' width='440' height='204' fill='none' stroke='#111827' stroke-width='1.5' font-family='sans-serif' font-size='13'><defs><marker id='arrow-r50' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#111827' stroke='none'/></marker></defs><line x1='70' y1='230' x2='70' y2='15' marker-end='url(#arrow-r50)'/><line x1='70' y1='230' x2='530' y2='230' marker-end='url(#arrow-r50)'/><text x='78' y='30' stroke='none' fill='#111827'>v</text><text x='500' y='222' stroke='none' fill='#111827'>t</text><rect x='70' y='110' width='350' height='120' fill='#e6f2f5' stroke='#111827' stroke-width='1.5'/><text x='230' y='175' stroke='none' fill='#111827'>area = u x T</text><text x='60' y='105' stroke='none' fill='#111827'>u</text><text x='412' y='248' stroke='none' fill='#111827'>T</text><text x='60' y='248' stroke='none' fill='#111827'>O</text></svg>",
+      "rank": 50,
+      "point_basis": "Final score 90.00 (SETTER 90.00, N1 cluster +2.00). Won the Unit 2 Section E cell on NCERT 2.3 / 2.4 (derivation); absent from all three past papers; KV bank rank 197.",
+      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.3 / 2.4 | [5 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    }
+  ]
+}

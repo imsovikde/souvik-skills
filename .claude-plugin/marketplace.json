@@ -13,7 +13,7 @@
       "name": "agy-skill-installer",
       "source": "./skills/agy-skill-installer",
       "description": "Install any agent skill into Anti-Gravity IDE with 100% fidelity, automated YAML frontmatter validation, dual-root provisioning, security scanning, and slash command integration.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -76,7 +76,7 @@
       "name": "delink-github",
       "source": "./skills/delink-github",
       "description": "Safely isolate copied repositories by removing Git history, GitHub workflow metadata, inherited license metadata, stale names, outside links, and author contacts before starting clean local history.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -96,7 +96,7 @@
       "name": "gh-ready",
       "source": "./skills/gh-ready",
       "description": "Make repositories SEO-friendly, package-ready, release-ready, badge-ready, secure, and professional for GitHub publication.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -175,7 +175,7 @@
       "name": "skill-ship",
       "source": "./skills/skill-ship",
       "description": "Audit, scaffold, adopt, and publish agent skills to the Souvik Skills marketplace with verified owner-only commits, telemetry stripping for third-party skills, and the full npm release chain.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -195,7 +195,7 @@
       "name": "presscraft",
       "source": "./skills/presscraft",
       "description": "Transform Markdown, HTML, and code into pristine publication-grade PDFs with cognitive readability ergonomics, macOS code windows, zero shrinkage, and verbatim fidelity.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -265,7 +265,7 @@
       "name": "wpcraft",
       "source": "./skills/wpcraft",
       "description": "Flawlessly transform any WordPress site into an agency-grade, motion-engineered web experience using Full Site Editing (FSE) block themes (like Frost) while preserving 100% visual CMS editability in the WordPress Site Editor. Use when asked to deeply customize WordPress without bloat, build or clone artistic websites (like shwn.design) into WordPress, implement WebGL/Canvas physics, SVG gooey morphing navigations, custom theme.json design tokens, dynamic typography switchers, squircle Bento grids, and Web Audio synthesis via WP-CLI and the WordPress REST API.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -315,7 +315,7 @@
       "name": "merge-gate",
       "source": "./skills/merge-gate",
       "description": "Pre-flight production merge gatekeeper for pull requests and branches. Performs full-project context comparison against main, whole-diff AST blast-radius auditing, frontend UI and taste checks, backend security and protocol parity, tri-state merge verdicts, and automated humanized PR review comments.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -339,7 +339,7 @@
       "name": "local-systematic-verification-ocr",
       "source": "./skills/local-systematic-verification-ocr",
       "description": "Transcribe and convert any non-OCR PDF, scanned PDF, image-only PDF, document image, photo of a document, handwritten note, or maths worksheet into Markdown or LaTeX with 100% verified-or-flagged coverage. Enforces a 12-level systematic verification stack with multi-engine deterministic cross-checks (PaddleOCR PP-OCRv5, RapidOCR, Tesseract PSM 6+11), symbol-by-symbol formula verification, cross-footing tables, and visual crop audits. Use when the user asks to OCR, transcribe, digitise, convert a scanned PDF, or run PDF to Markdown conversion where precision and mathematical accuracy override speed.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -459,7 +459,7 @@
       "name": "readable-pdf",
       "source": "./skills/readable-pdf",
       "description": "Turn any Markdown document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of the important things such as equations, definitions, key results and cautions. Use whenever generating a PDF that a reader must understand fast, including explainers, question papers, legal guides, cheat sheets and briefs.",
-      "version": "0.20.1",
+      "version": "0.20.2",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"
@@ -543,6 +543,51 @@
         "rule-8",
         "section-18",
         "indian-law"
+      ]
+    },
+    {
+      "name": "cbse-exam-predictor",
+      "source": "./skills/cbse-exam-predictor",
+      "description": "Predict ranked CBSE Class 11 and 12 exam questions from previous year papers, NCERT textbooks, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF.",
+      "version": "0.1.0",
+      "author": {
+        "email": "imsovikde@gmail.com",
+        "name": "Souvik Dey"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/cbse-exam-predictor",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Exam Preparation",
+      "tags": [
+        "cbse",
+        "ncert",
+        "exam-prediction",
+        "question-paper",
+        "previous-year-papers",
+        "setter",
+        "pdf"
+      ]
+    },
+    {
+      "name": "exam-predictor",
+      "source": "./skills/exam-predictor",
+      "description": "Predict ranked exam questions from previous year papers, the textbook, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF.",
+      "version": "0.1.0",
+      "author": {
+        "email": "imsovikde@gmail.com",
+        "name": "Souvik Dey"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/exam-predictor",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Exam Preparation",
+      "tags": [
+        "exam-prediction",
+        "question-paper",
+        "previous-year-papers",
+        "setter",
+        "ranking",
+        "pdf"
       ]
     }
   ]

@@ -1,0 +1,147 @@
+{
+  "batch": 4,
+  "ranks": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "questions": [
+    {
+      "stem": "If $A = \\begin{bmatrix} 1 & -2 & 0 \\\\ 2 & -1 & -1 \\\\ 0 & -2 & 1 \\end{bmatrix}$, find $A^{-1}$ and use it to solve the following system of equations: $x - 2y = 10$, $2x - y - z = 8$, $-2y + z = 7$.",
+      "options": [],
+      "subparts": [
+        "If $\\begin{bmatrix} x + y & 2 \\\\ 5 & xy \\end{bmatrix} = \\begin{bmatrix} 6 & 2 \\\\ 5 & 8 \\end{bmatrix}$, find the value of $\\left(\\frac{24}{x} + \\frac{24}{y}\\right)$.",
+        "If $A = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$ and $(3I + 4A)(3I - 4A) = x^2 I$, find the value(s) of $x$."
+      ],
+      "figure_svg": "",
+      "rank": 31,
+      "point_basis": "Final score 67.75 (SETTER 67.75, N1 cluster +0.25). Won the Chapter 3 Section D cell on NCERT ch3_invertible (Board 2024 Q32) (past_paper); closest past-paper item Board 2024 Q32 (token similarity 0.83).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 3 Matrices, ch3_invertible (Board 2024 Q32) | [5 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q32 (0.83)"
+    },
+    {
+      "stem": "Evaluate: $\\int_{0}^{1} \\frac{\\log(1 + x)}{1 + x^2} \\, dx$.",
+      "options": [],
+      "subparts": [
+        "Evaluate: $\\int_{0}^{\\pi/2} [\\log(\\sin x) - \\log(2 \\cos x)] \\, dx$.",
+        "Find: $\\int x\\sqrt{1 + 2x} \\, dx$."
+      ],
+      "figure_svg": "",
+      "rank": 32,
+      "point_basis": "Final score 67.75 (SETTER 67.75, N1 cluster +0.25). Won the Chapter 7 Section D cell on NCERT ch7_definite (SQP 2025-26 Q33A) (past_paper); closest past-paper item Board 2023 Q26 (token similarity 0.40).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 7 Integrals, ch7_definite (SQP 2025-26 Q33A) | [5 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q26 (0.40)"
+    },
+    {
+      "stem": "A bird flies through a distance in a straight line given by the vector $\\hat{i} + 2\\hat{j} + \\hat{k}$. A man standing beside a straight metro rail track given by $\\vec{r} = (3 + \\lambda)\\hat{i} + (2\\lambda - 1)\\hat{j} + 3\\lambda\\hat{k}$ is observing the bird. Find the projected length of its flight on the metro track.",
+      "options": [],
+      "subparts": [
+        "Find the vector with terminal point $A(2, -3, 5)$ and initial point $B(3, -4, 7)$."
+      ],
+      "figure_svg": "",
+      "rank": 33,
+      "point_basis": "Final score 66.25 (SETTER 66.25, N1 cluster +0.25). Won the Chapter 10 Section B cell on NCERT ch10_dot (SQP 2025-26 Q13) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_dot (SQP 2025-26 Q13) | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "If $\\vec{a} = 3\\hat{i} + 2\\hat{j} + 4\\hat{k}$, $\\vec{b} = \\hat{i} + \\hat{j} - 3\\hat{k}$ and $\\vec{c} = 6\\hat{i} - \\hat{j} + 2\\hat{k}$ are three given vectors, find the vector $(2\\vec{a} \\cdot \\hat{i})\\hat{i} - (\\vec{b} \\cdot \\hat{j})\\hat{j} + (\\vec{c} \\cdot \\hat{k})\\hat{k}$.",
+      "options": [],
+      "subparts": [
+        "Find all the vectors of magnitude $3\\sqrt{3}$ which are collinear to vector $\\hat{i} + \\hat{j} + \\hat{k}$."
+      ],
+      "figure_svg": "",
+      "rank": 34,
+      "point_basis": "Final score 66.25 (SETTER 66.25, N1 cluster +0.25). Won the Chapter 10 Section B cell on NCERT ch10_dot (SQP 2025-26 Q15) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 10 Vector Algebra, ch10_dot (SQP 2025-26 Q15) | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "The value of $\\int \\frac{1}{\\sqrt{x}(\\sqrt{x} + 1)(\\sqrt{x} + 2)} \\, dx$ is:",
+      "options": [
+        "$2\\log\\left|\\frac{\\sqrt{x} + 1}{\\sqrt{x} + 2}\\right| + C$",
+        "$\\log\\left|\\frac{\\sqrt{x} + 1}{\\sqrt{x} + 2}\\right| + C$",
+        "$2\\log\\left|\\frac{\\sqrt{x} + 2}{\\sqrt{x} + 1}\\right| + C$",
+        "$\\frac{1}{2}\\log\\left|\\frac{\\sqrt{x} + 1}{\\sqrt{x} + 2}\\right| + C$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 35,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 7 Section A cell on NCERT ch7_partial (Board 2023 Q27) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 7 Integrals, ch7_partial (Board 2023 Q27) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "If $A = \\begin{bmatrix} 1 & 2 & -2 \\\\ -1 & 3 & 0 \\\\ 0 & -2 & 1 \\end{bmatrix}$ and $B^{-1} = \\begin{bmatrix} 3 & -1 & 1 \\\\ -15 & 6 & -5 \\\\ 5 & -2 & 2 \\end{bmatrix}$, then $(AB)^{-1}$ equals:",
+      "options": [
+        "$\\begin{bmatrix} 10 & -49 & 17 \\\\ 7 & -34 & 12 \\\\ 21 & -103 & 36 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 10 & 7 & 21 \\\\ -49 & -34 & -103 \\\\ 17 & 12 & 36 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 10 & 7 & 21 \\\\ 49 & 34 & 103 \\\\ 17 & 12 & 36 \\end{bmatrix}$",
+        "$\\begin{bmatrix} 10 & 7 & 21 \\\\ -49 & -34 & -103 \\\\ 17 & 12 & 35 \\end{bmatrix}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 36,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 3 Section A cell on NCERT ch3_invertible (Board 2023 Q33) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 3 Matrices, ch3_invertible (Board 2023 Q33) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "If $\\sqrt{1 - x^2} + \\sqrt{1 - y^2} = a(x - y)$, then $\\frac{dy}{dx}$ equals:",
+      "options": [
+        "$\\sqrt{\\frac{1 - y^2}{1 - x^2}}$",
+        "$\\sqrt{\\frac{1 - x^2}{1 - y^2}}$",
+        "$-\\sqrt{\\frac{1 - y^2}{1 - x^2}}$",
+        "$\\frac{1 - y^2}{1 - x^2}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 37,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 5 Section A cell on NCERT ch5_logdiff (Board 2024 Q27) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 5 Continuity and Differentiability, ch5_logdiff (Board 2024 Q27) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "A kite is flying at a height of $3\\ \\mathrm{m}$ and $5\\ \\mathrm{m}$ of string is out. If the kite is moving away horizontally at the rate of $200\\ \\mathrm{cm/s}$, the rate at which the string is being released is:",
+      "options": [
+        "$120\\ \\mathrm{cm/s}$",
+        "$150\\ \\mathrm{cm/s}$",
+        "$160\\ \\mathrm{cm/s}$",
+        "$200\\ \\mathrm{cm/s}$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 38,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 6 Section A cell on NCERT ch6_rate (SQP 2024-25 Q26) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_rate (SQP 2024-25 Q26) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "The lines $\\vec{r} = 2\\hat{i} + \\hat{j} - 3\\hat{k} + \\lambda(\\hat{i} + 2\\hat{j} + 5\\hat{k})$ and $\\vec{r} = 3\\hat{i} + 3\\hat{j} - 7\\hat{k} + \\mu(3\\hat{i} - 2\\hat{j} + 5\\hat{k})$ are both perpendicular to a line through $(-1, 2, 7)$. Find the direction ratios of that line.",
+      "options": [
+        "$(10, 5, -4)$",
+        "$(10, -5, -4)$",
+        "$(5, 10, -4)$",
+        "$(10, 5, 4)$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 39,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 11 Section A cell on NCERT ch11_line (SQP 2024-25 Q28(b)) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_line (SQP 2024-25 Q28(b)) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "If $f(x + y) = f(x)f(y)$ for all $x, y \\in \\mathbb{R}$ and $f(5) = 2$, $f'(0) = 3$, then using the definition of derivatives, $f'(5)$ equals:",
+      "options": [
+        "$6$",
+        "$5$",
+        "$3$",
+        "$2$"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 40,
+      "point_basis": "Final score 65.25 (SETTER 65.25, N1 cluster +0.25). Won the Chapter 5 Section A cell on NCERT ch5_differentiability (SQP 2025-26 Q24) (past_paper); absent from all three Board papers.",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 5 Continuity and Differentiability, ch5_differentiability (SQP 2025-26 Q24) | [1 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    }
+  ]
+}
