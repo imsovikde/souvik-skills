@@ -1,0 +1,4 @@
+interface:
+  display_name: "CBSE Exam Predictor"
+  short_description: "Rank predicted CBSE Class 11 and 12 exam questions from previous year papers and NCERT books"
+  default_prompt: "Use $cbse-exam-predictor to predict the ranked CBSE Class 11 or 12 exam questions for this subject from its previous year papers, NCERT textbook, and blueprint, with a questions-only PDF."

@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "evidence": "manifest50.json; audit50.csv",
+      "new": "50 ranked questions scored by SETTER v2 (7 base signals S1-S7 plus the frozen N1 cluster-richness tie-breaker at 2.00; diversity bonus removed; final score is min(100.00, setter_score))",
+      "old": "50 ranked questions scored by SETTER v1 (7 signals S1-S7 plus a 5.00 diversity bonus)",
+      "why": "Second SETTER improvement round: only N1 survived ablation on the frozen backtest, so it entered frozen at 2.00 and the diversity bonus was dropped with the D term (frozen 0.0)"
+    },
+    {
+      "evidence": "manifest50.json; audit50.csv",
+      "new": "Final scores 100.00 to 90.00; SETTER scores 101.75 to 90.00; 5 primaries score over 100.00 and are capped to a final of 100.00",
+      "old": "Final scores 100.00 to 93.00; SETTER scores 100.00 to 88.00",
+      "why": "N1 adds up to 2.00 points on top of the 100.00 base, so the top of the scale rises and the bottom of the slate (rank 50) falls to 90.00"
+    },
+    {
+      "evidence": "manifest50.json; backtest.json",
+      "new": "41 primaries identical to the frozen v2 slate (same candidates, cells, siblings; 0 diffs); backtest global 12/41 = 29.3% (primaries only 11/41 = 26.8%, marks 26/97), per-(chapter, section) 6/41 = 14.6% (marks 11/97), same-role 6/41, ceiling 32/41 = 78.0%",
+      "old": "41 primaries identical to the v1 reference slate; backtest global 11/41 = 26.8% (primaries only 9/41 = 22.0%, marks 26/97), per-(chapter, section) 5/41 = 12.2% (marks 11/97), same-role 4, ceiling 32/41 = 78.0%",
+      "why": "The v2 slate is a different 41: N1 reorders the pool, 14 candidates enter and 14 leave; the new global hits are Q14 and Q18 and Q25-OR stops hitting globally, while the new cell hits are Q14, Q16 and Q18 and Q10 and Q25-OR stop hitting at cell level"
+    },
+    {
+      "evidence": "manifest50.json; rank_moves.md",
+      "new": "36 of the 50 v1 candidates carried over; 14 new candidates enter and 14 drop out (full lists in rank_moves.md); 6 shared candidates have a changed sibling, so one subpart each was re-authored from the new sibling task",
+      "old": "50 candidates from the v1 SETTER slate",
+      "why": "N1 cluster richness changes which candidate wins each cell; the dropped candidates lost their cells to richer-cluster neighbours"
+    },
+    {
+      "evidence": "manifest50.json; audit50.csv",
+      "new": "9 RESERVE ranks: #1 N4-DER-005 (100.00), #10 N4-EX-019 (99.25), #12 N6-DER-001 (99.25), #18 N6-DER-012 (98.75), #20 N4-EX-003 (98.50), #21 N5-DER-003 (98.50), #22 N4-EX-006 (98.25), #23 N5-EX-006 (98.25), #24 N5-EX-010 (98.25)",
+      "old": "9 RESERVE ranks: #28 N4-DER-005 (100.00), #33 N4-EX-019 (99.00), #34 N7-TEXT-012 (99.00), #37 N6-DER-001 (98.00), #38 N2-TEXT-018 (98.00), #40 N5-DER-003 (97.50), #42 N3-EX-019 (97.00), #43 N4-EX-002 (97.00), #44 N4-EX-003 (97.00)",
+      "why": "Reserves are the highest-scoring next candidates by best-section SETTER score, with distinct archetypes from the slate and each other"
+    },
+    {
+      "evidence": "sensitivity.json",
+      "new": "46 fragile ranks (move more than 2 positions under a plus or minus 0.01 or 0.02 signal perturbation or under halving or doubling a signal weight, including the N1 weight at 1.00 and 4.00); Monte Carlo 500 seeds, 0 violations",
+      "old": "45 fragile ranks; Monte Carlo 500 seeds, 0 violations",
+      "why": "SETTER scores span only 11.75 points over 50 ranks, so a 0.01 perturbation (0.30-0.40 points on S1) reorders neighbours; the Monte Carlo fuzz counts slate violations, not rank moves, so it stays 0"
+    },
+    {
+      "evidence": "batches/batch_01..05.json",
+      "new": "36 stems carried over from the v1 batches at their new ranks; 14 fresh stems authored from the NCERT inventory tasks and sibling tasks; 6 subparts re-authored for changed siblings; 4 schematic figures carried with their candidates (now ranks 38, 39, 45, 50); 12 MCQ option sets (correct option is the inventoried NCERT fact) and 4 Assertion-Reason questions with the standard four options",
+      "old": "50 stems authored from the NCERT inventory tasks and sibling tasks; 15 MCQ option sets; 3 Assertion-Reason questions; 4 schematic figures (ranks 18, 26, 45, 50)",
+      "why": "The v2 slate is a different 50; only the carried-over candidates keep their v1 wording"
+    }
+  ]
+}

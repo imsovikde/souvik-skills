@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "evidence": "manifest50.json; audit50.csv",
+      "new": "50 ranked questions scored by SETTER v2 (7 base signals S1-S7 plus the frozen N1 cluster-richness tie-breaker at 2.00; diversity bonus removed; final score is min(100.00, setter_score))",
+      "old": "50 ranked questions scored by SETTER v1 (7 signals S1-S7 plus a 5.00 diversity bonus)",
+      "why": "Second SETTER improvement round: only N1 survived ablation on the frozen backtest, so it entered frozen at 2.00 and the diversity bonus was dropped with the D term (frozen 0.0)"
+    },
+    {
+      "evidence": "manifest50.json; audit50.csv",
+      "new": "Final scores 79.25 to 58.75; SETTER scores 79.25 to 58.75; no record over 100.00",
+      "old": "Final scores 84.00 to 62.50; SETTER scores 79.00 to 58.50",
+      "why": "N1 adds up to 2.00 points and the v1 diversity bonus (up to 5.00) is gone, so the top of the scale falls and the whole slate reorders"
+    },
+    {
+      "evidence": "manifest50.json; rank_moves.md",
+      "new": "45 of the 50 v1 candidates carried over; 5 new candidates (m23q05, m23q08, s24q26, s25q29b, s25q35); 5 dropped (m23q22, m24q03, m24q16, m24q20, s24q36); 2 shared candidates changed format (s25q15 was an MCQ in v1 and is a 2M short answer in v2; s25q24 was a 2M short answer in v1 and is an MCQ in v2)",
+      "old": "50 candidates from the v1 SETTER slate",
+      "why": "N1 cluster richness changes which candidate wins each cell; the dropped candidates lost their cells to richer-cluster neighbours"
+    },
+    {
+      "evidence": "manifest50.json; audit50.csv",
+      "new": "12 RESERVE ranks: #11 m24q36 (71.75), #12 m24q37 (71.75), #15 m25q29 (71.75), #16 m25q30 (71.75), #17 m25q36 (71.75), #19 s24q29 (71.75), #20 s25q28b (71.75), #22 s24q18 (71.25), #26 m23q05 (68.75), #3 n02a (76.25), #6 s25q23a (72.25), #9 m23q37 (71.75)",
+      "old": "12 RESERVE ranks: #10 n02a (76.00), #20 s25q23a (72.00), #21 s25q24 (72.00), #22 m23q37 (71.50), #23 m24q36 (71.50), #24 m24q37 (71.50), #25 m25q29 (71.50), #26 m25q30 (71.50), #27 m25q36 (71.50), #28 s24q29 (71.50), #29 s25q28b (71.50), #31 s24q18 (71.00)",
+      "why": "Reserves are the highest-scoring next candidates by best-section SETTER score, with distinct archetypes from the slate and each other"
+    },
+    {
+      "evidence": "sensitivity.json",
+      "new": "47 fragile ranks (move more than 2 positions under a plus or minus 0.01 or 0.02 signal perturbation or under halving or doubling a signal weight, including the N1 weight at 1.00 and 4.00); Monte Carlo 500 seeds, 0 violations",
+      "old": "40 fragile ranks; Monte Carlo 500 seeds, 0 violations",
+      "why": "SETTER scores span only 20.50 points over 50 ranks, so a 0.01 perturbation (0.30-0.40 points on S1) reorders neighbours; the Monte Carlo fuzz counts slate violations, not rank moves, so it stays 0"
+    },
+    {
+      "evidence": "batches/batch_01..05.json",
+      "new": "45 stems carried over from the v1 batches at their new ranks; 5 fresh stems authored from the Board/SQP task text; s25q15 reworded from MCQ to 2M short answer with its sibling as subpart; s25q24 reworded from 2M short answer to MCQ with options authored around the verified answer 6; 5 recast MCQs with options authored around numerically verified answers (ranks 38, 40, 41, 42, 45); 20 MCQ option sets and 1 Assertion-Reason question",
+      "old": "50 stems authored from the Board/SQP/NCERT task text; 19 MCQ option sets; 2 Assertion-Reason questions; 5 recast MCQs with numerically verified answers",
+      "why": "The v2 slate is a different 50; only the carried-over candidates keep their v1 wording"
+    }
+  ]
+}

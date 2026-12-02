@@ -1,0 +1,128 @@
+{
+  "batch": 3,
+  "ranks": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "questions": [
+    {
+      "stem": "Derive the work done by a variable force as the area under the force-displacement graph, $W = \\int_{x_i}^{x_f} F\\,dx$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 21,
+      "point_basis": "Final score 98.50 (SETTER 98.50, N1 cluster +1.00). Reserve rank: top reserve by best-section SETTER score. NCERT 5.5 (derivation); closest past-paper item Paper 3 Q27 (token similarity 0.25); KV bank rank 52.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.5 | [3 Marks] | derivation | Closest past-paper item by token similarity: Paper 3 Q27 (0.25)"
+    },
+    {
+      "stem": "Find the magnitude and direction of a constant force acting on a body of mass $3.0\\ \\mathrm{kg}$ that changes its speed from $2.0\\ \\mathrm{m\\,s^{-1}}$ to $3.5\\ \\mathrm{m\\,s^{-1}}$ in $25\\ \\mathrm{s}$, the direction of motion remaining unchanged.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 22,
+      "point_basis": "Final score 98.25 (SETTER 98.25, N1 cluster +1.25). Reserve rank: top reserve by best-section SETTER score. NCERT 4.6 (exercise); absent from all three past papers; KV bank rank 189.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 4 Laws of Motion, 4.6 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Underline the correct alternative: (a) the effect of positive work by a conservative force on potential energy, (b) the energy lost by a body working against friction, (c) the rate of change of total momentum of a many-particle system, and (d) the quantities unchanged in an inelastic collision.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 23,
+      "point_basis": "Final score 98.25 (SETTER 98.25, N1 cluster +1.25). Reserve rank: top reserve by best-section SETTER score. NCERT 5.6 (exercise); absent from all three past papers; KV bank rank 114.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.6 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Find how the displacement of a body moving unidirectionally under constant power depends on time $t$, choosing from $t^{1/2}$, $t$, $t^{3/2}$ and $t^2$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 24,
+      "point_basis": "Final score 98.25 (SETTER 98.25, N1 cluster +1.25). Reserve rank: top reserve by best-section SETTER score. NCERT 5.10 (exercise); absent from all three past papers; KV bank rank 186.",
+      "provenance": "RESERVE rank. NCERT Class 11 Physics, Chapter 5 Work, Energy and Power, 5.10 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Derive Hooke's law: stress is proportional to strain within the elastic limit, $\\mathrm{stress} = \\mathrm{modulus} \\times \\mathrm{strain}$.",
+      "options": [],
+      "subparts": [
+        "State the regions of the stress-strain curve: the proportional limit up to which stress is proportional to strain, the elastic limit, the yield point, the ultimate tensile strength, and the fracture point."
+      ],
+      "figure_svg": "",
+      "rank": 25,
+      "point_basis": "Final score 98.25 (SETTER 98.25, N1 cluster +1.25). Won the Unit 8 Section B cell on NCERT 8.3 (derivation); absent from all three past papers; KV bank rank 117.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.3 | [2 Marks] | derivation | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Decide which of materials A and B has the greater Young's modulus and which is the stronger material from their stress-strain graphs in Fig. 8.10 drawn to the same scale.",
+      "options": [],
+      "subparts": [
+        "Use Fig. 8.10, the stress-strain graphs for materials A and B drawn to the same scale, to compare their Young's moduli and strengths."
+      ],
+      "figure_svg": "",
+      "rank": 26,
+      "point_basis": "Final score 98.25 (SETTER 98.25, N1 cluster +1.25). Won the Unit 8 Section B cell on NCERT 8.3 (exercise); absent from all three past papers; KV bank rank 126.",
+      "provenance": "NCERT Class 11 Physics, Chapter 8 Mechanical Properties of Solids, 8.3 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "How does the acceleration due to gravity vary with depth below the Earth's surface?",
+      "options": [
+        "It decreases with depth and becomes zero at the centre of the Earth (for a uniform-density sphere).",
+        "It increases with depth and is maximum at the centre of the Earth.",
+        "It stays constant with depth and equals its surface value everywhere inside.",
+        "It decreases with depth and becomes infinite at the centre of the Earth."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 27,
+      "point_basis": "Final score 98.25 (SETTER 98.25, N1 cluster +1.25). Won the Unit 7 Section A cell on NCERT 7.6 (text_fact); absent from all three past papers; KV bank rank 61.",
+      "provenance": "NCERT Class 11 Physics, Chapter 7 Gravitation, 7.6 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Fill in the blanks by suitable conversion of units: (a) $1\\ \\mathrm{kg\\,m^2\\,s^{-2}}$ in $\\mathrm{g\\,cm^2\\,s^{-2}}$ (b) $1\\ \\mathrm{m}$ in light years (c) $3.0\\ \\mathrm{m\\,s^{-2}}$ in $\\mathrm{km\\,h^{-2}}$ (d) $G = 6.67 \\times 10^{-11}\\ \\mathrm{N\\,m^2\\,kg^{-2}}$ in $\\mathrm{cm^3\\,s^{-2}\\,g^{-1}}$.",
+      "options": [],
+      "subparts": [
+        "State the rule for multiplication and division: the result retains as many significant figures as the number with the least significant figures. Give the density $4.237\\ \\mathrm{g} / 2.51\\ \\mathrm{cm^3} = 1.69\\ \\mathrm{g\\,cm^{-3}}$ as an example, and state that a light year is $9.47 \\times 10^{15}\\ \\mathrm{m}$."
+      ],
+      "figure_svg": "",
+      "rank": 28,
+      "point_basis": "Final score 98.00 (SETTER 98.00, N1 cluster +2.00). Won the Unit 1 Section B cell on NCERT 1.2 (exercise); absent from all three past papers; not in the KV bank.",
+      "provenance": "NCERT Class 11 Physics, Chapter 1 Units and Measurement, 1.2 | [2 Marks] | numerical | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "Which of the following statements about the velocity-time graph is correct?",
+      "options": [
+        "The area under the velocity-time curve between two times equals the distance travelled, not the displacement.",
+        "The slope of the velocity-time curve between two times equals the displacement.",
+        "The area under the acceleration-time curve between two times equals the displacement.",
+        "The area under the velocity-time curve between times $t_1$ and $t_2$ equals the displacement of the object during that interval."
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 29,
+      "point_basis": "Final score 98.00 (SETTER 98.00, N1 cluster +2.00). Won the Unit 2 Section A cell on NCERT 2.4 (text_fact); absent from all three past papers; KV bank rank 197.",
+      "provenance": "NCERT Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.4 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    },
+    {
+      "stem": "In the analogy between translational and rotational motion (NCERT Table 6.2), which of the following pairings is correct?",
+      "options": [
+        "displacement with angle, velocity with angular velocity, mass with torque, force with moment of inertia",
+        "displacement with angle, velocity with angular velocity, mass with moment of inertia, force with torque, kinetic energy $\\frac{1}{2}mv^2$ with $\\frac{1}{2}I\\omega^2$",
+        "displacement with angular velocity, velocity with angle, mass with torque, force with moment of inertia",
+        "displacement with angle, velocity with angular velocity, mass with torque, force with angular momentum"
+      ],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 30,
+      "point_basis": "Final score 98.00 (SETTER 98.00, N1 cluster +1.00). Won the Unit 6 Section A cell on NCERT 6.10 (text_fact); absent from all three past papers; KV bank rank 64.",
+      "provenance": "NCERT Class 11 Physics, Chapter 6 System of Particles and Rotational Motion, 6.10 | [1 Marks] | definition | No past-paper occurrence; fresh NCERT item"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "batch": 2,
+  "ranks": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "questions": [
+    {
+      "stem": "The traffic police has installed Over Speed Violation Detection (OSVD) system at various locations in a city. These cameras can capture a speeding vehicle from a distance of $300$ m and even function in the dark. A camera is installed on a pole at the height of $5$ m. It detects a car travelling away from the pole at the speed of $20$ m/s. At any point, $x$ m away from the base of the pole, the angle of elevation of the speed camera from the car $C$ is $\\theta$. On the basis of the above information, answer the following questions:",
+      "options": [],
+      "subparts": [
+        "Express $\\theta$ in terms of the height of the camera installed on the pole and $x$.",
+        "Find $\\frac{d\\theta}{dx}$.",
+        "OR (Attempt either A or B.)\n(A) Find the rate of change of angle of elevation with respect to time at an instant when the car is $50$ m away from the pole.\n(B) If the rate of change of angle of elevation with respect to time of another car at a distance of $50$ m from the base of the pole is $\\frac{3}{101}$ rad/s, then find the speed of the car."
+      ],
+      "figure_svg": "",
+      "rank": 11,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT ch6_rate (Board 2024 Q36) (past_paper); closest past-paper item Board 2024 Q36 (token similarity 0.88).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_rate (Board 2024 Q36) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q36 (0.88)"
+    },
+    {
+      "stem": "According to recent research, air turbulence has increased in various regions around the world due to climate change. Turbulence makes flights bumpy and often delays the flights. Assume that, an airplane observes severe turbulence, moderate turbulence or light turbulence with equal probabilities. Further, the chance of an airplane reaching late to the destination are 55%, 37% and 17% due to severe, moderate and light turbulence respectively. On the basis of the above information, answer the following questions:",
+      "options": [],
+      "subparts": [
+        "Find the probability that an airplane reached its destination late.",
+        "If the airplane reached its destination late, find the probability that it was due to moderate turbulence."
+      ],
+      "figure_svg": "",
+      "rank": 12,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT ch13_conditional (Board 2024 Q37) (past_paper); closest past-paper item Board 2024 Q37 (token similarity 0.91).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 13 Probability, ch13_conditional (Board 2024 Q37) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2024 Q37 (0.91)"
+    },
+    {
+      "stem": "The side of an equilateral triangle is increasing at the rate of $3$ cm/s. At what rate is its area increasing when the side of the triangle is $15$ cm?",
+      "options": [],
+      "subparts": [
+        "Find the interval in which the function $f(x) = 10 - x - 2x^2$ is increasing.",
+        "Find the intervals in which the function $f(x) = 5x^{3/2} - 3x^{5/2}$ is (i) increasing (ii) decreasing."
+      ],
+      "figure_svg": "",
+      "rank": 13,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Won the Chapter 6 Section C cell on NCERT ch6_rate (Board 2025 Q26) (past_paper); closest past-paper item Board 2025 Q26 (token similarity 0.88).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_rate (Board 2025 Q26) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q26 (0.88)"
+    },
+    {
+      "stem": "Find: $\\int \\frac{x + \\sin x}{1 + \\cos x} \\, dx$",
+      "options": [],
+      "subparts": [
+        "Evaluate: $\\int_{0}^{\\pi/4} \\frac{\\sin x + \\cos x}{9 + 16 \\sin 2x} \\, dx$.",
+        "Find: $\\int \\frac{(3 \\sin \\theta - 2) \\cos \\theta}{5 - \\cos^2 \\theta - 4 \\sin \\theta} \\, d\\theta$."
+      ],
+      "figure_svg": "",
+      "rank": 14,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Won the Chapter 7 Section C cell on NCERT ch7_indefinite (Board 2025 Q28) (past_paper); closest past-paper item Board 2025 Q28 (token similarity 0.50).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 7 Integrals, ch7_indefinite (Board 2025 Q28) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q28 (0.50)"
+    },
+    {
+      "stem": "Verify that the lines given by $\\vec{r} = (1 - \\lambda)\\hat{i} + (\\lambda - 2)\\hat{j} + (3 - 2\\lambda)\\hat{k}$ and $\\vec{r} = (\\mu + 1)\\hat{i} + (2\\mu - 1)\\hat{j} - (2\\mu + 1)\\hat{k}$ are skew lines. Hence, find the shortest distance between the lines.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 15,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT ch11_shortest (Board 2025 Q29) (past_paper); closest past-paper item Board 2025 Q29 (token similarity 0.88).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 11 Three Dimensional Geometry, ch11_shortest (Board 2025 Q29) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q29 (0.88)"
+    },
+    {
+      "stem": "The probability distribution for the number of students being absent in a class on a Saturday is as follows: $X$: 0, 2, 4, 5; $P(X)$: $p$, $2p$, $3p$, $p$, where $X$ is the number of students absent. Calculate (i) $p$, (ii) the mean of the number of absent students on Saturday.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 16,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT ch13_randomvar (Board 2025 Q30) (past_paper); closest past-paper item Board 2025 Q30 (token similarity 0.86).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 13 Probability, ch13_randomvar (Board 2025 Q30) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q30 (0.86)"
+    },
+    {
+      "stem": "A technical company is designing a rectangular solar panel installation on a roof using $300$ metres of boundary material. The design includes a partition running parallel to one of the sides dividing the area (roof) into two sections. Let the length of the side perpendicular to the partition be $x$ metres and the side parallel to the partition be $y$ metres. On the basis of the above information, answer the following questions:",
+      "options": [],
+      "subparts": [
+        "Find the equation in $x$ and $y$ using the total boundary material used in the boundary and the parallel partition.",
+        "Write the area of the solar panel as a function of $x$.",
+        "OR (Attempt either A or B.)\n(A) Find the critical points of the area function. Find, using the second derivative test, the critical point at which the area is maximum. Also find the maximum area.\n(B) Using the first derivative test, find the maximum area of the enclosed region using $300$ m boundary material, where the parallel partition is also taken."
+      ],
+      "figure_svg": "",
+      "rank": 17,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT ch6_maxima (Board 2025 Q36) (past_paper); closest past-paper item Board 2025 Q36 (token similarity 0.81).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 6 Application of Derivatives, ch6_maxima (Board 2025 Q36) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q36 (0.81)"
+    },
+    {
+      "stem": "A class-room teacher is keen to assess the learning of her students the concept of \\\"relations\\\" taught to them. She writes the following five relations each defined on the set $A = \\{1, 2, 3\\}$: $R_1 = \\{(2, 3), (3, 2)\\}$, $R_2 = \\{(1, 2), (1, 3), (3, 2)\\}$, $R_3 = \\{(1, 2), (2, 1), (1, 1)\\}$, $R_4 = \\{(1, 1), (1, 2), (3, 3), (2, 2)\\}$, $R_5 = \\{(1, 1), (1, 2), (3, 3), (2, 2), (2, 1), (2, 3), (3, 2)\\}$. The students are asked to answer the following questions about the above relations:",
+      "options": [],
+      "subparts": [
+        "Identify the relation which is reflexive, transitive but not symmetric.",
+        "Identify the relation which is reflexive and symmetric but not transitive.",
+        "OR (Attempt either A or B.)\n(A) Identify the relations which are symmetric but neither reflexive nor transitive.\n(B) What pairs should be added to the relation $R_2$ to make it an equivalence relation?"
+      ],
+      "figure_svg": "",
+      "rank": 18,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Won the Chapter 1 Section E cell on NCERT ch1_relations (Board 2025 Q37) (past_paper); closest past-paper item Board 2025 Q37 (token similarity 0.95).",
+      "provenance": "NCERT Class 12 Mathematics, Chapter 1 Relations and Functions, ch1_relations (Board 2025 Q37) | [4 Marks] | numerical | Closest past-paper item by token similarity: Board 2025 Q37 (0.95)"
+    },
+    {
+      "stem": "Evaluate: $\\int \\{\\log x - (\\log x)^2\\} \\, dx$, where $x > 1$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 19,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT ch7_indefinite (SQP 2024-25 Q29(a)) (past_paper); closest past-paper item Board 2023 Q31 (token similarity 0.25).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 7 Integrals, ch7_indefinite (SQP 2024-25 Q29(a)) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q31 (0.25)"
+    },
+    {
+      "stem": "Using integration, find the area of the region $\\{(x, y) : x^2 - 4y \\leq 0, y - x \\leq 0\\}$.",
+      "options": [],
+      "subparts": [],
+      "figure_svg": "",
+      "rank": 20,
+      "point_basis": "Final score 71.75 (SETTER 71.75, N1 cluster +0.25). Reserve rank: top reserve by best-section SETTER score. NCERT ch8_area_between (SQP 2025-26 Q28B) (past_paper); closest past-paper item Board 2023 Q35 (token similarity 0.30).",
+      "provenance": "RESERVE rank. NCERT Class 12 Mathematics, Chapter 8 Application of Integrals, ch8_area_between (SQP 2025-26 Q28B) | [3 Marks] | numerical | Closest past-paper item by token similarity: Board 2023 Q35 (0.30)"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exam Predictor"
+  short_description: "Rank predicted exam questions from previous year papers, textbook, and blueprint"
+  default_prompt: "Use $exam-predictor to predict the ranked exam questions for this exam from its previous year papers, textbook, and blueprint, with a questions-only PDF."

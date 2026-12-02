@@ -66,6 +66,8 @@ npm run build
 | `logocraft` | Design, build, optimize, and verify minimalist SVG logos, brand marks, monograms, favicons, and optional app-icon tiles from briefs, sketches, or raster sources. |
 | `financial-rti-filer` | Draft, verify, and compile filing-ready Initial RTI applications (Section 6(1)) and First Appeals (Section 19(1)) on `rtionline.gov.in` against RBI and PSU banks with Second Brain tracking, Gmail `view=pt` print links, signature flattening, and signed under-1-MB vector PDFs. |
 | `cic-second-appeal` | Draft, verify, and package CIC Second Appeals (Section 19(3)) and concurrent Complaints (Section 18(1)) under Rule 8 on `dss.cic.gov.in` with auto-fetch portal copy, strict PDF 1.4 `Sec_Appl.pdf` signature split, and advance-service emails. |
+| `exam-predictor` | Predict ranked exam questions from previous year papers, the textbook, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
+| `cbse-exam-predictor` | Predict ranked CBSE Class 11 and 12 exam questions from previous year papers, NCERT textbooks, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
 
 ## Cross-Agent Install
 
@@ -98,6 +100,8 @@ npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill financial-rti-filer --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill cic-second-appeal --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill exam-predictor --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <agent>
 ```
 
 ### Global
@@ -127,6 +131,8 @@ npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent> -
 npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill financial-rti-filer --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill cic-second-appeal --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill exam-predictor --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <agent> -g
 ```
 
 ### Try Once
@@ -156,6 +162,8 @@ npx -y skills use imsovikde/souvik-skills@readable-pdf | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@logocraft | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@financial-rti-filer | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@cic-second-appeal | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@exam-predictor | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@cbse-exam-predictor | <agent-cli>
 ```
 
 ## Claude Code Marketplace
@@ -194,6 +202,8 @@ Then install any skill you want:
 /plugin install logocraft@souvik-skills
 /plugin install financial-rti-filer@souvik-skills
 /plugin install cic-second-appeal@souvik-skills
+/plugin install exam-predictor@souvik-skills
+/plugin install cbse-exam-predictor@souvik-skills
 ```
 
 Refresh to the latest catalog after new skills ship:
@@ -250,6 +260,8 @@ npx @imsovikde/skills install readable-pdf
 npx @imsovikde/skills install logocraft
 npx @imsovikde/skills install financial-rti-filer
 npx @imsovikde/skills install cic-second-appeal
+npx @imsovikde/skills install exam-predictor
+npx @imsovikde/skills install cbse-exam-predictor
 ```
 
 Install every skill:
@@ -304,6 +316,8 @@ Use $readable-pdf to turn this document into a beautiful, easy-to-read A4 PDF wi
 Use $logocraft to design, optimize, and verify a minimalist SVG logo, transparent favicon bundle, and monochrome variants for this brand.
 Use $financial-rti-filer to verify case records across Second Brain, Gmail, and Google Drive, draft a portal-ready Initial RTI or First Appeal within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF.
 Use $cic-second-appeal with the Disposed First Appeal Registration Number to audit all prior RTI stages, verify 460 to 490 word NIC-safe copy, build compliant Sec_Appl.pdf (PDF 1.4), and draft the Rule 8 advance-service email.
+Use $exam-predictor to predict the ranked exam questions for this exam from its previous year papers, textbook, and blueprint, with a questions-only PDF.
+Use $cbse-exam-predictor to predict the ranked CBSE Class 11 or 12 exam questions for this subject from its previous year papers, NCERT textbook, and blueprint, with a questions-only PDF.
 ```
 
 ## Repository Standard
