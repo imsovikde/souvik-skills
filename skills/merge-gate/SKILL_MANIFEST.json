@@ -1,20 +1,26 @@
 {
   "skill": "merge-gate",
-  "version": "0.14.0",
-  "generatedAt": "2026-10-21T14:46:47.293Z",
-  "fileCount": 9,
+  "version": "0.20.2",
+  "generatedAt": "2026-12-02T03:26:22.437Z",
+  "fileCount": 10,
   "files": [
     {
       "file": ".claude-plugin/plugin.json",
       "bytes": 372,
-      "md5": "48f45567fcad5f2ef424688d9ae945c4",
-      "sha256": "0aa6ce9990272a89ab8e32b0bd4f871a61bcc9ae0decc8262a36914ce1232ce6"
+      "md5": "080defff0edc35684d1fab251e675cfa",
+      "sha256": "40eaca958fa1d39cbfad9080146fc3b5a2909767719eacc8050d83e7b51e207b"
     },
     {
       "file": "agents/openai.yaml",
       "bytes": 264,
       "md5": "42e44d2ad11765df3c00d6f2879ed6ef",
       "sha256": "255950df44fa72d9c98ba918037133cac175954407115a33de4c194456d168dd"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "bytes": 173,
+      "md5": "ecd3ef68a9181acef4c3d086e675b994",
+      "sha256": "2ff7206d31095e7f80c60084ca03d25821916cb6e3e75701326fd8437ce87696"
     },
     {
       "file": "references/backend-security-and-mcp-gate.md",
@@ -48,9 +54,9 @@
     },
     {
       "file": "scripts/validate-skill-md5.js",
-      "bytes": 6155,
-      "md5": "2108c86eac39508200752eed7e5c6c40",
-      "sha256": "a92164a72f611e9b24efad390a15c84d14e6dc90d6decbcee2f023500b466f81"
+      "bytes": 6977,
+      "md5": "0be178e0e4c419676e2e40f97326442f",
+      "sha256": "b423db5b9ee39505f34a52c972d98e34617141731432969ff65b8b95a3f5080b"
     },
     {
       "file": "SKILL.md",

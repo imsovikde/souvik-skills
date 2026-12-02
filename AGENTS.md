@@ -54,9 +54,9 @@ Before creating or changing a skill, read `guidance.md` and `NAMING.md`. Do not 
 ## Creating A New Skill
 
 1. Choose a name using `NAMING.md`.
-2. Create `skills/<skill-name>/SKILL.md`.
-3. Create `skills/<skill-name>/agents/openai.yaml`.
-4. Add only resources the skill actually needs.
+2. Create `skills/<skill-name>/SKILL.md`, `skills/<skill-name>/agents/openai.yaml`, and `skills/<skill-name>/.claude-plugin/plugin.json` (starting at `"version": "0.1.0"`, or explicit SemVer).
+3. Add only resources the skill actually needs, and ensure zero personal data or hardcoded local paths appear anywhere inside `skills/<skill-name>/`.
+4. Run `npm run skills:sync` to generate `skills/<skill-name>/CHANGELOG.md`, update `skill-versions.lock.json`, and sync `.claude-plugin/marketplace.json` and `codex-plugin.json` without changing unrelated skills.
 5. Update `README.md` with the skill catalog row, project install, global install, try-once command, and example `$skill-name` prompt.
 6. Check the frontend marketplace data and pages. Update shared frontend helpers when the new skill adds a category, nested resources, install behavior, or public content shape not already represented.
 7. Run:
@@ -74,9 +74,10 @@ npm run validate:skills
 When changing a skill:
 
 - Preserve its public install name unless the user explicitly approves a rename.
+- Maintain independent per-skill versioning: editing `skills/<skill-name>/` bumps only that skill's version (`plugin.json`, `skill-versions.lock.json`, `skills/<skill-name>/CHANGELOG.md`, and its entry in `.claude-plugin/marketplace.json` and `codex-plugin.json`) via `npm run skills:sync` (or automatically via `.githooks/pre-commit`). Unrelated skills keep their versions unchanged.
 - Update `README.md` if the public catalog, install commands, or usage prompts change.
 - Update the frontend helpers or pages if the skill update changes categories, resources, commands, public copy, routing, or install behavior.
-- Update `package.json` only when package metadata or CLI behavior changes.
+- Update `package.json` only when root package metadata, CLI behavior, or test scripts change.
 - Reinstall the updated skill into Codex when the change is meant for immediate local use.
 - Redeploy and verify both hosted sites when the update changes public skill content or marketplace pages.
 - Run validation before finishing.

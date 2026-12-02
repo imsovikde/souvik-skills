@@ -145,17 +145,45 @@ for (const filePath of allSkillFiles) {
 
 assert(dashViolations === 0, `Zero em-dashes and en-dashes across all files (${dashViolations} violations)`);
 
-// 5. Generate and Write SKILL_MANIFEST.json
+// 5. Generate and Write SKILL_MANIFEST.json deterministically
 manifestEntries.sort((a, b) => a.file.localeCompare(b.file));
-const manifestData = {
-  skill: 'merge-gate',
-  version: '0.14.0',
-  generatedAt: new Date().toISOString(),
-  fileCount: manifestEntries.length,
-  files: manifestEntries
-};
+let skillVersion = '0.20.1';
+const pluginManifestPath = path.join(SKILL_DIR, '.claude-plugin', 'plugin.json');
+if (fs.existsSync(pluginManifestPath)) {
+  try {
+    const parsedPlugin = JSON.parse(fs.readFileSync(pluginManifestPath, 'utf8'));
+    if (parsedPlugin && parsedPlugin.version) {
+      skillVersion = parsedPlugin.version;
+    }
+  } catch {
+    // Fallback cleanly if malformed JSON was already flagged above.
+  }
+}
 
-fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifestData, null, 2) + '\n', 'utf8');
+let prevManifest = null;
+if (fs.existsSync(MANIFEST_PATH)) {
+  try {
+    prevManifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  } catch {
+    prevManifest = null;
+  }
+}
+
+const sameFiles =
+  prevManifest &&
+  prevManifest.version === skillVersion &&
+  JSON.stringify(prevManifest.files) === JSON.stringify(manifestEntries);
+
+if (!sameFiles) {
+  const manifestData = {
+    skill: 'merge-gate',
+    version: skillVersion,
+    generatedAt: new Date().toISOString(),
+    fileCount: manifestEntries.length,
+    files: manifestEntries
+  };
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifestData, null, 2) + '\n', 'utf8');
+}
 assert(fs.existsSync(MANIFEST_PATH), `Generated cryptographic manifest: SKILL_MANIFEST.json (${manifestEntries.length} files tracked)`);
 
 console.log('----------------------------------------------------');

@@ -78,12 +78,7 @@ Every commit that lands on `main` must show GitHub's green **Verified** badge.
 - **npm / npx:** `@imsovikde/skills` (published with provenance via GitHub Actions).
 - **Web:** the Vercel/Cloudflare site, auto-derived from `skills/`.
 
-When a skill is added, removed, or renamed, update `.claude-plugin/marketplace.json`,
-`codex-plugin.json`, `README.md`, `package.json`, and `release-please-config.json` together —
-`npm run validate:skills` enforces that the manifests match the `skills/` directory and the package
-version. Every manifest version is bumped at release time by release-please via `extra-files`, so a
-new skill needs its two `extra-files` entries (its `marketplace.json` plugin index and its own
-`plugin.json`) or the release will fail validation on `main`.
+When a skill is added, modified, removed, or renamed, run `npm run skills:sync` (or rely on `.githooks/pre-commit`) so only the changed skill's independent SemVer (`skills/<name>/.claude-plugin/plugin.json`, `skills/<name>/CHANGELOG.md`, `skill-versions.lock.json`, `.claude-plugin/marketplace.json`, and `codex-plugin.json`) updates cleanly. Root `package.json`, `marketplace.json metadata.version`, and `codex-plugin.json` root version track the `@imsovikde/skills` CLI bundle through Release Please, while individual skill versions stay isolated per skill and never drift on unrelated edits. `npm run validate:skills` fails on any content-hash drift, manifest mismatch, or personal data leakage.
 
 ## Before Finishing
 

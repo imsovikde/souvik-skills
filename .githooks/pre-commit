@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+
+if [ ! -f "scripts/sync-skill-versions.mjs" ]; then
+  exit 0
+fi
+
+# Automatically track per-skill version bumps and catalog manifests whenever
+# staged changes touch any folder under skills/<skill-name>/.
+if git diff --cached --name-only -- "skills/" | grep -q .; then
+  node scripts/sync-skill-versions.mjs --staged
+fi
