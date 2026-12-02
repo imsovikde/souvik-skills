@@ -133,6 +133,18 @@
       "fileCount": 14,
       "updatedAt": "2026-12-02"
     },
+    "rti-filer": {
+      "version": "0.1.0",
+      "contentSha256": "0902f3b9df4268f73350fc973033e38608018a0ecb9408139c3ad909bc4c59c2",
+      "fileCount": 11,
+      "updatedAt": "2026-12-02"
+    },
+    "rti-second-appeal": {
+      "version": "0.1.0",
+      "contentSha256": "8c4214d60ee08d261a87bd5d3ed10b4fb7270cc239e43673caa10e104e8f3fc0",
+      "fileCount": 13,
+      "updatedAt": "2026-12-02"
+    },
     "score2md": {
       "version": "0.20.1",
       "contentSha256": "78a867d51057ec08c79197648d2661bacc3e90ddf8bc0397452e510e611f2920",

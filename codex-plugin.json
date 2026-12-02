@@ -193,6 +193,20 @@
       "path": "skills/exam-predictor",
       "manifest": "skills/exam-predictor/SKILL.md",
       "agent": "skills/exam-predictor/agents/openai.yaml"
+    },
+    {
+      "name": "rti-filer",
+      "version": "0.1.0",
+      "path": "skills/rti-filer",
+      "manifest": "skills/rti-filer/SKILL.md",
+      "agent": "skills/rti-filer/agents/openai.yaml"
+    },
+    {
+      "name": "rti-second-appeal",
+      "version": "0.1.0",
+      "path": "skills/rti-second-appeal",
+      "manifest": "skills/rti-second-appeal/SKILL.md",
+      "agent": "skills/rti-second-appeal/agents/openai.yaml"
     }
   ]
 }

@@ -589,6 +589,48 @@
         "ranking",
         "pdf"
       ]
+    },
+    {
+      "name": "rti-filer",
+      "source": "./skills/rti-filer",
+      "description": "Universal Initial RTI (Section 6(1), including 48-hour Section 7(1) Life and Liberty provisos) and First Appeal (Section 19(1)) engine for any Indian public authority under Section 2(h) across central, state, municipal, PSU, and regulatory bodies.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/rti-filer",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Legal & Compliance",
+      "tags": [
+        "rti",
+        "indian-law",
+        "rtionline",
+        "first-appeal",
+        "pdf"
+      ]
+    },
+    {
+      "name": "rti-second-appeal",
+      "source": "./skills/rti-second-appeal",
+      "description": "Universal Second Appeal (Section 19(3)) and Complaint (Section 18(1)) engine under Rule 8 of the RTI Rules, 2012 and Regulation 10 of the CIC Management Regulations, 2007 for dss.cic.gov.in and all State Information Commissions.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/rti-second-appeal",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Legal & Compliance",
+      "tags": [
+        "rti",
+        "cic",
+        "second-appeal",
+        "indian-law",
+        "pdf"
+      ]
     }
   ]
 }

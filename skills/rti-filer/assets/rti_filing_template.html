@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{DOC_TITLE}}</title>
+  <style>
+    @font-face {
+      font-family: 'Montserrat';
+      src: local('Montserrat SemiBold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Segoe UI Semibold');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      src: local('Montserrat Bold'), local('URWGothic-Demi'), local('TeXGyreAdventor-Bold'), local('Segoe UI Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: local('Quicksand Regular'), local('Quicksand'), local('Segoe UI'), local('Arial');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Quicksand';
+      src: local('Quicksand Bold'), local('Segoe UI Bold'), local('Arial Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --primary: #7A1C24;
+      --accent:  #1E3A5F;
+      --text:    #1F2937;
+      --bg:      #FFFFFF;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 15mm 16mm 16mm 16mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "{{FOOTER_LEFT}}";
+        font-family: 'Quicksand', 'Segoe UI', sans-serif;
+        font-size: 8.2pt;
+        color: #4B5563;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Quicksand', 'Segoe UI', sans-serif;
+        font-size: 8.2pt;
+        color: #4B5563;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    body {
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.50;
+      color: var(--text);
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 900px; margin: 0 auto; padding: 28px 36px; }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+    * { border: none; border-radius: 0; box-shadow: none; background: transparent; outline: none; }
+
+    b, strong {
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    h1 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.24;
+      margin: 0 0 6px 0;
+      color: #FFFFFF;
+      letter-spacing: -0.2px;
+    }
+    h2 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 11.2pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 13px 0 5px 0;
+      color: var(--primary);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      font-size: 9.8pt;
+      font-weight: 600;
+      margin: 9px 0 4px 0;
+      color: var(--accent);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 6px 0; }
+    ul, ol { margin: 3px 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+
+    .full-bleed-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      margin: 0 0 10px 0;
+    }
+    .full-bleed-header p,
+    .full-bleed-header b,
+    .full-bleed-header strong {
+      color: #FFFFFF;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      margin: 2px 0;
+    }
+
+    .portal-text-box {
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      font-size: 8.9pt;
+      line-height: 1.44;
+      white-space: pre-wrap;
+      padding: 8px 10px;
+      border-left: 3px solid var(--accent);
+      margin: 4px 0 10px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 11px 0;
+      table-layout: fixed;
+      word-wrap: break-word;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 5px 7px;
+      font-size: 8.7pt;
+      line-height: 1.38;
+    }
+    th {
+      font-family: 'Montserrat', 'Segoe UI', sans-serif;
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    td {
+      border-bottom: 1px solid rgba(0,0,0,0.10);
+    }
+
+    .sig-block {
+      margin-top: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .sig-img {
+      display: block;
+      max-height: 44px;
+      width: auto;
+      margin: 4px 0 4px 0;
+    }
+
+    tr, figure { break-inside: avoid; page-break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+    <div class="full-bleed-header">
+      <h1>{{HEADER_TITLE}}</h1>
+      <p><b>Public Authority:</b> {{PUBLIC_AUTHORITY}} | <b>Jurisdiction &amp; Channel:</b> {{FILING_CHANNEL}} | <b>Reference:</b> {{CASE_REF}} | <b>Date:</b> {{FILING_DATE}}</p>
+      <p><b>Filing Scope &amp; Fee Status:</b> {{FILING_SCOPE}}</p>
+      <p><b>Summary of Record:</b> {{RECORD_SUMMARY}}</p>
+    </div>
+
+    <!-- Optional block for offline/postal or state filings: From/To SPIO/FAA address and IPO/DD fee enclosure -->
+    {{POSTAL_HEADER_BLOCK}}
+
+    <section>
+      <h2>1. {{SECTION_1_TITLE}}</h2>
+      <p>{{SECTION_1_INTRO}}</p>
+      <div class="portal-text-box">{{VERBATIM_PORTAL_TEXT}}</div>
+    </section>
+
+    <section>
+      <h2>2. {{SECTION_2_TITLE}}</h2>
+      <p>{{SECTION_2_INTRO}}</p>
+      <!-- Initial RTI uses 4 columns ({{S2_COL1}}..{{S2_COL4}}); First Appeal adds 5th column via {{S2_COL5_TH}} = <th style="width:20%;">Targeted Relief</th> -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 18%;">{{S2_COL1}}</th>
+            <th style="width: 22%;">{{S2_COL2}}</th>
+            <th style="width: 20%;">{{S2_COL3}}</th>
+            <th style="width: 20%;">{{S2_COL4}}</th>
+            {{S2_COL5_TH}}
+          </tr>
+        </thead>
+        <tbody>
+          {{SECTION_2_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. {{SECTION_3_TITLE}}</h2>
+      <p>{{SECTION_3_INTRO}}</p>
+      <!-- 3 columns: Statutory Issue | Controlling Statute & Precedent | Mandatory Legal Effect -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Statutory Issue</th>
+            <th style="width: 34%;">Controlling Statute &amp; Precedent</th>
+            <th style="width: 42%;">Mandatory Legal Effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{SECTION_3_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sig-block">
+      <h2>4. Certificate Under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023 &amp; Execution</h2>
+      <!-- {{APPLICANT_PARENT_CLAUSE}}: optional ", S/o or D/o <Parent>" or ", Citizen of India" -->
+      <p>I, <b>{{APPLICANT_NAME}}</b>{{APPLICANT_PARENT_CLAUSE}}, residing at {{APPLICANT_ADDRESS_PUBLIC}}, hereby certify under <b>Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023 (Schedule Part A)</b> that the electronic records, portal printouts, correspondence PDFs, timestamps, and SHA-256 digests referenced in this application were produced on computing and mobile devices in lawful control, owned, maintained, and operated by me in the ordinary course of regular activity, working properly at all material times, and that the attached electronic outputs are true, unaltered reproductions of the original electronic records.</p>
+      <p><b>Part A Electronic Device &amp; Hash Record (Device Type | Make/Model | Serial/Cloud ID | Hash Algorithm):</b> {{BSA_DEVICE_INFO}}</p>
+      {{SIGNATURE_IMG_TAG}}
+      <p><b>{{APPLICANT_NAME}}</b> | <b>Place:</b> {{FILING_PLACE}} | <b>Date:</b> {{FILING_DATE}} | <b>Time (IST):</b> {{BSA_TIMESTAMP_IST}}</p>
+      <p><b>Contact &amp; Fee Particulars:</b> {{MASKED_CONTACT_BLOCK}}</p>
+    </section>
+
+    <section>
+      <h2>5. Schedule of Annexed Primary Exhibits &amp; Records</h2>
+      <p>{{SECTION_5_INTRO}}</p>
+      <!-- 4 columns: Exhibit | Document Description & Primary Source | Pages | SHA-256 -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 12%;">Exhibit</th>
+            <th style="width: 60%;">Document Description &amp; Primary Source</th>
+            <th style="width: 14%;">Pages</th>
+            <th style="width: 14%;">SHA-256</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{SECTION_5_ROWS}}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal RTI Second Appeal"
+  short_description: "Draft and package Second Appeals and Section 18 Complaints for dss.cic.gov.in and State Information Commissions."
+  default_prompt: "Use $rti-second-appeal to prepare a 460-to-490-word Second Appeal or Section 18 Complaint, Sec_Appl.pdf (PDF 1.4), and Regulation 10 advance-service email."

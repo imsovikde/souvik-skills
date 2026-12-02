@@ -1,0 +1,6 @@
+{
+  "name": "rti-second-appeal",
+  "version": "0.1.0",
+  "description": "Universal Second Appeal (Section 19(3)) and Complaint (Section 18(1)) engine under Rule 8 of the RTI Rules, 2012 and Regulation 10 of the CIC Management Regulations, 2007 for dss.cic.gov.in and all State Information Commissions.",
+  "keywords": ["rti", "cic", "second-appeal", "indian-law", "pdf"]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal RTI Filer"
+  short_description: "Draft and verify Initial RTIs and First Appeals across all Indian public authorities under Section 2(h)."
+  default_prompt: "Use $rti-filer to draft a verified Initial RTI (Section 6(1)) or First Appeal (Section 19(1)) with portal-compliant text and an under-1-MB selectable vector PDF."
