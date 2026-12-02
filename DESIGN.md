@@ -136,7 +136,7 @@ Spacing scale:
 ### Skill Cards
 
 - Cards should feel like compact macOS/code-window objects.
-- Required content: category, display name, description, install command, copy action, skill page link, source link.
+- Required content: category, independent version badge, display name, description, install command, copy action, skill page link, source link.
 - Hover lift is subtle and layout-stable.
 - Descriptions may clamp to preserve card rhythm, but full copy must exist on the skill detail page.
 

@@ -744,9 +744,17 @@ html.theme-reveal-running::view-transition-new(root) {
 
 .card-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
+}
+
+.card-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 .badge {
@@ -761,6 +769,13 @@ html.theme-reveal-running::view-transition-new(root) {
   color: var(--panel-muted);
   font-size: 0.75rem;
   font-weight: 800;
+}
+
+.badge-version {
+  border-color: rgba(105, 211, 145, 0.28);
+  color: var(--mint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
 .skill-card h3 {

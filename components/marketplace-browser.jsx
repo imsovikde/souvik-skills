@@ -13,18 +13,20 @@ export function MarketplaceBrowser({ skills }) {
   const [sortBy, setSortBy] = useState("name");
   const sortOptions = [
     { value: "name", label: "Name", meta: "A-Z" },
-    { value: "category", label: "Category", meta: "Grouped" }
+    { value: "category", label: "Category", meta: "Grouped" },
+    { value: "version", label: "Version", meta: "SemVer" }
   ];
 
   const visibleSkills = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
+    const parseVer = (v) => String(v || "0.0.0").split(".").map((n) => Number.parseInt(n, 10) || 0);
 
     return skills
       .filter((skill) => {
         const matchesCategory = category === "All" || skill.category === category;
         const matchesQuery =
           !normalizedQuery ||
-          [skill.name, skill.displayName, skill.category, skill.description, skill.shortDescription]
+          [skill.name, skill.version, skill.displayName, skill.category, skill.description, skill.shortDescription]
             .join(" ")
             .toLowerCase()
             .includes(normalizedQuery);
@@ -33,6 +35,11 @@ export function MarketplaceBrowser({ skills }) {
       })
       .sort((a, b) => {
         if (sortBy === "category") return a.category.localeCompare(b.category) || a.displayName.localeCompare(b.displayName);
+        if (sortBy === "version") {
+          const [am, an, ap] = parseVer(a.version);
+          const [bm, bn, bp] = parseVer(b.version);
+          return bm - am || bn - an || bp - ap || a.displayName.localeCompare(b.displayName);
+        }
         return a.displayName.localeCompare(b.displayName);
       });
   }, [category, query, skills, sortBy]);
