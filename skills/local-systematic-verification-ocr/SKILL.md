@@ -79,7 +79,7 @@ This skill builds upon an empirically tested CPU-first OCR stack:
   - **Page Tiling**: Set maximum image dimension to 1500px; slice into 500px vertical strips with 100px overlap. `PP-OCRv5_server_det` triggers OS OOM-kills on images exceeding approximately 1M pixels in containerized environments.
 - **Tesseract Dual-PSM Union**: PSM 6 alone misses table interiors; PSM 11 alone misses single-digit data cells. Run both modes and inspect the union.
 - **Environmental Missing-Engine Resilience**: System apt packages do not survive container replacement. If Tesseract is missing, record `tesseract_available=false` and execute PaddleOCR + RapidOCR dual-engine verification. Never silently substitute a cloud API.
-- **Docling Exclusion**: On controlled 3-line precision testing ("Precision test 12345" / "Rohit OCR check Rs 100" / "No hallucination allowed"), Docling scrambled line word order and hallucinated an invented word ("a"). Docling is permanently excluded as a text source of truth (structure proposals only).
+- **Docling Exclusion**: On controlled 3-line precision testing ("Precision test 12345" / "Sample OCR check Rs 100" / "No hallucination allowed"), Docling scrambled line word order and hallucinated an invented word ("a"). Docling is permanently excluded as a text source of truth (structure proposals only).
 - **Historical Benchmark (H.Y. Physics Exam Paper)**: 14 pages, Adobe Scan, 0 embedded characters, Q1–Q33, 96 MCQ options, 10 OR alternatives, 6 diagrams described verbally, zero ASCII art. Cross-check between PaddleOCR and RapidOCR generated 219 raw token flags (including PaddleOCR dropping `x` in Q2 option (c) and RapidOCR reading `900 m` as `9o0m`). Visual crop audit verified all 219 flags with zero change to the delivered file.
 
 ---

@@ -18,7 +18,7 @@ python skills/readable-pdf/scripts/build-readable-pdf.py \
   --input skills/readable-pdf/examples/TAB-10-Explained-Simply-Beginner-to-Advanced.md \
   --out-dir <out-dir> \
   --title "TAB-10, Explained Simply: Beginner to Advanced" \
-  --metadata "Explainer | TAB-10 scoring system | CBSE Class 11 Physics (042) Half-Yearly 2026-27 | For Rohit | 30 November 2026" \
+  --metadata "Explainer | TAB-10 scoring system | CBSE Class 11 Physics (042) Practice Set | For General Reader | Edition 1" \
   --verdict "A plain-language guide to the TAB-10 score behind the 41 predicted questions: what the score means, the maths behind it, and how the ranking works. Written for a reader with no STEM background. Read it in 3 passes: 10 minutes for the score and the ranking, 30 minutes for all 10 checks, 60 minutes to explain it to someone else." \
   --footer-left "TAB-10 Explained Simply | CBSE Class 11 Physics (042)" \
   --palette science \

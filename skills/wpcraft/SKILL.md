@@ -108,7 +108,7 @@ Never hardcode arbitrary CSS colors into templates. Manage visual tokens through
 ## 5. Deployment Protocol: WP-CLI & Remote REST API
 
 Deploying changes reliably requires deterministic, authenticated REST operations:
-1. **Configure Credentials**: Use WordPress core Application Passwords (e.g. user `imsovik` with token).
+1. **Configure Credentials**: Use WordPress core Application Passwords (e.g. user `<WP_USERNAME>` with token).
 2. **Deploy Template Parts**:
    - Header: `POST /wp/v2/template-parts/{theme}//header`
    - Footer: `POST /wp/v2/template-parts/{theme}//footer`
@@ -142,20 +142,20 @@ A major invariant of WPCraft is zero permanent destruction. Any customization ca
 
 1. **Revert Block Templates**:
    ```bash
-   curl -s -X DELETE -H "$AUTH_HEADER" "https://imsovikde.me/wp-json/wp/v2/templates/{theme}//home?force=true"
-   curl -s -X DELETE -H "$AUTH_HEADER" "https://imsovikde.me/wp-json/wp/v2/templates/{theme}//index?force=true"
+   curl -s -X DELETE -H "$AUTH_HEADER" "https://example.com/wp-json/wp/v2/templates/{theme}//home?force=true"
+   curl -s -X DELETE -H "$AUTH_HEADER" "https://example.com/wp-json/wp/v2/templates/{theme}//index?force=true"
    ```
    Deleting the user `wp_template` database post immediately restores the theme's bundled `.html` files (`source: theme`).
 2. **Revert Template Parts**:
    ```bash
-   curl -s -X DELETE -H "$AUTH_HEADER" "https://imsovikde.me/wp-json/wp/v2/template-parts/{theme}//header?force=true"
-   curl -s -X DELETE -H "$AUTH_HEADER" "https://imsovikde.me/wp-json/wp/v2/template-parts/{theme}//footer?force=true"
+   curl -s -X DELETE -H "$AUTH_HEADER" "https://example.com/wp-json/wp/v2/template-parts/{theme}//header?force=true"
+   curl -s -X DELETE -H "$AUTH_HEADER" "https://example.com/wp-json/wp/v2/template-parts/{theme}//footer?force=true"
    ```
 3. **Reset User Global Styles**:
    ```bash
    curl -s -X POST -H "$AUTH_HEADER" -H "Content-Type: application/json" \
      -d '{"settings": {}, "styles": {}}' \
-     "https://imsovikde.me/wp-json/wp/v2/global-styles/<id>"
+     "https://example.com/wp-json/wp/v2/global-styles/<id>"
    ```
 
 ---

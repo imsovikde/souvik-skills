@@ -1,6 +1,6 @@
 # TAB-10, Explained Simply: Beginner to Advanced
 
-**For Rohit. No STEM background needed. Read it in 3 passes: 10 minutes, then 30, then 60.**
+**For General Reader. No STEM background needed. Read it in 3 passes: 10 minutes, then 30, then 60.**
 
 - **Pass 1 (10 min):** read sections 1, 2 and 5 only. You will understand the score and the ranking.
 - **Pass 2 (30 min):** add section 3. You will understand all 10 mechanisms.

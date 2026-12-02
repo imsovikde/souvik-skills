@@ -1,5 +1,6 @@
 "use strict";
 
+const os = require("os");
 const path = require("path");
 const fs = require("fs");
 const { getLanguageIcon, getCalloutIcon } = require("./icons.cjs");
@@ -7,10 +8,11 @@ const { getLanguageIcon, getCalloutIcon } = require("./icons.cjs");
 // Dynamic resolver for dependencies
 function resolveModule(moduleName) {
   const searchPaths = [
+    process.env.PRESSCRAFT_NODE_MODULES ? path.resolve(process.env.PRESSCRAFT_NODE_MODULES, moduleName) : null,
     path.resolve(__dirname, "../../node_modules", moduleName),
     path.resolve(__dirname, "../../../../node_modules", moduleName),
-    path.resolve("C:/Users/imsov/.gemini/antigravity/brain/da0cf17a-a5f4-42a2-b2cf-beb070443afc/scratch/node_modules", moduleName)
-  ];
+    path.join(os.homedir(), ".presscraft", "node_modules", moduleName)
+  ].filter(Boolean);
 
   for (const p of searchPaths) {
     if (fs.existsSync(p)) {
