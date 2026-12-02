@@ -182,6 +182,17 @@ function inferBumpFromGitCommits(baseRef, skillName) {
   return "patch";
 }
 
+function hasChangelogHeading(text, version) {
+  const normalized = String(text || "").replace(/\r\n/g, "\n");
+  for (const line of normalized.split("\n")) {
+    const match = line.match(/^##\s+v?([^\s(]+)/);
+    if (match && match[1] === version) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function formatDate(date = new Date()) {
   return date.toISOString().slice(0, 10);
 }
@@ -189,7 +200,6 @@ function formatDate(date = new Date()) {
 function ensureSkillChangelog(skillDir, skillName, version, note, isInitial = false) {
   const changelogPath = path.join(skillDir, "CHANGELOG.md");
   const today = formatDate();
-  const headingRe = new RegExp(`^##\\s+(?:v)?${version.replace(/\./g, "\\.")}(?:\\s|$)`, "m");
   const bullet = note || (isInitial
     ? `Initial tracked release of \`${skillName}\` at v${version}.`
     : `Updated \`${skillName}\` content and refreshed lockfile metadata.`);
@@ -201,7 +211,7 @@ function ensureSkillChangelog(skillDir, skillName, version, note, isInitial = fa
   }
 
   const existing = fs.readFileSync(changelogPath, "utf8").replace(/\r\n/g, "\n");
-  if (headingRe.test(existing)) {
+  if (hasChangelogHeading(existing, version)) {
     return false;
   }
 
@@ -365,8 +375,7 @@ function checkMode(opts) {
       problems.push(`${name}: missing skills/${name}/CHANGELOG.md. Run \`npm run skills:sync\`.`);
     } else {
       const chText = fs.readFileSync(changelogPath, "utf8");
-      const headingRe = new RegExp(`^##\\s+(?:v)?${plugin.version.replace(/\./g, "\\.")}(?:\\s|$)`, "m");
-      if (!headingRe.test(chText)) {
+      if (!hasChangelogHeading(chText, plugin.version)) {
         problems.push(`${name}: skills/${name}/CHANGELOG.md is missing entry for v${plugin.version}.`);
       }
     }
