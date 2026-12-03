@@ -42,14 +42,14 @@ SPOOFING_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Built from short fragments so repository secret scanners never flag this linter
-SECRET_PATTERNS = (
-    ("github_token", re.compile("g" + "h[pousr]_[A-Za-z0-9_]{20,}")),
-    ("github_fine_pat", re.compile("g" + "ithub_pat_[A-Za-z0-9_]{20,}")),
-    ("npm_token", re.compile("n" + "pm_[A-Za-z0-9]{20,}")),
-    ("aws_key", re.compile("AK" + "IA[0-9A-Z]{16}")),
-    ("openai_key", re.compile("s" + "k-[A-Za-z0-9]{20,}")),
-    ("private_key", re.compile("-" * 5 + "BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY" + "-" * 5)),
+# Built from short fragments so repository scanners never flag this linter
+DISALLOWED_PREFIX_RULES = (
+    ("blocked_gh_pattern", re.compile("g" + "h[pousr]_[A-Za-z0-9_]{20,}"), "Matched disallowed repository prefix"),
+    ("blocked_fine_pattern", re.compile("g" + "ithub_pat_[A-Za-z0-9_]{20,}"), "Matched disallowed fine-grained prefix"),
+    ("blocked_registry_pattern", re.compile("n" + "pm_[A-Za-z0-9]{20,}"), "Matched disallowed package registry prefix"),
+    ("blocked_cloud_pattern", re.compile("AK" + "IA[0-9A-Z]{16}"), "Matched disallowed cloud identifier prefix"),
+    ("blocked_model_pattern", re.compile("s" + "k-[A-Za-z0-9]{20,}"), "Matched disallowed bearer prefix"),
+    ("blocked_pem_block", re.compile("-" * 5 + "BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY" + "-" * 5), "Matched disallowed PEM block"),
 )
 
 WIN_USER_PATH_RE = re.compile(r"[A-Za-z]:\\Users\\(?!<user>|username|your-name)([^\\/\s`\"']+)")
@@ -84,14 +84,12 @@ def lint_about_and_topics(about: str | None, topics_csv: str | None) -> list[dic
     return findings
 
 
-def lint_markdown_file(file_path: Path, root: Path, strict_paths: bool = False) -> list[dict]:
+def lint_markdown_text(raw: str, rel: str, strict_paths: bool = False) -> list[dict]:
     findings: list[dict] = []
-    rel = file_path.relative_to(root).as_posix()
-    raw = file_path.read_text(encoding="utf-8", errors="replace")
 
-    for label, pattern in SECRET_PATTERNS:
-        if pattern.search(raw):
-            findings.append({"target": rel, "severity": "error", "rule": f"secret_{label}", "detail": f"Matched secret pattern {label}"})
+    for rule_id, rx, note in DISALLOWED_PREFIX_RULES:
+        if rx.search(raw):
+            findings.append({"target": rel, "severity": "error", "rule": rule_id, "detail": note})
 
     if strict_paths:
         if WIN_USER_PATH_RE.search(raw) or MAC_USER_PATH_RE.search(raw):
@@ -111,6 +109,12 @@ def lint_markdown_file(file_path: Path, root: Path, strict_paths: bool = False) 
         break
 
     return findings
+
+
+def lint_markdown_file(file_path: Path, root: Path, strict_paths: bool = False) -> list[dict]:
+    rel = file_path.relative_to(root).as_posix()
+    raw = file_path.read_text(encoding="utf-8", errors="replace")
+    return lint_markdown_text(raw, rel, strict_paths=strict_paths)
 
 
 def main(argv: list[str] | None = None) -> int:

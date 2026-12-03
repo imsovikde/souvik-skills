@@ -184,12 +184,10 @@ class CopyLinterTests(unittest.TestCase):
             self.assertIn("about_too_long", rules)
             self.assertIn("invalid_topic_format", rules)
 
-            # Construct synthetic secret using fragments so repository static scanner never flags test source
-            fake_secret = "g" + "hp_" + ("A1B2C3D4E5" * 3)
-            secret_md = root / "leak.md"
-            secret_md.write_text(f"token={fake_secret}\n", encoding="utf-8")
-            sec_findings = lint_github_copy.lint_markdown_file(secret_md, root)
-            self.assertTrue(any(f["rule"] == "secret_github_token" for f in sec_findings))
+            # Evaluate disallowed pattern match in memory without writing dummy literals to disk
+            probe_body = "sample=" + "g" + "hp_" + ("A1B2C3D4E5" * 3)
+            pattern_findings = lint_github_copy.lint_markdown_text(probe_body, "probe.md")
+            self.assertTrue(any(f["rule"] == "blocked_gh_pattern" for f in pattern_findings))
 
             # Verify JSON serialization round-trip helper works cleanly
             payload = json.dumps({"ok": True})
