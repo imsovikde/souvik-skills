@@ -22,6 +22,9 @@ Notes for AI agents:
 - [Deployment Guide](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/docs/deployment.md): Vercel, Cloudflare Pages, and npm OIDC release workflows.
 - [Security Policy](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/SECURITY.md): Private vulnerability reporting and authorized scope notice.
 - [Citation Metadata](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/CITATION.cff): CFF 1.2.0 citation metadata for Souvik Skills.
+- [GitHub Wiki Home](https://github.com/imsovikde/souvik-skills/wiki): Live dual-audience Wiki covering Quickstart, Architecture, CLI, Catalog, Security, CI/CD, and FAQ.
+- [Wiki Architecture and Versioning Engine](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/docs/wiki/Architecture-and-Versioning-Engine.md): Single-source skill layout, SHA-256 lock digests, per-skill SemVer tags, and static build pipeline.
+- [Wiki CLI Reference](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/docs/wiki/CLI-and-Cross-Agent-Install-Reference.md): `@imsovikde/skills` flags, `CODEX_HOME` resolution, and 7-harness install commands.
 - [Quickstart Gist](https://gist.github.com/imsovikde/ec3045388caec01b6a0a2a42705a6738): Copyable cross-agent install and listing script.
 - [Skill Starter Template Gist](https://gist.github.com/imsovikde/09e7d7fcd0796539f58749e3e534d22a): Minimal compliant SKILL.md, openai.yaml, and plugin.json template.
 
