@@ -644,6 +644,9 @@ function syncMode(opts) {
 }
 
 function inferMarketplaceCategory(name) {
+  if (name === "pr-pilot" || name === "merge-gate" || name === "apex-bug-hunter") {
+    return "Code Review & Quality Engineering";
+  }
   if (name.includes("exam-predictor")) return "Exam Preparation";
   if (name.includes("rti") || name.includes("cic") || name.includes("legal")) return "Legal & Compliance";
   if (name.includes("logo")) return "Visual Identity";

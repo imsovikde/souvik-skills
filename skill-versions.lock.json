@@ -127,6 +127,12 @@
       "fileCount": 11,
       "updatedAt": "2026-12-02"
     },
+    "pr-pilot": {
+      "version": "0.1.0",
+      "contentSha256": "b30cd1771b0d00525ca38d9e5f4ce613082bc18e4ef8a7bf58f868a5d321498d",
+      "fileCount": 7,
+      "updatedAt": "2026-12-03"
+    },
     "presscraft": {
       "version": "0.20.2",
       "contentSha256": "cbe9698a5a12870d163188eae0f2b144905387778a4f168dae51c92525abfb2e",

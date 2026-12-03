@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Pilot"
+  short_description: "Triage PR queues, enforce Safety+Productivity and head-SHA CI locks, grill conflicts, and Draft blocked PRs"
+  default_prompt: "Use $pr-pilot to audit all open pull requests (or PR #N), run the Dual Safety and Productivity gate with exact headRefOid CI checks, convert blocked PRs to Draft instead of closing them, and merge verified clean PRs into main."

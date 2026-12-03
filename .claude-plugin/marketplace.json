@@ -654,6 +654,30 @@
         "copilot",
         "wiki"
       ]
+    },
+    {
+      "name": "pr-pilot",
+      "source": "./skills/pr-pilot",
+      "description": "Autonomous PR queue triage, Dependabot and fork supply-chain auditing, Dual Safety and Productivity evaluation, exact headRefOid CI locking, interactive conflict grilling, and non-destructive Draft fallback for GitHub repositories. Use when reviewing, auditing, triaging, or merging one pull request or all open pull requests into main.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/pr-pilot",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Code Review & Quality Engineering",
+      "tags": [
+        "pull-requests",
+        "pr-triage",
+        "ci-gate",
+        "merge-automation",
+        "dependabot",
+        "code-review",
+        "supply-chain-security",
+        "git-worktree"
+      ]
     }
   ]
 }
