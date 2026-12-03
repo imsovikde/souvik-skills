@@ -9,6 +9,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import urlparse
 
 
 DEFAULT_AUTHOR_NAME = "Souvik Dey"
@@ -433,6 +434,14 @@ def rewrite_contact_metadata(text, path, identity):
     return text
 
 
+def is_github_url(value):
+    parsed = urlparse(value.strip())
+    if parsed.scheme.lower() not in {"http", "https"}:
+        return False
+    host = (parsed.hostname or "").lower()
+    return host == "github.com" or host.endswith(".github.com")
+
+
 def update_package_json(text, identity, repo_name):
     try:
         data = json.loads(text)
@@ -461,7 +470,7 @@ def update_package_json(text, identity, repo_name):
         data["bugs"] = target_bugs
         changed = True
 
-    if isinstance(data.get("homepage"), str) and "github.com" in data["homepage"].lower():
+    if isinstance(data.get("homepage"), str) and is_github_url(data["homepage"]):
         data["homepage"] = canonical
         changed = True
 

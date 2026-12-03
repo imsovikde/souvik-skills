@@ -50,10 +50,10 @@
       "updatedAt": "2026-12-02"
     },
     "delink-github": {
-      "version": "0.20.2",
-      "contentSha256": "2a317f5aabc71d9ed7882bd0fca74404c43ef87828539c08575fd2118047533a",
+      "version": "0.20.4",
+      "contentSha256": "66b0d543c77109664eaf0d38706fef1ce37461d1dcc4949fd41d6cb18268bb21",
       "fileCount": 5,
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "exam-predictor": {
       "version": "0.1.0",
