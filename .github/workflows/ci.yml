@@ -52,7 +52,7 @@ jobs:
               { label: "npm token", re: new RegExp("npm_" + "[A-Za-z0-9]{20,}") },
               { label: "GitHub token", re: new RegExp("gh[pousr]_" + "[A-Za-z0-9_]{20,}") },
               { label: "AWS key", re: new RegExp("AKIA" + "[0-9A-Z]{16}") },
-              { label: "private key", re: new RegExp("-----BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----") }
+              { label: "private key", re: new RegExp("-----BEGIN (?:RSA |OPENSSH |EC |DSA |ENCRYPTED )?PRIVATE KEY-----[\\r\\n]+[A-Za-z0-9+/=-]{16,}") }
             ];
             for (const f of tracked) {
               if (!/\.(md|txt|ya?ml|json|cff|js|cjs|mjs|ts|tsx|jsx|py|sh|html|css)$/i.test(f)) continue;
