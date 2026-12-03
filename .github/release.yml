@@ -1,0 +1,28 @@
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - invalid
+      - wontfix
+      - "autorelease: pending"
+      - "autorelease: tagged"
+  categories:
+    - title: New Skills & Features
+      labels:
+        - enhancement
+        - feat
+    - title: Bug Fixes
+      labels:
+        - bug
+        - fix
+    - title: Documentation & AEO
+      labels:
+        - documentation
+        - docs
+    - title: Dependencies & Automation
+      labels:
+        - dependencies
+        - github_actions
+    - title: Other Changes
+      labels:
+        - "*"

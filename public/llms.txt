@@ -1,0 +1,64 @@
+# Souvik Skills
+
+> Self-contained AI agent skills directory, cross-agent CLI installer, and static Next.js marketplace maintained by Souvik Dey.
+
+Canonical repository: https://github.com/imsovikde/souvik-skills
+Marketplace web app: https://souvik-skills.vercel.app
+Mirror web app: https://souvik-skills.pages.dev
+NPM package: @imsovikde/skills (v0.22.0)
+
+Notes for AI agents:
+- Every skill folder under `skills/<skill-name>/` carries `SKILL.md` (YAML frontmatter `name` and `description`), `agents/openai.yaml`, `.claude-plugin/plugin.json`, and `CHANGELOG.md`.
+- Install project-locally with `npx -y skills add imsovikde/souvik-skills --skill <skill-name> --agent <agent>` or globally for Codex with `npx @imsovikde/skills install <skill-name>`.
+- Authorized scope: use diagnostic, installer, media, WordPress, git-isolation, exam, and legal/RTI skills only on authorized systems, repositories, public streams, and filings. Legal and exam skills are drafting and study aids, not formal legal counsel or guaranteed exam predictions.
+- Links below point directly to raw Markdown files per llmstxt.org conventions; rendered interactive skill pages live under `https://souvik-skills.vercel.app/skills/<skill-name>/`.
+- Run `npm run validate:skills` and `npm run skills:check` before submitting changes.
+
+## Core Documentation
+- [README](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/README.md): Overview, quickstart commands, authorized scope notice, cross-agent install matrix, and FAQ.
+- [Agent Guide (AGENTS.md)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/AGENTS.md): Repository rules, skill authoring protocol, and release checklist.
+- [Directory Guidance](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/guidance.md): Skill folder layout, frontmatter contract, and CLI standards.
+- [Naming Standard](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/NAMING.md): Kebab-case naming rules across folders, manifests, and packages.
+- [Deployment Guide](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/docs/deployment.md): Vercel, Cloudflare Pages, and npm OIDC release workflows.
+- [Security Policy](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/SECURITY.md): Private vulnerability reporting and authorized scope notice.
+- [Citation Metadata](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/CITATION.cff): CFF 1.2.0 citation metadata for Souvik Skills.
+- [Quickstart Gist](https://gist.github.com/imsovikde/ec3045388caec01b6a0a2a42705a6738): Copyable cross-agent install and listing script.
+- [Skill Starter Template Gist](https://gist.github.com/imsovikde/09e7d7fcd0796539f58749e3e534d22a): Minimal compliant SKILL.md, openai.yaml, and plugin.json template.
+
+## Agent Skills Catalog (28 Skills)
+- [Anti-Gravity Skill Installer (agy-skill-installer v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/agy-skill-installer/SKILL.md): Category Agent Workflow. Install, validate, and provision agent skills for Anti-Gravity IDE with complete file checks.
+- [Apex Bug Hunter (apex-bug-hunter v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/apex-bug-hunter/SKILL.md): Category Bug Hunting & Review. Run 8-pass differential pull request reviews, AST blast-radius checks, and targeted fixes.
+- [Ars (ars v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/ars/SKILL.md): Category Interface Motion. Master-artist creative direction across all media: screen, writing, motion, sound, spatial.
+- [Brand Naming (brand-naming v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/brand-naming/SKILL.md): Category Brand Strategy. Generate and score brand name candidates using SMILE, SCRATCH, phonosemantics, Naming Matrix, Neumeier, and Catchword frameworks.
+- [Browser Triage (browser-triage v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/browser-triage/SKILL.md): Category Agent Workflow. Chromium and Brave UI freeze and extension remediation engine.
+- [CBSE Exam Predictor (cbse-exam-predictor v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/cbse-exam-predictor/SKILL.md): Category Exam Preparation. Rank candidate CBSE Class 11 and 12 study questions from previous year papers and NCERT books without guaranteeing exam questions.
+- [CIC Second Appeal (cic-second-appeal v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/cic-second-appeal/SKILL.md): Category Legal & Compliance. Section 19(3) CIC Second Appeal and Section 18 Complaint drafting with strict PDF 1.4 Sec_Appl.pdf assembly.
+- [Claude MD Init (claude-md-init v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/claude-md-init/SKILL.md): Category Release Readiness. Scaffold or update CLAUDE.md with owner-locked, verified commit rules.
+- [Delink GitHub (delink-github v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/delink-github/SKILL.md): Category Repository Safety. Isolate copied repositories and start clean Git history.
+- [Exam Predictor (exam-predictor v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/exam-predictor/SKILL.md): Category Exam Preparation. Rank candidate study questions from previous year papers, textbooks, and blueprints without guaranteeing exam questions.
+- [Financial RTI Filer (financial-rti-filer v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/financial-rti-filer/SKILL.md): Category Legal & Compliance. Initial RTI and First Appeal drafting, verification, and under-1-MB PDF packaging for RBI and PSU banks.
+- [Gemini Skill Packager (gemini-skill-packager v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gemini-skill-packager/SKILL.md): Category Agent Workflow. Transpile, sanitize, validate, and package agent skills into ZIP bundles meeting gemini.google.com upload limits.
+- [GH Ready (gh-ready v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gh-ready/SKILL.md): Category Release Readiness. Make repositories SEO, package, release, and trust ready.
+- [Indian Legal Writer & Verifier (indian-legal-verification v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/indian-legal-verification/SKILL.md): Category Legal & Compliance. Draft and check formal emails, notices, and complaints citing Indian statutory frameworks as a drafting aid.
+- [Local Systematic Verification OCR (local-systematic-verification-ocr v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/local-systematic-verification-ocr/SKILL.md): Category Documentation. Transcribe non-OCR PDFs and mathematical document images with 12-level multi-engine OCR checks.
+- [Logocraft (logocraft v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/logocraft/SKILL.md): Category Visual Identity. Minimalist SVG logos, monochrome marks, favicons, and verified icon packages.
+- [Magento Team Lead (magento-team-lead v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/magento-team-lead/SKILL.md): Category Commerce Leadership. Lead Magento delivery and reviews.
+- [Merge Gate (merge-gate v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/merge-gate/SKILL.md): Category Bug Hunting & Review. Pre-flight production merge gatekeeper for pull requests and branches.
+- [Motioncraft (motioncraft v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/motioncraft/SKILL.md): Category Interface Motion. Project-specific accessible motion systems.
+- [PDF Vector Engine (pdf-vector-engine v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/pdf-vector-engine/SKILL.md): Category Agent Workflow. Compress vector PDFs into target byte windows and merge documents while keeping vector text readable.
+- [Presscraft (presscraft v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/presscraft/SKILL.md): Category Documentation. Structured Markdown-to-PDF publication engine.
+- [Readable PDF (readable-pdf v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/readable-pdf/SKILL.md): Category Documentation. Easy-to-read PDFs with Bionic reading, semantic highlighting and KaTeX math rendering.
+- [Universal RTI Filer (rti-filer v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/rti-filer/SKILL.md): Category Legal & Compliance. Draft and verify Initial RTIs and First Appeals across all Indian public authorities under Section 2(h).
+- [Universal RTI Second Appeal (rti-second-appeal v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/rti-second-appeal/SKILL.md): Category Legal & Compliance. Draft and package Second Appeals and Section 18 Complaints for dss.cic.gov.in and State Information Commissions.
+- [score2md (score2md v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/score2md/SKILL.md): Category Music Conversion. Convert music sources to playable Markdown ABC with media preflight.
+- [Skill Ship (skill-ship v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/skill-ship/SKILL.md): Category Release Readiness. Audit, adopt, and publish skills to the Souvik Skills marketplace.
+- [Universal Video Downloader (universal-video-downloader v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/universal-video-downloader/SKILL.md): Category Agent Workflow. Inspect, probe, and download public YouTube, Vimeo, Twitch, HLS, and DASH streams with 18+ age gating.
+- [WPCraft (wpcraft v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/wpcraft/SKILL.md): Category Interface Motion. Custom WordPress FSE motion engineering and deep customization.
+
+## Optional
+- [Full Corpus (llms-full.txt)](https://souvik-skills.vercel.app/llms-full.txt): Single-file concatenated specification of all skills and core repository guides.
+- [Changelog](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/CHANGELOG.md): Release history for @imsovikde/skills.
+- [Design Standard](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/DESIGN.md): Visual and responsive layout contract for the Next.js marketplace.
+- [Motion Standard](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/MOTION.md): Animation tokens and reduced-motion requirements.
+- [Contributing](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/CONTRIBUTING.md): Pull request checklist and local verification commands.
+- [Support](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/SUPPORT.md): Channel routing for Discussions, bug reports, and security reports.

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Souvik Skills in research, documentation, or automated workflows, cite it using this metadata."
+title: "Souvik Skills: AI Agent Skills Directory and Cross-Agent CLI"
+version: "0.22.0"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/imsovikde/souvik-skills"
+url: "https://souvik-skills.vercel.app"
+abstract: "Souvik Skills is a self-contained catalog, cross-agent CLI installer, and static Next.js marketplace for reusable AI agent skills following the SKILL.md standard across Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot."
+authors:
+  - family-names: "Dey"
+    given-names: "Souvik"
+keywords:
+  - agent-skills
+  - ai-agents
+  - skill-md
+  - claude-code
+  - codex
+  - cursor
+  - gemini-cli
+  - opencode
+  - antigravity
+  - github-copilot
+  - llms-txt
+  - developer-tools

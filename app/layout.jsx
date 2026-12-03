@@ -22,8 +22,32 @@ export const metadata = {
     default: "Souvik Skills",
     template: "%s | Souvik Skills"
   },
-  description: "Marketplace-ready agent skills by Souvik Dey.",
+  description:
+    "Self-contained AI agent skills directory for Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with an npm CLI and Next.js catalog.",
   metadataBase: new URL(siteUrl),
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Souvik Skills",
+    title: "Souvik Skills",
+    description:
+      "Self-contained AI agent skills directory for Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with an npm CLI and Next.js catalog.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1280,
+        height: 640,
+        alt: "Souvik Skills agent marketplace and cross-agent installer"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Souvik Skills",
+    description:
+      "Self-contained AI agent skills directory for Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with an npm CLI and Next.js catalog.",
+    images: ["/og-image.png"]
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

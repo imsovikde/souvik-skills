@@ -1,6 +1,6 @@
 # Souvik Skills
 
-Marketplace-ready agent skills by Souvik Dey.
+Install 28 self-contained AI agent skills across Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with one CLI.
 
 [![CI](https://github.com/imsovikde/souvik-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/imsovikde/souvik-skills/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/imsovikde/souvik-skills/actions/workflows/codeql.yml/badge.svg)](https://github.com/imsovikde/souvik-skills/actions/workflows/codeql.yml)
@@ -9,71 +9,133 @@ Marketplace-ready agent skills by Souvik Dey.
 [![GitHub stars](https://img.shields.io/github/stars/imsovikde/souvik-skills?style=social)](https://github.com/imsovikde/souvik-skills/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Souvik Skills is the public skill directory for reusable developer and research workflows created by [Souvik Dey](https://github.com/imsovikde). The repository is designed to work like a professional skill catalog: every skill is a self-contained folder with a `SKILL.md`, optional resources, agent UI metadata, and an NPM-ready installer path.
+[Website](https://souvik-skills.vercel.app) · [Skills](https://souvik-skills.vercel.app/skills) · [Quickstart](#how-do-i-install-and-run-a-skill-in-under-60-seconds) · [Wiki](https://github.com/imsovikde/souvik-skills/wiki) · [Discussions](https://github.com/imsovikde/souvik-skills/discussions) · [Releases](https://github.com/imsovikde/souvik-skills/releases) · [Sponsor](https://github.com/sponsors/imsovikde) · [Security](SECURITY.md)
 
-[Website](https://souvik-skills.vercel.app) · [Skills](https://souvik-skills.vercel.app/skills) · [Install](#cross-agent-install) · [Docs](https://souvik-skills.vercel.app/docs) · [Releases](https://github.com/imsovikde/souvik-skills/releases) · [NPM](https://www.npmjs.com/package/@imsovikde/skills)
+## What is Souvik Skills?
+
+Souvik Skills is a public catalog of 28 modular AI agent skills built around the `SKILL.md` standard and maintained by [Souvik Dey](https://github.com/imsovikde). Developers and coding agents install individual skills or the full catalog into Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot without embedded analytics or tracking beacons. Each skill folder carries its own `SKILL.md` instructions, `agents/openai.yaml` metadata, `.claude-plugin/plugin.json` manifest, independent SemVer history, and optional deterministic scripts or references.
+
+Machine-readable indexes are published at [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt), and citation metadata lives in [`CITATION.cff`](CITATION.cff).
+
+## How do I install and run a skill in under 60 seconds?
+
+Prerequisites are Node.js `>= 20.9.0` for the CLI and static site, plus Python `3.12+` for Python-backed skills (OCR, PDF processing, music score conversion, exam prediction, and RTI workflows). Replace `<skill-name>` with any folder under `skills/`, and replace `<agent>` with `claude-code`, `codex`, `cursor`, `gemini-cli`, `opencode`, `antigravity`, or `github-copilot`.
+
+```bash
+# 1. List all 28 packaged skills and their independent versions
+npx -y @imsovikde/skills list
+
+# 2. Install one skill into the current project (cross-agent CLI)
+npx -y skills add imsovikde/souvik-skills --skill gh-ready --agent codex
+
+# 3. Install all 28 skills into Codex (~/.codex/skills or $CODEX_HOME/skills)
+npx -y @imsovikde/skills install all
+```
+
+Copyable quickstart snippet gist: [souvik-skills-quickstart.sh](https://gist.github.com/imsovikde/ec3045388caec01b6a0a2a42705a6738).
+
+```mermaid
+flowchart LR
+  S["skills/<name>/ (SKILL.md + agents/openai.yaml + plugin.json)"] --> CLI["@imsovikde/skills & npx skills"]
+  S --> MKT["marketplace.json & codex-plugin.json"]
+  S --> WEB["Next.js Export (Vercel + Cloudflare Pages)"]
+  CLI --> AG["Claude Code · Codex · Cursor · Gemini CLI · Antigravity · OpenCode · Copilot"]
+  MKT --> AG
+```
+
+> [!IMPORTANT]
+> Authorized scope and intended use: Skills that automate browser diagnostics (`browser-triage`), global IDE installs (`agy-skill-installer`), WordPress REST and WP-CLI writes (`wpcraft`), public media probing (`universal-video-downloader`), git history isolation (`delink-github`), exam forecasting (`exam-predictor`, `cbse-exam-predictor`), or Indian statutory drafting (`indian-legal-verification`, `financial-rti-filer`, `cic-second-appeal`, `rti-filer`, `rti-second-appeal`) are intended only for systems, repositories, sites, public streams, and filings you own or are authorized to manage. Respect platform Terms of Service, copyright rules, rate limits, and third-party `LICENSE` or `NOTICE` files; legal and exam skills are drafting and study aids rather than formal legal advice or guaranteed exam predictions. See [`SECURITY.md`](SECURITY.md).
+
+## How does Souvik Skills compare across agent harnesses?
+
+Every skill lives once inside `skills/<skill-name>/` using the shared `SKILL.md` instruction format. Root manifests (`.claude-plugin/marketplace.json` and `codex-plugin.json`) and installer CLIs (`npx skills` and `npx @imsovikde/skills`) map that single directory onto each agent harness's native configuration layout. That avoids maintaining separate skill copies across tools.
+
+| Harness | Discovery File or Carrier | Project Install Command | Global or Marketplace Install |
+| --- | --- | --- | --- |
+| Claude Code & Cowork | `.claude-plugin/marketplace.json` + `.claude-plugin/plugin.json` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent claude-code` | `/plugin marketplace add imsovikde/souvik-skills` |
+| OpenAI Codex | `agents/openai.yaml` + `codex-plugin.json` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent codex` | `npx @imsovikde/skills install <name>` |
+| Cursor | `SKILL.md` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent cursor` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent cursor -g` |
+| Gemini CLI | `SKILL.md` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent gemini-cli` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent gemini-cli -g` |
+| Antigravity | `.agents/skills/` + `SKILL.md` + `plugin.json` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent antigravity` | Copy to `~/.gemini/antigravity/skills/<name>/` |
+| OpenCode | `SKILL.md` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent opencode` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent opencode -g` |
+| GitHub Copilot | `SKILL.md` + `AGENTS.md` + `.github/agents/` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent github-copilot` | `npx -y skills add imsovikde/souvik-skills --skill <name> --agent github-copilot -g` |
+
+## Capability overview
+
+| Capability | What it gives users |
+| --- | --- |
+| Independent per-skill SemVer | `scripts/sync-skill-versions.mjs` hashes each `skills/<name>/` tree against `skill-versions.lock.json` so edits bump only the modified skill. |
+| Hygiene and secret scanning | `npm run validate:skills` blocks missing manifests, name drift, leaked tokens, local machine paths, and stale catalog lines. |
+| Automated script tests | 22 test and audit scripts run in `npm test`, covering Node.js and Python tooling. |
+| Signed and attested delivery | Maintainer commits and default-branch merges use signed verification, and npm releases publish with OIDC provenance and artifact attestations. |
+| Static marketplace and AEO feeds | Next.js `output: "export"` builds [`souvik-skills.vercel.app`](https://souvik-skills.vercel.app) and [`souvik-skills.pages.dev`](https://souvik-skills.pages.dev) with `llms.txt`, `sitemap.xml`, and JSON-LD. |
 
 ## Marketplace Site
 
-The repository includes a Vercel-ready and Cloudflare Pages-ready static Next.js marketplace:
+The repository ships a static Next.js 16 marketplace deployed to Vercel and Cloudflare Pages:
 
 - Vercel: [souvik-skills.vercel.app](https://souvik-skills.vercel.app)
 - Cloudflare Pages: [souvik-skills.pages.dev](https://souvik-skills.pages.dev)
-- `/` - product homepage
-- `/skills` - searchable skill marketplace
-- `/skills/<skill-name>` - independent page for every skill folder
-- `/install` - cross-agent install matrix
-- `/docs` - repository and skill standards
-- `/motion` - motion-system examples
+- `/`: product homepage with live CLI preview and featured skills
+- `/skills`: searchable skill marketplace with category filters
+- `/skills/<skill-name>`: dedicated detail page, install selector, and source links for each skill
+- `/install`: full cross-agent install matrix
+- `/docs`: repository standards and live catalog inventory
+- `/motion`: motion tokens and copy-feedback showcase
+- `/llms.txt` and `/llms-full.txt`: machine-readable AEO documentation feeds
 
-Run it locally:
+Run the site locally:
 
 ```bash
 npm run dev
 ```
 
-Build the static export:
+Build the static export into `out/`:
 
 ```bash
 npm run build
 ```
 
+## Configuration
+
+Souvik Skills requires no runtime secrets or `.env` file for local development, validation, or building `out/`. See [`.env.example`](.env.example) for details: optional deployment CLIs (`vercel` and `wrangler`) rely on their own login sessions, and CI npm publishing uses GitHub OIDC trusted publishing.
+
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
-| `agy-skill-installer` | Install any agent skill into Anti-Gravity IDE with 100% fidelity, automated YAML frontmatter validation, dual-root provisioning, security scanning, and slash command integration. |
-| `ars` | Universal Renaissance and master artist cognitive operating system that equips AI with Da Vinci-level visual thinking, sacred geometry, chiaroscuro value staging, dynamic equilibrium, and subtractive elegance across all creative and interactive disciplines. |
-| `claude-md-init` | Scaffold or update a project's `CLAUDE.md` with a repo snapshot and hard rules for owner-only commit attribution and verified commits. |
-| `delink-github` | Safely isolate copied repositories by removing Git history, GitHub workflow metadata, inherited license metadata, stale names, outside links, and author contacts before starting clean local history. |
-| `gh-ready` | Make repositories SEO-friendly, package-ready, release-ready, badge-ready, secure, and professional for GitHub publication. |
-| `magento-team-lead` | Lead Magento Open Source and Adobe Commerce architecture, reviews, debugging, delivery planning, and releases. |
-| `motioncraft` | Design, audit, and implement project-specific premium motion systems with psychology, archetype playbooks, tokens, reduced motion, and browser verification. |
-| `pdf-vector-engine` | Ultimate zero-distortion PDF engine for vector-preserving stream compression into exact target byte windows, lossless merging, page transformations, and high-fidelity rendering. |
-| `score2md` | Convert MusicXML, MXL, ABC, MIDI, score PDFs/images, audio, video, and YouTube sources into playable Markdown ABC with verification reports and guarded media preflight. |
-| `skill-ship` | Audit, scaffold, adopt, and publish agent skills to this marketplace with verified owner-only commits, telemetry stripping for third-party skills, and the full npm release chain. |
-| `presscraft` | Transform Markdown, HTML, and code into pristine publication-grade PDFs with AST-driven macOS code windows, zero shrinkage, and verbatim fidelity. |
-| `browser-triage` | Diagnose and surgically remediate Chromium and Brave UI freezes, event hijacking, and storage corruption without user data loss. |
-| `wpcraft` | Flawlessly transform any WordPress site into an agency-grade, motion-engineered web experience using Full Site Editing block themes while preserving 100% visual CMS editability in the WordPress Site Editor. |
-| `apex-bug-hunter` | Autonomous 8-pass differential code review, deep bug hunting, AST blast-radius audit, tight-loop bug diagnosis, and zero-regression surgical remediation engine. |
-| `merge-gate` | Pre-flight production merge gatekeeper for pull requests and branches with full-project diff comparison, AST blast-radius auditing, UI/taste gates, backend security, and humanized review comments. |
-| `local-systematic-verification-ocr` | Precision-first document transcription and mathematical OCR for non-OCR PDFs and images with 12-level systematic verification, multi-engine cross-checking, and zero-hallucination guarantees. |
-| `gemini-skill-packager` | Transpile, sanitize, validate, and package any agent skill into a zero-rejection lossless ZIP bundle for gemini.google.com. |
-| `indian-legal-verification` | Master Indian legal writer, advisor, and verification engine for drafting fully validated emails, notices, and complaints. |
-| `universal-video-downloader` | Multi-quality public media and stream downloader for YouTube, Vimeo, Twitch, and direct HLS/DASH streams with REA evidence probing and lossless merging. |
-| `brand-naming` | Strategic brand naming — generate names from a brief or evaluate existing candidates using SMILE & SCRATCH, phonosemantics, Naming Matrix, Neumeier, and Catchword frameworks. |
-| `readable-pdf` | Turn any Markdown document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of equations, definitions, key results and cautions. |
-| `logocraft` | Design, build, optimize, and verify minimalist SVG logos, brand marks, monograms, favicons, and optional app-icon tiles from briefs, sketches, or raster sources. |
-| `financial-rti-filer` | Draft, verify, and compile filing-ready Initial RTI applications (Section 6(1)) and First Appeals (Section 19(1)) on `rtionline.gov.in` against RBI and PSU banks with Second Brain tracking, Gmail `view=pt` print links, signature flattening, and signed under-1-MB vector PDFs. |
-| `cic-second-appeal` | Draft, verify, and package CIC Second Appeals (Section 19(3)) and concurrent Complaints (Section 18(1)) under Rule 8 on `dss.cic.gov.in` with auto-fetch portal copy, strict PDF 1.4 `Sec_Appl.pdf` signature split, and advance-service emails. |
-| `rti-filer` | Draft, verify, and compile universal Initial Right to Information (RTI Act, 2005) applications (Section 6(1), including Section 7(1) 48-hour Life and Liberty provisos) and First Appeals (Section 19(1)) for `rtionline.gov.in`, all 28 State and 8 Union Territory portals, and postal public authorities under Section 2(h) with zero-document research and under-1-MB vector PDFs. |
-| `rti-second-appeal` | Draft, verify, and assemble universal Second Appeals (Section 19(3)) and Complaints (Section 18(1)) under Rule 8 of the RTI Rules, 2012 and Regulation 10 of the CIC Management Regulations, 2007 for `dss.cic.gov.in` and State Information Commissions with First Appeal auto-fetch, 460-to-490-word National Informatics Centre (NIC) ASCII copy, PDF 1.4 `Sec_Appl.pdf`, and advance-service emails. |
-| `exam-predictor` | Predict ranked exam questions from previous year papers, the textbook, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
-| `cbse-exam-predictor` | Predict ranked CBSE Class 11 and 12 exam questions from previous year papers, NCERT textbooks, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF. |
+| `agy-skill-installer` | Install agent skills into Anti-Gravity IDE with YAML frontmatter validation, dual-root provisioning, security scanning, and slash command setup. |
+| `apex-bug-hunter` | Run 8-pass differential pull request reviews, AST blast-radius checks, MCP schema audits, and surgical branch fixes. |
+| `ars` | Apply classical composition, geometric grids, chiaroscuro value staging, and anti-slop direction to visual and interactive briefs. |
+| `brand-naming` | Generate and score brand name candidates using SMILE & SCRATCH, phonosemantics, Naming Matrix, Neumeier, and Catchword frameworks. |
+| `browser-triage` | Diagnose and fix Chromium and Brave UI freezes, capture-phase extension listeners, GPU shader cache issues, and LevelDB storage stalls. |
+| `cbse-exam-predictor` | Rank predicted CBSE Class 11 and 12 study questions from previous year papers, NCERT textbooks, and blueprints, then build a questions-only PDF. |
+| `cic-second-appeal` | Draft and package CIC Second Appeals (Section 19(3)) and Section 18(1) Complaints under Rule 8 on `dss.cic.gov.in` with PDF 1.4 `Sec_Appl.pdf`. |
+| `claude-md-init` | Scaffold or update a project's `CLAUDE.md` with a live repo snapshot and rules for owner-only attribution and verified commits. |
+| `delink-github` | Isolate copied repositories by stripping inherited Git history, GitHub workflow files, stale metadata, and author contacts before a clean init. |
+| `exam-predictor` | Rank candidate study questions from previous year papers, textbooks, and blueprints with SETTER scoring and a questions-only PDF output. |
+| `financial-rti-filer` | Draft, format, and compile Initial RTIs (Section 6(1)) and First Appeals (Section 19(1)) for RBI and PSU banks on `rtionline.gov.in` under 1 MB. |
+| `gemini-skill-packager` | Transpile, sanitize, validate, and package agent skills into ZIP bundles meeting gemini.google.com upload limits. |
+| `gh-ready` | Prepare repositories for GitHub release with README product structure, AEO/SEO metadata, CI, CodeQL, Dependabot, community files, and npm provenance. |
+| `indian-legal-verification` | Analyze correspondence histories and draft structured emails, notices, and complaints citing Indian statutory provisions as a drafting aid. |
+| `local-systematic-verification-ocr` | Transcribe non-OCR PDFs and mathematical document images with 12-level multi-engine cross-checking (PaddleOCR, RapidOCR, Tesseract). |
+| `logocraft` | Design, optimize, and verify minimalist SVG logos, monochrome marks, multi-size favicons, and optional app-icon tiles. |
+| `magento-team-lead` | Lead Magento Open Source and Adobe Commerce architecture, code reviews, debugging, delivery planning, and release readiness. |
+| `merge-gate` | Execute pre-flight branch audits against `main` with AST blast-radius checks, UI/taste gates, backend security checks, and tri-state verdicts. |
+| `motioncraft` | Design, audit, and implement accessible, GPU-composited interface motion systems with motion intent maps, tokens, and reduced-motion variants. |
+| `pdf-vector-engine` | Compress vector PDFs into target byte windows, merge documents cleanly, and keep text readable at high zoom levels. |
+| `presscraft` | Convert Markdown, HTML, and code into structured PDFs with macOS code windows, typography control, and page-scaling checks. |
+| `readable-pdf` | Build A4 PDFs from Markdown with balanced Bionic reading and semantic highlighting for equations, definitions, key results, and cautions. |
+| `rti-filer` | Draft and compile universal Initial RTIs (Section 6(1), including Section 7(1) 48-hour provisos) and First Appeals (Section 19(1)) across Section 2(h) authorities. |
+| `rti-second-appeal` | Draft and assemble universal Second Appeals (Section 19(3)) and Complaints (Section 18(1)) for `dss.cic.gov.in` and State Information Commissions. |
+| `score2md` | Convert MusicXML, MXL, ABC, MIDI, score PDFs, audio, and video sources into playable Markdown ABC notation with media preflight checks. |
+| `skill-ship` | Audit, adopt (stripping telemetry), scaffold, and publish agent skills into `imsovikde/souvik-skills` with verified commits and npm release checks. |
+| `universal-video-downloader` | Probe and download public YouTube, Vimeo, Twitch, HLS, and DASH streams with format verification, FFmpeg merging, archive tracking, and 18+ age gating. |
+| `wpcraft` | Customize WordPress Full Site Editing block themes (such as Frost) with `theme.json` tokens, canvas motion, and REST/WP-CLI automation. |
 
 ## Cross-Agent Install
 
-Use the `skills` CLI when installing directly from this GitHub repository into an agent. Replace `<agent>` with the agent slug you use, such as `codex`, `claude-code`, `cursor`, or `gemini-cli`. Replace `<agent-cli>` with the command that starts the agent when trying a skill once.
+Use the `skills` CLI when installing directly from GitHub into an agent. Replace `<agent>` with `codex`, `claude-code`, `cursor`, `gemini-cli`, `opencode`, `antigravity`, or `github-copilot`. Replace `<agent-cli>` with the command that launches your agent when trying a skill once.
 
 ### Project Only
 
@@ -176,8 +238,7 @@ npx -y skills use imsovikde/souvik-skills@cbse-exam-predictor | <agent-cli>
 
 ## Claude Code Marketplace
 
-Install these skills directly inside Claude Code or Claude Cowork as a plugin marketplace. Add the
-marketplace once:
+Install these skills directly inside Claude Code or Claude Cowork as a plugin marketplace. Add the marketplace once:
 
 ```text
 /plugin marketplace add imsovikde/souvik-skills
@@ -222,28 +283,21 @@ Refresh to the latest catalog after new skills ship:
 /plugin marketplace update souvik-skills
 ```
 
-The marketplace catalog is defined in `.claude-plugin/marketplace.json`. Each entry sources its own
-`skills/<skill-name>` folder, and every one of those folders carries its own
-`.claude-plugin/plugin.json` so it is a self-describing plugin. The OpenAI Codex discovery manifest
-is `codex-plugin.json`.
+The marketplace catalog is defined in `.claude-plugin/marketplace.json`. Each entry sources its own `skills/<skill-name>` folder, and each folder carries its own `.claude-plugin/plugin.json` manifest. The OpenAI Codex discovery manifest is `codex-plugin.json`.
 
 ## Antigravity
 
-Antigravity uses the same `SKILL.md` standard as Claude Code, Codex, and Cursor, so every skill here
-works in Antigravity with no rewrite. Install one into the current workspace:
+Antigravity uses the same `SKILL.md` standard as Claude Code, Codex, and Cursor, so every skill works in Antigravity with no rewrite. Install one into the current workspace:
 
 ```bash
 npx -y skills add imsovikde/souvik-skills --skill <skill-name> --agent antigravity
 ```
 
-Antigravity discovers workspace skills in `.agents/skills/<skill-name>/` and global skills in
-`~/.gemini/antigravity/skills/<skill-name>/`, so copying a skill folder to either location also
-works. Because each skill folder ships its own `.claude-plugin/plugin.json` next to a `SKILL.md`,
-the same folder satisfies Antigravity's plugin layout as well.
+Antigravity discovers workspace skills in `.agents/skills/<skill-name>/` and global skills in `~/.gemini/antigravity/skills/<skill-name>/`, so copying a skill folder to either location also works.
 
 ## Codex Package Install
 
-Install one skill into Codex from the NPM package:
+Install one skill into Codex from the npm package:
 
 ```bash
 npx @imsovikde/skills install agy-skill-installer
@@ -288,13 +342,7 @@ List available skills:
 npx @imsovikde/skills list
 ```
 
-By default the installer copies skills into:
-
-```text
-%USERPROFILE%\.codex\skills
-```
-
-Set `CODEX_HOME` or pass `--dest <path>` to install elsewhere.
+By default the installer copies skills into `%USERPROFILE%\.codex\skills` on Windows or `~/.codex/skills` on macOS and Linux. Set `CODEX_HOME` or pass `--dest <path>` to install elsewhere.
 
 ## Use
 
@@ -303,59 +351,78 @@ After installation, restart Codex so the new skill metadata is loaded.
 Example prompts:
 
 ```text
-Use $ars to elevate this interface with Renaissance-level visual thinking, sacred harmonic geometry, chiaroscuro value staging, and dynamic equilibrium.
-Use $agy-skill-installer to install any skill into Anti-Gravity IDE with 100% fidelity, automated YAML frontmatter validation, and dual-root provisioning.
+Use $ars to review this interface with geometric grid alignment, value staging, and clear visual hierarchy.
+Use $agy-skill-installer to validate YAML frontmatter, run security checks, and install this skill into Anti-Gravity IDE.
 Use $claude-md-init to create or update this project's CLAUDE.md with a repo snapshot and owner-only, verified-commit rules.
-Use $delink-github to safely detach, rename, clean inherited metadata, purge GitHub linkage, and start clean local Git history for this repository.
-Use $gh-ready to make this project SEO-friendly, GitHub-ready, package-ready, and release-ready.
+Use $delink-github to preview and isolate a copied repository by removing inherited Git history, GitHub workflows, and stale metadata before adding a fresh license.
+Use $gh-ready to add AEO metadata, community files, CI checks, and release automation to this GitHub repository.
 Use $magento-team-lead to lead this Adobe Commerce implementation review.
-Use $motioncraft to design a project-specific premium motion system for this interface with a motion intent map, tokens, reduced-motion variants, and browser verification.
-Use $pdf-vector-engine to compress, merge, or transform this PDF document into the required target size window without degrading vector text quality or glyph sharpness under extreme zoom.
+Use $motioncraft to design an accessible motion system for this interface with a motion intent map, CSS tokens, and reduced-motion variants.
+Use $pdf-vector-engine to compress, merge, or calibrate this PDF document into the required target size window while keeping vector text crisp.
 Use $score2md to convert this MusicXML score into a verified playable Markdown ABC file.
 Use $score2md to convert this piano YouTube link only if the media preflight approves it, or explain how to override with --skip-preflight.
 Use $skill-ship to audit this skill, make it marketplace-compliant, and publish it to imsovikde/souvik-skills with a verified commit.
-Use $presscraft to transform this document into a pristine, publication-grade PDF with macOS code windows, custom typography, zero shrinkage, and 100% verbatim fidelity.
-Use $browser-triage to diagnose and surgically remediate Chromium and Brave UI freezes, event hijacking, and storage corruption without user data loss.
-Use $wpcraft to transform this WordPress site into an agency-grade, motion-engineered experience with FSE block themes, canvas physics, and 100% visual CMS preservation.
-Use $apex-bug-hunter to audit this pull request against main, detect latent bugs, verify external protocol schemas, and engineer surgical zero-regression fixes.
+Use $presscraft to convert this Markdown document into a formatted PDF with code windows, custom typography, and line-wrap checks.
+Use $browser-triage to diagnose and fix Chromium or Brave UI freezes, extension event hijacking, and storage stalls without deleting user data.
+Use $wpcraft to customize this WordPress FSE block theme with theme.json tokens and canvas motion while keeping Site Editor compatibility.
+Use $apex-bug-hunter to audit this pull request against main, detect latent bugs, verify external protocol schemas, and prepare targeted fixes.
 Use $merge-gate to evaluate this pull request against main, verify full-stack invariants, and determine the pre-merge verdict.
-Use $local-systematic-verification-ocr to transcribe this scanned PDF into verified Markdown with 100% verified-or-flagged coverage, multi-engine deterministic cross-checking, and symbol-by-symbol formula verification.
-Use $gemini-skill-packager to transpile, validate, and package this skill into a zero-rejection ZIP archive for gemini.google.com.
-Use $indian-legal-verification to conduct multi-level verification and draft legally compliant notices and complaints under Indian law.
-Use $universal-video-downloader to inspect, probe, and download this media stream in full high quality.
+Use $local-systematic-verification-ocr to transcribe this scanned PDF into verified Markdown with multi-engine OCR cross-checking and formula checks.
+Use $gemini-skill-packager to transpile, validate, and package this skill into a compliant ZIP archive for gemini.google.com.
+Use $indian-legal-verification to analyze correspondence and draft a formal notice or complaint under Indian law for review before filing.
+Use $universal-video-downloader to inspect, probe, and download this public media stream in the selected quality.
 Use $brand-naming to generate strategic name candidates from a brief or evaluate and score existing names for this brand.
-Use $readable-pdf to turn this document into a beautiful, easy-to-read A4 PDF with balanced Bionic reading and semantic background highlighting of the important things.
-Use $logocraft to design, optimize, and verify a minimalist SVG logo, transparent favicon bundle, and monochrome variants for this brand.
-Use $financial-rti-filer to verify case records across Second Brain, Gmail, and Google Drive, draft a portal-ready Initial RTI or First Appeal within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF.
-Use $cic-second-appeal with the Disposed First Appeal Registration Number to audit all prior RTI stages, verify 460 to 490 word NIC-safe copy, build compliant Sec_Appl.pdf (PDF 1.4), and draft the Rule 8 advance-service email.
-Use $rti-filer to research the competent public authority under Section 2(h), draft a portal-safe Initial RTI (Section 6(1)) or First Appeal (Section 19(1)) within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF.
-Use $rti-second-appeal with the Disposed First Appeal Registration Number to verify auto-fetch scope on dss.cic.gov.in, draft a 460-to-490-word NIC-safe summary, assemble strict PDF 1.4 Sec_Appl.pdf, and prepare the Regulation 10 advance-service email.
-Use $exam-predictor to predict the ranked exam questions for this exam from its previous year papers, textbook, and blueprint, with a questions-only PDF.
-Use $cbse-exam-predictor to predict the ranked CBSE Class 11 or 12 exam questions for this subject from its previous year papers, NCERT textbook, and blueprint, with a questions-only PDF.
+Use $readable-pdf to turn this Markdown document into an A4 PDF with Bionic reading and semantic highlighting.
+Use $logocraft to design, optimize, and verify a minimalist SVG logo, favicon bundle, and monochrome variants for this brand.
+Use $financial-rti-filer to draft a portal-ready Initial RTI or First Appeal within 2,750 to 2,980 characters and compile a signed under-1-MB PDF.
+Use $cic-second-appeal with the Disposed First Appeal Registration Number to audit prior RTI stages, verify 460-to-490-word NIC-safe copy, build PDF 1.4 Sec_Appl.pdf, and draft the Rule 8 advance-service email.
+Use $rti-filer to research the competent public authority under Section 2(h), draft an Initial RTI or First Appeal within 2,750 to 2,980 characters, and compile an under-1-MB PDF.
+Use $rti-second-appeal with the Disposed First Appeal Registration Number to verify auto-fetch scope on dss.cic.gov.in, draft a 460-to-490-word summary, build PDF 1.4 Sec_Appl.pdf, and prepare the Regulation 10 email.
+Use $exam-predictor to rank candidate study questions for this exam from previous year papers, textbook, and blueprint as a questions-only PDF.
+Use $cbse-exam-predictor to rank candidate CBSE Class 11 or 12 study questions from previous year papers, NCERT textbook, and blueprint as a questions-only PDF.
 ```
+
+## Frequently Asked Questions
+
+### How does Souvik Skills keep per-skill versions isolated?
+
+`scripts/sync-skill-versions.mjs` computes a SHA-256 content hash of each `skills/<skill-name>/` directory (excluding `CHANGELOG.md` and self-referential version fields) and stores the baseline in `skill-versions.lock.json`. Editing a single skill bumps only that skill's `plugin.json`, `CHANGELOG.md`, and catalog entry while leaving the other 27 skills unchanged.
+
+### How can I author a compliant skill for this repository?
+
+Start from the [compliant SKILL.md starter template gist](https://gist.github.com/imsovikde/09e7d7fcd0796539f58749e3e534d22a) and review [`guidance.md`](guidance.md) and [`NAMING.md`](NAMING.md). Each skill needs a lowercase kebab-case folder name matching its `SKILL.md` frontmatter `name`, a `description` of at least 40 characters, `agents/openai.yaml` with `$<skill-name>` in `default_prompt`, and `.claude-plugin/plugin.json`.
+
+### Do skills send telemetry or phone home?
+
+No. Skills do not embed analytics SDKs or background telemetry beacons, and `skills/skill-ship/scripts/preflight.cjs` flags tracking indicators during skill audits. Skills execute inside your agent environment, and tools that require network access (such as `universal-video-downloader`, `wpcraft`, `exam-predictor`, `cbse-exam-predictor`, `agy-skill-installer`, `score2md`, and Indian RTI/legal skills) perform outbound requests only when you invoke them.
+
+### Where can I inspect the full AI-readable corpus?
+
+Read [`llms.txt`](llms.txt) for the curated index or [`llms-full.txt`](llms-full.txt) for the concatenated skill specification corpus. Both files are also served at `https://souvik-skills.vercel.app/llms.txt` and `https://souvik-skills.vercel.app/llms-full.txt`.
 
 ## Repository Standard
 
 This repository follows the Souvik Skills standard:
 
-- `guidance.md` defines the skill directory rules.
-- `AGENTS.md` tells future agents how to create and maintain skills here.
-- `NAMING.md` explains how skill and repository names are chosen.
-- `LICENSE` grants MIT usage rights.
-- `package.json` exposes the one-line NPM installer.
+- [`guidance.md`](guidance.md) defines the skill directory and installer rules.
+- [`AGENTS.md`](AGENTS.md) tells coding agents how to create, verify, and ship skills.
+- [`NAMING.md`](NAMING.md) explains how skill and repository names are chosen.
+- [`DESIGN.md`](DESIGN.md) and [`MOTION.md`](MOTION.md) govern the static marketplace UI and motion system.
+- [`LICENSE`](LICENSE) grants MIT usage rights.
 
-Do not create `context.md`. Use `guidance.md` as the durable repository guide.
+Do not create `context.md`.
 
 ## Development
 
-Install dependencies, run the marketplace, and verify the repo:
+Install dependencies, validate all skills, run all test suites, and build the static marketplace:
 
 ```bash
 npm install
-npm run dev
 npm run validate:skills
+npm run skills:check
 npm test
 npm run build
+npm pack --dry-run
 ```
 
 Smoke-test the installer locally:
@@ -363,21 +430,30 @@ Smoke-test the installer locally:
 ```bash
 node bin/souvik-skills.cjs list
 node bin/souvik-skills.cjs install all --dest ./tmp/codex-skills --force
+npm run audit:gh-ready
 npm run audit:motioncraft
 ```
 
 ## Deployment
 
-See [`docs/deployment.md`](docs/deployment.md) for Vercel, Cloudflare Pages, and NPM release commands.
+See [`docs/deployment.md`](docs/deployment.md) for Vercel, Cloudflare Pages, and npm OIDC trusted publishing release commands, and [`docs/local-commit-setup.md`](docs/local-commit-setup.md) for local commit signing.
 
-## Support And Troubleshooting
+## Contributing and Support
 
-- If `npx -y skills add ...` fails, confirm GitHub can access `imsovikde/souvik-skills` and rerun the command.
-- If `npx @imsovikde/skills ...` fails, verify the npm package with `npm view @imsovikde/skills version`.
-- If Codex does not show a newly installed skill, restart Codex after installation.
-- For bugs or feature requests, use the GitHub issue templates.
-- For security concerns, follow `SECURITY.md` instead of opening a public issue.
+Browse open [`good first issue`](https://github.com/imsovikde/souvik-skills/labels/good%20first%20issue) and [`help wanted`](https://github.com/imsovikde/souvik-skills/labels/help%20wanted) tickets or read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. Ask usage questions in [GitHub Discussions](https://github.com/imsovikde/souvik-skills/discussions) or follow [`SUPPORT.md`](SUPPORT.md).
+
+## Sponsor
+
+Support ongoing maintenance and new open-source skills through [GitHub Sponsors](https://github.com/sponsors/imsovikde).
+
+## Security
+
+Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/imsovikde/souvik-skills/security/advisories/new) or follow [`SECURITY.md`](SECURITY.md) instead of opening a public issue.
+
+## Citation
+
+If you reference Souvik Skills in documentation or research, use the GitHub Cite this repository sidebar entry or [`CITATION.cff`](CITATION.cff).
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [`LICENSE`](LICENSE).

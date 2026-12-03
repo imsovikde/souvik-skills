@@ -1,5 +1,6 @@
 import { ArrowRight, Boxes, Code2, Sparkles } from "lucide-react";
 import Link from "next/link";
+import pkg from "@/package.json";
 import { CopyButton } from "@/components/copy-button";
 import { InstallCard } from "@/components/install-card";
 import { SkillCard } from "@/components/skill-card";
@@ -13,14 +14,77 @@ export default function HomePage() {
     .slice(0, 3);
   const siteHost = new URL(siteUrl).hostname;
 
+  const softwareJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: "Souvik Skills",
+    description:
+      "Self-contained AI agent skills directory for Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with an npm CLI and Next.js catalog.",
+    codeRepository: githubUrl,
+    url: siteUrl,
+    license: "https://opensource.org/license/mit",
+    version: pkg.version,
+    programmingLanguage: ["JavaScript", "Python"],
+    author: {
+      "@type": "Person",
+      name: "Souvik Dey",
+      url: "https://github.com/imsovikde"
+    }
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How does Souvik Skills keep per-skill versions isolated?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "scripts/sync-skill-versions.mjs computes a SHA-256 content hash of each skills/<skill-name>/ directory and tracks baselines in skill-versions.lock.json. Editing one skill bumps only that skill's plugin.json, CHANGELOG.md, and catalog entry."
+        }
+      },
+      {
+        "@type": "Question",
+        name: "How can I author a compliant skill for this repository?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Each skill needs a lowercase kebab-case folder under skills/ matching SKILL.md frontmatter name, a description of at least 40 characters, agents/openai.yaml with the default_prompt mentioning $<skill-name>, and .claude-plugin/plugin.json."
+        }
+      },
+      {
+        "@type": "Question",
+        name: "Do skills send telemetry or phone home?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. Skills do not embed analytics or background telemetry beacons. Workflows run inside your agent environment, and skills that require network access (such as public media probing, external REST APIs, or public portal lookups) perform outbound requests only when invoked."
+        }
+      },
+      {
+        "@type": "Question",
+        name: "Where can I inspect the full AI-readable corpus?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Machine-readable discovery files are published at /llms.txt and /llms-full.txt alongside CITATION.cff at the repository root."
+        }
+      }
+    ]
+  };
+
   return (
     <div id="content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([softwareJsonLd, faqJsonLd]).replace(/</g, "\\u003c")
+        }}
+      />
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">Souvik Skills / agent marketplace</p>
             <h1>Souvik Skills</h1>
-            <p className="lede">Marketplace-ready agent skills by Souvik Dey, generated from the repository itself.</p>
+            <p className="lede">Self-contained AI agent skills by Souvik Dey, generated from the repository itself.</p>
             <p className="muted">
               Browse independent skill pages, copy install commands for multiple agents, and understand exactly what each
               workflow adds before installing it.
