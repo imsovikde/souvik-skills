@@ -4,7 +4,7 @@
 
 ## Repository Overview
 
-Souvik Skills packages 29 self-contained AI agent skills for Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot.
+Souvik Skills packages 30 self-contained AI agent skills for Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot.
 Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `description` YAML frontmatter), `agents/openai.yaml`, `.claude-plugin/plugin.json`, and `CHANGELOG.md`.
 
 ## Authorized Scope And Intended Use
@@ -288,6 +288,18 @@ Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `descript
 - Default Prompt: `Use $pdf-vector-engine to compress, merge, or transform this PDF document into the required target size window without degrading vector text quality or glyph sharpness under high zoom levels.`
 - Resources: 3 references, 5 scripts, 0 assets
 - Description: Vector-preserving PDF tool for stream compression into exact target byte windows (e.g. 1.8-2.0 MB for RBI/statutory portals), lossless PDF merging, page transformations, and high-fidelity rendering without text degradation under 1000% zoom. Use whenever compressing, resizing, merging, or converting PDFs where legal readability, vector sharpness, or strict size budgets are required.
+
+### pr-pilot (v0.1.0)
+- Display Name: PR Pilot
+- Category: Bug Hunting & Review
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/pr-pilot/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/pr-pilot/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/pr-pilot
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill pr-pilot --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install pr-pilot`
+- Default Prompt: `Use $pr-pilot to audit all open pull requests (or PR #N), run the Dual Safety and Productivity gate with exact headRefOid CI checks, convert blocked PRs to Draft instead of closing them, and merge verified clean PRs into main.`
+- Resources: 2 references, 2 scripts, 0 assets
+- Description: Autonomous PR queue triage, Dependabot and fork supply-chain auditing, Dual Safety and Productivity evaluation, exact headRefOid CI locking, interactive conflict grilling, and non-destructive Draft fallback for GitHub repositories. Use when reviewing, auditing, triaging, or merging one pull request or all open pull requests into main.
 
 ### presscraft (v0.20.2)
 - Display Name: Presscraft

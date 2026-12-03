@@ -214,6 +214,13 @@
       "path": "skills/gh-max",
       "manifest": "skills/gh-max/SKILL.md",
       "agent": "skills/gh-max/agents/openai.yaml"
+    },
+    {
+      "name": "pr-pilot",
+      "version": "0.1.0",
+      "path": "skills/pr-pilot",
+      "manifest": "skills/pr-pilot/SKILL.md",
+      "agent": "skills/pr-pilot/agents/openai.yaml"
     }
   ]
 }
