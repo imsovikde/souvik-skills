@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "<PROJECT_TITLE>"
+message: "If you use this software in your work, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: "<FIRST_NAME>"
+    family-names: "<LAST_NAME>"
+repository-code: "https://github.com/<OWNER>/<REPO>"
+url: "https://github.com/<OWNER>/<REPO>"
+license: MIT
+version: "0.1.0"
+date-released: "2026-01-01"
+keywords:
+  - "<topic-one>"
+  - "<topic-two>"

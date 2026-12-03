@@ -24,16 +24,16 @@ The only installer runtime environment variable is `CODEX_HOME`, documented alon
 | Script | Underlying Command | Purpose |
 | --- | --- | --- |
 | `npm run dev` | `next dev` | Runs the interactive marketplace locally during UI work |
-| `npm run build` | `next build` | Generates all 40 static routes, `robots.txt`, and `sitemap.xml` inside `out/` |
+| `npm run build` | `next build` | Generates all 41 static routes, `robots.txt`, and `sitemap.xml` inside `out/` |
 | `npm run validate:skills` | `node scripts/validate-skills.cjs` | Verifies skill schemas, `openai.yaml`, PII/path hygiene, and README/manifest parity |
 | `npm run skills:sync` | `node scripts/sync-skill-versions.mjs` | Computes SHA-256 skill hashes, bumps modified skills, updates lockfile & catalogs |
 | `npm run skills:check` | `node scripts/sync-skill-versions.mjs --check` | Verifies lockfile hashes and manifest version alignment cleanly |
 | `npm run skills:versions` | `node scripts/sync-skill-versions.mjs --list` | Prints all tracked skill versions from disk |
-| `npm test` | Chained Node.js + Python suite | Runs `validate:skills`, `test:versioning`, and 20 skill test/audit scripts across the catalog |
+| `npm test` | Chained Node.js + Python suite | Runs `validate:skills`, `test:versioning`, and 21 skill test/audit scripts across the catalog |
 | `npm run audit:gh-ready` | `node skills/gh-ready/scripts/audit-gh-ready.cjs .` | Scores repository documentation, CI, security, package metadata, and AEO readiness out of 50 |
 | `npm pack --dry-run` | npm CLI pack check | Lists the exact file set included in the `@imsovikde/skills` tarball |
 
-Additional skill-specific test scripts in `package.json`: `test:versioning`, `test:delink-github`, `test:score2md`, `test:claude-md-init`, `test:skill-ship`, `test:pdf-vector-engine`, `test:local-systematic-verification-ocr`, `test:gemini-skill-packager`, `test:indian-legal-verification`, `test:readable-pdf`, `test:logocraft`, `test:exam-predictor`, `test:cbse-exam-predictor`, `test:financial-rti-filer`, `test:cic-second-appeal`, `test:rti-filer`, `test:rti-second-appeal`, plus structural audits `audit:motioncraft`, `audit:presscraft`, `audit:ars`, `audit:wpcraft`, `audit:apex-bug-hunter`, and `audit:merge-gate`.
+Additional skill-specific test scripts in `package.json`: `test:versioning`, `test:delink-github`, `test:score2md`, `test:claude-md-init`, `test:skill-ship`, `test:pdf-vector-engine`, `test:local-systematic-verification-ocr`, `test:gemini-skill-packager`, `test:indian-legal-verification`, `test:readable-pdf`, `test:logocraft`, `test:exam-predictor`, `test:cbse-exam-predictor`, `test:financial-rti-filer`, `test:cic-second-appeal`, `test:rti-filer`, `test:rti-second-appeal`, `test:gh-max`, plus structural audits `audit:motioncraft`, `audit:presscraft`, `audit:ars`, `audit:wpcraft`, `audit:apex-bug-hunter`, and `audit:merge-gate`.
 
 ## How are GitHub Actions workflows structured?
 

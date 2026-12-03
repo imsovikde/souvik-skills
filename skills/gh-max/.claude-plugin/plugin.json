@@ -1,0 +1,19 @@
+{
+  "name": "gh-max",
+  "version": "0.1.0",
+  "description": "Audit and maximize every GitHub repository surface across Code, Issues, Pull requests, Agents, Actions, Projects, Wiki, Discussions, Security and quality, About, Topics, and Companion Gists with AEO-first docs, token-locked anti-slop visuals, and honest checks.",
+  "author": {
+    "name": "Souvik Dey",
+    "email": "imsovikde@gmail.com"
+  },
+  "homepage": "https://souvik-skills.vercel.app/skills/gh-max",
+  "repository": "https://github.com/imsovikde/souvik-skills",
+  "license": "MIT",
+  "keywords": [
+    "github",
+    "aeo",
+    "seo",
+    "security",
+    "social-preview"
+  ]
+}

@@ -1,6 +1,6 @@
 # Skill Catalog and Capabilities
 
-Souvik Skills ships 28 self-contained agent skills across nine functional categories inferred dynamically by `lib/skills.js`. Across the catalog, 16 skills include Python (`3.12+`) automation scripts, 14 include Node.js/JavaScript helpers (4 use both Python and Node.js), and 2 (`brand-naming`, `magento-team-lead`) ship pure prompt and reference specifications.
+Souvik Skills ships 29 self-contained agent skills across nine functional categories inferred dynamically by `lib/skills.js`. Across the catalog, 17 skills include Python (`3.12+`) automation scripts, 14 include Node.js/JavaScript helpers (4 use both Python and Node.js), and 2 (`brand-naming`, `magento-team-lead`) ship pure prompt and reference specifications.
 
 ## How are skills grouped across the catalog?
 
@@ -14,7 +14,7 @@ Souvik Skills ships 28 self-contained agent skills across nine functional catego
 | Exam Preparation | 2 | `cbse-exam-predictor`, `exam-predictor` | Ranked practice question sets and questions-only PDFs |
 | Interface Motion | 3 | `ars`, `motioncraft`, `wpcraft` | Geometric compositions, accessible CSS motion systems, WordPress FSE block customizations |
 | Legal & Compliance | 5 | `cic-second-appeal`, `financial-rti-filer`, `indian-legal-verification`, `rti-filer`, `rti-second-appeal` | Portal-ready RTI filings, PDF 1.4 packages, statutory drafting checklists |
-| Music Conversion & Repo Safety & Release | 5 | `score2md`, `delink-github`, `claude-md-init`, `gh-ready`, `skill-ship` | Playable Markdown ABC scores, clean git histories, `CLAUDE.md`, GitHub readiness audits |
+| Music Conversion & Repo Safety & Release | 6 | `score2md`, `delink-github`, `claude-md-init`, `gh-max`, `gh-ready`, `skill-ship` | Playable Markdown ABC scores, clean git histories, `CLAUDE.md`, full-surface GitHub maximization, readiness audits |
 
 ## What does every skill in the catalog provide?
 
@@ -34,6 +34,7 @@ Every version, resource count, and runtime in the table below reflects the curre
 | [`exam-predictor`](https://souvik-skills.vercel.app/skills/exam-predictor/) | `0.1.0` | Exam Preparation | Python + Node.js | 1 ref, 5 scripts, 1 asset, 2 examples | Score candidate study topics across past papers, textbooks, and blueprints into PDF sets. |
 | [`financial-rti-filer`](https://souvik-skills.vercel.app/skills/financial-rti-filer/) | `0.20.1` | Legal & Compliance | Python `3.12+` | 2 refs, 3 scripts, 1 asset | Draft and compile under-1-MB Initial RTIs and First Appeals for RBI and PSU banks. |
 | [`gemini-skill-packager`](https://souvik-skills.vercel.app/skills/gemini-skill-packager/) | `0.20.1` | Agent Workflow | Python `3.12+` | 3 refs, 4 scripts | Transpile, sanitize, validate, and ZIP-package agent skills for `gemini.google.com`. |
+| [`gh-max`](https://souvik-skills.vercel.app/skills/gh-max/) | `0.1.0` | Release Readiness | Python `3.12+` | 4 refs, 5 scripts, 3 assets | Maximize every GitHub surface with AEO-first docs, token-locked anti-slop visuals, Wiki/Discussions/Agents setup, and security workflows. |
 | [`gh-ready`](https://souvik-skills.vercel.app/skills/gh-ready/) | `0.20.2` | Release Readiness | Node.js | 1 ref, 1 script, 9 assets | Audit and configure GitHub metadata, AEO feeds, CI checks, and release readiness (50-point rubric). |
 | [`indian-legal-verification`](https://souvik-skills.vercel.app/skills/indian-legal-verification/) | `0.20.1` | Legal & Compliance | Python `3.12+` | 5 refs, 2 scripts | Audit correspondence histories and draft structured notices and complaints under Indian law. |
 | [`local-systematic-verification-ocr`](https://souvik-skills.vercel.app/skills/local-systematic-verification-ocr/) | `0.20.2` | Documentation | Python `3.12+` | 4 refs, 2 scripts, 2 examples | Transcribe non-OCR PDFs and math images with multi-engine OCR cross-verification. |
