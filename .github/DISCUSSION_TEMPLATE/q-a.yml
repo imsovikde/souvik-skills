@@ -1,0 +1,31 @@
+title: "[Q&A] "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask usage, install, or workflow questions about any skill in Souvik Skills. For reproducible bugs, open a Bug Report issue instead.
+  - type: input
+    id: skill-or-surface
+    attributes:
+      label: Skill or CLI surface
+      description: Name the skill folder, CLI command, or marketplace page involved.
+      placeholder: "Example: gh-ready or npx @imsovikde/skills install all"
+    validations:
+      required: true
+  - type: textarea
+    id: question-details
+    attributes:
+      label: Question details
+      description: Describe what you want to do, what you ran, and what output or behavior you saw.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Agent and environment
+      description: Which agent harness, OS, and Node.js version are you using?
+      placeholder: "Example: Claude Code / Codex / Cursor, Windows 11, Node 22"
+    validations:
+      required: false

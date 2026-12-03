@@ -23,6 +23,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Check out PR head
@@ -40,11 +41,13 @@ jobs:
 
       - name: Check and sync only changed skills
         id: sync
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          if node scripts/sync-skill-versions.mjs --check --base "origin/${{ github.base_ref }}"; then
+          if node scripts/sync-skill-versions.mjs --check --base "origin/$BASE_REF"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            node scripts/sync-skill-versions.mjs --base "origin/${{ github.base_ref }}"
+            node scripts/sync-skill-versions.mjs --base "origin/$BASE_REF"
             node scripts/validate-skills.cjs
             if [ -n "$(git status --porcelain)" ]; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -55,17 +58,20 @@ jobs:
 
       - name: Commit synced skill version manifests
         if: steps.sync.outputs.changed == 'true'
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           git config user.name "Souvik Dey"
           git config user.email "imsovikde@gmail.com"
-          git add -A
+          git add -- skills/ skill-versions.lock.json .claude-plugin/marketplace.json codex-plugin.json
           git commit -m "chore(skills): sync independent skill versions and lockfile"
-          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          git push origin "HEAD:$HEAD_REF"
 
   tag-and-release-updated-skills:
     name: Tag and release updated skills on main
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'imsovikde/souvik-skills'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Check out repository history
@@ -73,6 +79,11 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
 
       - name: Create per-skill annotated tags and releases
         env:

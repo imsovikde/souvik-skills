@@ -13,6 +13,7 @@ jobs:
   verify:
     name: Validate and build
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: Check out repository
@@ -32,7 +33,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python test dependencies
-        run: python -m pip install --upgrade pip pypdf pillow pypdfium2
+        run: python -m pip install --upgrade pip "pypdf>=7.0,<8" "pillow>=11.0,<14" "pypdfium2>=5.0,<6"
 
       - name: Install dependencies
         run: npm ci
@@ -40,12 +41,44 @@ jobs:
       - name: Validate skills & zero-PII hygiene
         run: npm run validate:skills
 
+      - name: Audit repository readiness & secret hygiene
+        run: |
+          npm run audit:gh-ready
+          node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+            const tracked = execFileSync("git", ["ls-files"], { encoding: "utf8" }).split(/\r?\n/).filter(Boolean);
+            const patterns = [
+              { label: "npm token", re: new RegExp("npm_" + "[A-Za-z0-9]{20,}") },
+              { label: "GitHub token", re: new RegExp("gh[pousr]_" + "[A-Za-z0-9_]{20,}") },
+              { label: "AWS key", re: new RegExp("AKIA" + "[0-9A-Z]{16}") },
+              { label: "private key", re: new RegExp("-----BEGIN (?:RSA |OPENSSH |EC |DSA |ENCRYPTED )?PRIVATE KEY-----[\\r\\n]+[A-Za-z0-9+/=-]{16,}") }
+            ];
+            for (const f of tracked) {
+              if (!/\.(md|txt|ya?ml|json|cff|js|cjs|mjs|ts|tsx|jsx|py|sh|html|css)$/i.test(f)) continue;
+              if (f.includes("preflight.cjs") || f.includes("audit-gh-ready.cjs")) continue;
+              const text = fs.readFileSync(f, "utf8");
+              for (const p of patterns) {
+                if (p.re.test(text)) {
+                  console.error(`ERROR: ${f} matched ${p.label}`);
+                  process.exit(1);
+                }
+              }
+            }
+            console.log(`Scanned ${tracked.length} tracked files with 0 secret pattern matches.`);
+          '
+
       - name: Enforce independent version bump on changed skills
         if: github.event_name == 'pull_request' && github.base_ref != ''
-        run: node scripts/sync-skill-versions.mjs --check --base "origin/${{ github.base_ref }}"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node scripts/sync-skill-versions.mjs --check --base "origin/$BASE_REF"
 
       - name: Run tests
         run: npm test
 
       - name: Build static marketplace
         run: npm run build
+
+      - name: Verify npm package tarball contents
+        run: npm pack --dry-run

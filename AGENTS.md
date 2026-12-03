@@ -14,6 +14,26 @@ Before creating or changing a skill, read `guidance.md` and `NAMING.md`. Do not 
 - License: MIT
 - Current public skill names are derived from the `skills/` directory, not hard-coded in this guide.
 
+## Repository Layout And Protected Files
+
+- `skills/<skill-name>/`: self-contained skills (`SKILL.md`, `agents/openai.yaml`, `.claude-plugin/plugin.json`, `CHANGELOG.md`, optional `references/`, `scripts/`, `assets/`).
+- `bin/souvik-skills.cjs`: npm CLI installer (`list`, `install <skill|all> [--dest <path>] [--force]`).
+- `scripts/`: `validate-skills.cjs`, `sync-skill-versions.mjs`, `test_sync_skill_versions.mjs`, `install-hooks.mjs`.
+- `app/`, `components/`, `lib/`, `public/`: Next.js static export marketplace (`output: "export"`).
+- `.github/`: `copilot-instructions.md`, `instructions/*.instructions.md`, `agents/*.agent.md`, `ISSUE_TEMPLATE/*.yml`, `DISCUSSION_TEMPLATE/*.yml`, `workflows/*.yml`, `FUNDING.yml`, `release.yml`, `CODEOWNERS`, `dependabot.yml`.
+- Root AEO and metadata files: `llms.txt`, `llms-full.txt`, `CITATION.cff`, `SECURITY.md`, `CONTRIBUTING.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`.
+- Protected files that must stay synchronized via scripts rather than manual guesswork: `LICENSE`, `skill-versions.lock.json`, `.claude-plugin/marketplace.json`, `codex-plugin.json`.
+- Final verification gate before finishing any repository task:
+
+```bash
+npm run validate:skills
+npm run skills:check
+npm test
+npm run build
+npm pack --dry-run
+npm run audit:gh-ready
+```
+
 ## Agent Rules
 
 0. Before creating, updating, publishing, or deploying a public skill, read this entire `AGENTS.md`, then read the repository Markdown guidance that applies to the change: root-level `*.md`, `docs/**/*.md`, the changed skill's `SKILL.md`, and any changed or referenced skill `references/**/*.md` or `assets/**/*.md` templates. For broad catalog or deployment work, also inspect all public `skills/**/SKILL.md` files so the catalog remains coherent.

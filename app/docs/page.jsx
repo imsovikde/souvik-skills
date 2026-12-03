@@ -76,6 +76,20 @@ export default function DocsPage() {
               <li>Deploy public skill catalog changes to both Vercel and Cloudflare Pages, then verify the changed routes on both domains.</li>
               <li>Validate mobile at 360px, 390px, 430px, tablet, desktop, and wide desktop.</li>
             </ul>
+            <p className="muted" style={{ marginTop: 18 }}>
+              Machine-readable AEO feeds:{" "}
+              <a className="stat-link" href="/llms.txt">
+                /llms.txt
+              </a>
+              {" · "}
+              <a className="stat-link" href="/llms-full.txt">
+                /llms-full.txt
+              </a>
+              {" · "}
+              <a className="stat-link" href="/sitemap.xml">
+                /sitemap.xml
+              </a>
+            </p>
           </div>
 
           <div className="content-card">
@@ -85,7 +99,7 @@ export default function DocsPage() {
             <ul className="list">
               {skills.map((skill) => (
                 <li key={skill.name}>
-                  <strong>{skill.name}</strong> (v{skill.version}) - {skill.shortDescription}
+                  <strong>{skill.name}</strong> (v{skill.version}): {skill.shortDescription}
                 </li>
               ))}
             </ul>

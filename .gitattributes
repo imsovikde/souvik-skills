@@ -8,4 +8,11 @@
 *.ico binary
 *.zip binary
 
-package-lock.json linguist-generated=false
+package-lock.json linguist-generated=true
+public/skills.json linguist-generated=true
+skill-versions.lock.json linguist-generated=true
+
+*.md linguist-documentation
+docs/** linguist-documentation
+skills/*/examples/** linguist-vendored
+skills/*/assets/** linguist-vendored

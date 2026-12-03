@@ -1,0 +1,378 @@
+# Souvik Skills: Full Documentation And Skill Corpus
+
+> Complete machine-readable corpus for Souvik Skills (imsovikde/souvik-skills, @imsovikde/skills v0.22.0).
+
+## Repository Overview
+
+Souvik Skills packages 28 self-contained AI agent skills for Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot.
+Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `description` YAML frontmatter), `agents/openai.yaml`, `.claude-plugin/plugin.json`, and `CHANGELOG.md`.
+
+## Authorized Scope And Intended Use
+
+- Skills operate inside the user's agent environment with no embedded telemetry SDKs or analytics beacons.
+- Skills that perform outbound requests or local/remote mutations (`universal-video-downloader`, `wpcraft`, `browser-triage`, `agy-skill-installer`, `delink-github`, `exam-predictor`, `cbse-exam-predictor`, `indian-legal-verification`, `financial-rti-filer`, `cic-second-appeal`, `rti-filer`, `rti-second-appeal`, `score2md`) must be run only on systems, repositories, sites, public streams, and filings you own or are authorized to manage.
+- Legal and RTI skills are drafting aids rather than formal legal counsel; exam prediction skills are study aids without guaranteed exam accuracy.
+
+## Installation Reference
+
+- Cross-agent project install: `npx -y skills add imsovikde/souvik-skills --skill <skill-name> --agent <agent>`
+- Cross-agent global install: `npx -y skills add imsovikde/souvik-skills --skill <skill-name> --agent <agent> -g`
+- Cross-agent try once: `npx -y skills use imsovikde/souvik-skills@<skill-name> | <agent-cli>`
+- Claude Code marketplace: `/plugin marketplace add imsovikde/souvik-skills` then `/plugin install <skill-name>@souvik-skills`
+- Codex npm CLI: `npx @imsovikde/skills install <skill-name>` or `npx @imsovikde/skills install all`
+
+## Core Standards Summary
+
+- `SKILL.md` frontmatter contains only `name` (lowercase kebab-case matching folder name) and `description` (>= 40 chars).
+- `agents/openai.yaml` defines `interface.display_name`, `interface.short_description`, and `interface.default_prompt` referencing `$<skill-name>`.
+- Independent per-skill versioning runs via `npm run skills:sync` using SHA-256 content hashes stored in `skill-versions.lock.json`.
+- Validation (`npm run validate:skills`), unit/audit tests (`npm test`), and static Next.js build (`npm run build`) must pass before merging.
+
+## Complete Skill Specifications
+
+### agy-skill-installer (v0.20.2)
+- Display Name: Anti-Gravity Skill Installer
+- Category: Agent Workflow
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/agy-skill-installer/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/agy-skill-installer/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/agy-skill-installer
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill agy-skill-installer --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install agy-skill-installer`
+- Default Prompt: `Use $agy-skill-installer to install, validate, and provision an agent skill for Anti-Gravity IDE.`
+- Resources: 1 references, 3 scripts, 0 assets
+- Description: Install any agent skill into Anti-Gravity IDE with validation checks, automated YAML frontmatter validation, dual-root provisioning, security scanning, and slash command integration.
+- Scope Note: Inspect third-party Git repositories before installing external skills into global IDE directories.
+
+### apex-bug-hunter (v0.20.1)
+- Display Name: Apex Bug Hunter
+- Category: Bug Hunting & Review
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/apex-bug-hunter/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/apex-bug-hunter/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/apex-bug-hunter
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill apex-bug-hunter --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install apex-bug-hunter`
+- Default Prompt: `Use $apex-bug-hunter to audit this pull request against main, detect latent bugs, verify external protocol schemas, and engineer surgical targeted fixes.`
+- Resources: 4 references, 6 scripts, 0 assets
+- Description: Execute deep multi-pass bug hunting, differential pull request reviews, branch comparisons, full-repository architectural audits, tight-loop bug diagnosis, performance regression bisection, and targeted fixes. Trigger automatically whenever the user asks to hunt bugs, review a pull request (PR #N), audit a branch against main, audit the entire main branch or codebase, diagnose production regressions or flaky tests, verify an engineering report, audit MCP or OAuth protocol compliance, or fix severe defects.
+
+### ars (v0.20.1)
+- Display Name: Ars
+- Category: Interface Motion
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/ars/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/ars/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/ars
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill ars --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install ars`
+- Default Prompt: `Use $ars to apply master-artist creative direction to this work. Read the room first (medium, register, constraints), generate three Concetto candidates, cut two with mechanical reasons, then execute through the 7 pillars. Fill the Pre-Flight Manifest before outputting.`
+- Resources: 8 references, 1 scripts, 2 assets
+- Description: Apply master-artist creative direction to any brief: landing pages, brand systems, editorial layouts, campaign copy, motion, film, sound, or spatial work that looks generic, AI-generated, or flat. Use when the request involves visual or creative work and quality matters. Trigger phrases: looks AI-generated, generic design, needs a concept, brand system, landing page, poster, art direction, Da Vinci, refine visual quality, think like an artist, creative direction, anti-slop.
+
+### brand-naming (v0.20.1)
+- Display Name: Brand Naming
+- Category: Brand Strategy
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/brand-naming/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/brand-naming/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/brand-naming
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill brand-naming --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install brand-naming`
+- Default Prompt: `Use $brand-naming to help me name this brand.`
+- Resources: 2 references, 0 scripts, 0 assets
+- Description: This skill should be used when the user asks to "help me name this brand", "brand naming", "I need a name for", "name ideas for", "what should I call my brand/company/product/startup", "naming a startup", "brand name suggestions", "help with naming", "naming strategy", "SMILE and SCRATCH test", "evaluate these names", "score my name options", "domain availability for a name", "trademark screening", "descriptive vs invented vs abstract names", or "sound symbolism". Auto-detects Generation Mode (create names from a brief) vs Evaluation Mode (score/rank/critique existing names). Always use this skill for any brand or product naming task: even if the user only casually mentions needing a name.
+
+### browser-triage (v0.20.1)
+- Display Name: Browser Triage
+- Category: Agent Workflow
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/browser-triage/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/browser-triage/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/browser-triage
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill browser-triage --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install browser-triage`
+- Default Prompt: `Use $browser-triage to diagnose and surgically remediate Chromium and Brave UI freezes, event hijacking, and storage corruption while preserving user bookmarks, passwords, and history.`
+- Resources: 2 references, 4 scripts, 0 assets
+- Description: Diagnose and surgically remediate Chromium and Brave UI freezes, event hijacking, and storage corruption while preserving user bookmarks, passwords, and history. Scans extensions for capture-phase listeners, repairs LevelDB and GPU shader caches, and verifies fixes with physical OS pointer events. Use when browser dropdowns fail, web actions freeze, or suspect extensions hijack pointer events.
+
+### cbse-exam-predictor (v0.1.0)
+- Display Name: CBSE Exam Predictor
+- Category: Exam Preparation
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/cbse-exam-predictor/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/cbse-exam-predictor/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/cbse-exam-predictor
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install cbse-exam-predictor`
+- Default Prompt: `Use $cbse-exam-predictor to predict the ranked CBSE Class 11 or 12 exam questions for this subject from its previous year papers, NCERT textbook, and blueprint, with a questions-only PDF.`
+- Resources: 1 references, 5 scripts, 1 assets
+- Description: Predict ranked CBSE Class 11 and 12 exam questions from previous year papers, NCERT textbooks, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF.
+- Scope Note: Study aid only: ranks candidate CBSE Class 11 and 12 topics from NCERT materials and past papers without guaranteeing actual exam questions.
+
+### cic-second-appeal (v0.20.1)
+- Display Name: CIC Second Appeal
+- Category: Legal & Compliance
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/cic-second-appeal/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/cic-second-appeal/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/cic-second-appeal
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill cic-second-appeal --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install cic-second-appeal`
+- Default Prompt: `Use $cic-second-appeal with the Disposed First Appeal Registration Number to audit all prior RTI stages, verify 460 to 490 word NIC-safe copy, build compliant Sec_Appl.pdf (PDF 1.4), and draft the Rule 8 advance-service email.`
+- Resources: 2 references, 3 scripts, 2 assets
+- Description: Draft, verify, and package Central Information Commission (CIC) Second Appeals (Section 19(3)) and concurrent Complaints (Section 18(1)) under Rule 8 of the RTI Rules, 2012 for dss.cic.gov.in, tailored for RBI and PSU bank disputes. Use when escalating a rejected or inadequate First Appeal Order or deemed FAA refusal to the CIC, generating auto-fetch portal copy, building the compliant PDF 1.4 Sec_Appl.pdf upload, or preparing Rule 8 advance-service emails with Second Brain tracking.
+- Scope Note: Drafting and PDF formatting aid only; verify all facts before filing on dss.cic.gov.in.
+
+### claude-md-init (v0.20.1)
+- Display Name: Claude MD Init
+- Category: Release Readiness
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/claude-md-init/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/claude-md-init/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/claude-md-init
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill claude-md-init --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install claude-md-init`
+- Default Prompt: `Use $claude-md-init to create or update this project's CLAUDE.md with a repo snapshot and owner-only, verified-commit rules.`
+- Resources: 1 references, 2 scripts, 1 assets
+- Description: Scaffold or update a project's root CLAUDE.md with a concise repo snapshot and hard commit rules: author identity locked to the real repository owner, no AI co-author or session trailers, and every commit verified (GitHub-merge signing for cloud sessions, local GPG/SSH signing otherwise). Use when a user asks to set up, generate, initialize, or refresh a project's CLAUDE.md, wants commits attributed only to their own GitHub account with no Claude or AI attribution, wants every commit to show GitHub's Verified badge, or asks to apply "the same CLAUDE.md setup" used in another project.
+
+### delink-github (v0.20.2)
+- Display Name: Delink GitHub
+- Category: Repository Safety
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/delink-github/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/delink-github/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/delink-github
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill delink-github --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install delink-github`
+- Default Prompt: `Use $delink-github to safely detach, rename, clean inherited metadata, purge GitHub linkage, and start clean local Git history for this repository.`
+- Resources: 0 references, 2 scripts, 0 assets
+- Description: Safely isolate a copied GitHub repository by removing Git history, GitHub workflow metadata, inherited license metadata, stale project names, outside repository links, and author contacts before starting clean local Git history.
+- Scope Note: Authorized use only: removes inherited .git, .github, and LICENSE* files on copied repositories; preserve required upstream notices.
+
+### exam-predictor (v0.1.0)
+- Display Name: Exam Predictor
+- Category: Exam Preparation
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/exam-predictor/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/exam-predictor/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/exam-predictor
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill exam-predictor --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install exam-predictor`
+- Default Prompt: `Use $exam-predictor to predict the ranked exam questions for this exam from its previous year papers, textbook, and blueprint, with a questions-only PDF.`
+- Resources: 1 references, 5 scripts, 1 assets
+- Description: Predict ranked exam questions from previous year papers, the textbook, and the blueprint using the SETTER scoring mechanism (NCERT-first signals, freshness, and bank anchors), and compile a readable questions-only PDF.
+- Scope Note: Study aid only: ranks candidate topics from historical blueprints and papers without guaranteeing actual exam questions.
+
+### financial-rti-filer (v0.20.1)
+- Display Name: Financial RTI Filer
+- Category: Legal & Compliance
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/financial-rti-filer/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/financial-rti-filer/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/financial-rti-filer
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill financial-rti-filer --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install financial-rti-filer`
+- Default Prompt: `Use $financial-rti-filer to verify case records across Second Brain, Gmail, and Google Drive, draft a portal-ready Initial RTI or First Appeal within 2,750 to 2,980 characters, and compile a signed under-1-MB selectable vector PDF.`
+- Resources: 2 references, 3 scripts, 1 assets
+- Description: Draft, verify, and compile filing-ready Initial RTI applications (Section 6(1)) and First Appeals (Section 19(1)) for India's financial regulators and PSU banks on rtionline.gov.in, with Second Brain lifecycle tracking, Gmail print-view exhibit links, Google Drive signature recovery, Indian legal verification, voice-matched human prose, and signed under-1-MB selectable vector PDFs. Use when filing an Initial RTI or First Appeal against the Reserve Bank of India (ORBIO, CRPC, CEPD, DoS, DoR, Governor Secretariat), any PSU bank under Section 2(h), or DFS, auditing a CPIO reply for evasion, or running a post-PDF upgrade before submission.
+- Scope Note: Drafting and PDF formatting aid only; verify all facts before filing on rtionline.gov.in.
+
+### gemini-skill-packager (v0.20.1)
+- Display Name: Gemini Skill Packager
+- Category: Agent Workflow
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gemini-skill-packager/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/gemini-skill-packager/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/gemini-skill-packager
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill gemini-skill-packager --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install gemini-skill-packager`
+- Default Prompt: `Use $gemini-skill-packager to transpile, validate, and package this skill into a compliant ZIP archive for gemini.google.com.`
+- Resources: 3 references, 4 scripts, 0 assets
+- Description: Transpile, sanitize, validate, and package any agent skill into a compliant ZIP bundle for gemini.google.com. Use when preparing skills for Gemini Apps upload, fixing upload rejections, converting Claude or Codex skills to Gemini, or packaging custom skills.
+
+### gh-ready (v0.20.2)
+- Display Name: GH Ready
+- Category: Release Readiness
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gh-ready/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/gh-ready/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/gh-ready
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill gh-ready --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install gh-ready`
+- Default Prompt: `Use $gh-ready to make this repository professional, SEO-friendly, package-ready, release-ready, and trustworthy for GitHub publication.`
+- Resources: 1 references, 1 scripts, 9 assets
+- Description: Prepare repositories for professional GitHub publication, open-source release, NPM/package distribution, client delivery, hiring showcase, product launch, or handoff. Use when Codex needs to make a repository trustworthy, SEO/AEO/GEO discoverable, package-ready, release-ready, badge-ready, security-ready, AI-agent-ready, and human-maintained through README quality, GitHub metadata, topics, social preview guidance, package metadata, docs, examples, interactive demo/docs pages, community health files, issue and pull request templates, CI, tests, linting, CodeQL/code scanning, Dependabot, secret hygiene, branch protection guidance, CODEOWNERS, changelogs, GitHub Releases, npm provenance, and CLI-driven GitHub readiness.
+
+### indian-legal-verification (v0.20.1)
+- Display Name: Indian Legal Writer and Verifier
+- Category: Legal & Compliance
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/indian-legal-verification/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/indian-legal-verification/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/indian-legal-verification
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill indian-legal-verification --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install indian-legal-verification`
+- Default Prompt: `Use $indian-legal-verification to analyze correspondence and draft structured emails, notices, and complaints under Indian law.`
+- Resources: 5 references, 2 scripts, 0 assets
+- Description: Indian legal drafting and verification aid. Analyzes full email correspondence histories to draft structured, forceful emails, notices, complaints, and representations under Indian law. Use when asked to understand email correspondence, draft a formal email to a regulated entity or bank, prepare a legal notice, draft representations under RBI, Consumer Protection, BNS, BNSS, BSA, SEBI, or IRDAI frameworks, or verify legal drafts against statutory citations and maintainability rules.
+- Scope Note: Drafting and citation-verification aid only, not formal legal counsel.
+
+### local-systematic-verification-ocr (v0.20.2)
+- Display Name: Local Systematic Verification OCR
+- Category: Documentation
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/local-systematic-verification-ocr/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/local-systematic-verification-ocr/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/local-systematic-verification-ocr
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill local-systematic-verification-ocr --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install local-systematic-verification-ocr`
+- Default Prompt: `Use $local-systematic-verification-ocr to transcribe this scanned PDF or document image into verified Markdown or LaTeX with multi-engine verification and explicit flagging, and symbol-by-symbol formula verification.`
+- Resources: 4 references, 2 scripts, 0 assets
+- Description: Transcribe and convert any non-OCR PDF, scanned PDF, image-only PDF, document image, photo of a document, handwritten note, or maths worksheet into Markdown or LaTeX with explicitly flagged verification coverage. Enforces a 12-level systematic verification stack with multi-engine deterministic cross-checks (PaddleOCR PP-OCRv5, RapidOCR, Tesseract PSM 6+11), symbol-by-symbol formula verification, cross-footing tables, and visual crop audits. Use when the user asks to OCR, transcribe, digitise, convert a scanned PDF, or run PDF to Markdown conversion where precision and mathematical accuracy override speed.
+
+### logocraft (v0.20.1)
+- Display Name: Logocraft
+- Category: Visual Identity
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/logocraft/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/logocraft/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/logocraft
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill logocraft --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install logocraft`
+- Default Prompt: `Use $logocraft to design, author, optimize, and verify a minimalist SVG logo package with monochrome variants, favicons, proof sheet, and optional app-icon tiles.`
+- Resources: 3 references, 7 scripts, 0 assets
+- Description: Design, build, optimize, and verify minimalist SVG logos, brand marks, monograms, favicons, and optional app-icon tiles from briefs, sketches, or raster sources. Use whenever the user asks to create a minimalist logo, geometric brand mark, monogram, wordmark mark, clean transparent SVG symbol, multi-size favicon bundle, or app icon from a brand brief or existing image, even if they only mention needing a clean logo or brand symbol.
+
+### magento-team-lead (v0.20.1)
+- Display Name: Magento Team Lead
+- Category: Commerce Leadership
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/magento-team-lead/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/magento-team-lead/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/magento-team-lead
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill magento-team-lead --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install magento-team-lead`
+- Default Prompt: `Use $magento-team-lead to lead Magento or Adobe Commerce architecture, delivery planning, reviews, debugging, and release readiness.`
+- Resources: 1 references, 0 scripts, 0 assets
+- Description: Lead Magento Open Source and Adobe Commerce engineering work as a senior technical lead. Use when Codex needs to plan ecommerce features, review Magento modules, guide architecture, debug backend or storefront issues, coordinate team delivery, choose extension points, evaluate APIs, prepare releases, or make quality, security, performance, and upgrade-readiness decisions for Magento or Adobe Commerce projects.
+
+### merge-gate (v0.20.2)
+- Display Name: Merge Gate
+- Category: Bug Hunting & Review
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/merge-gate/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/merge-gate/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/merge-gate
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill merge-gate --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install merge-gate`
+- Default Prompt: `Use $merge-gate to evaluate this pull request against main, verify full-stack invariants, and determine the pre-merge verdict.`
+- Resources: 4 references, 2 scripts, 0 assets
+- Description: Pre-flight production merge gatekeeper for pull requests and branches. Performs full-project context comparison against main, whole-diff AST blast-radius auditing, frontend UI and taste checks, backend security and protocol parity, tri-state merge verdicts, and automated humanized PR review comments. Trigger automatically whenever the user provides a PR number (PR #N or PR URL), branch name, or asks for a pre-flight merge check, PR review, merge gate, merge verdict, or pre-merge audit against main.
+
+### motioncraft (v0.20.1)
+- Display Name: Motioncraft
+- Category: Interface Motion
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/motioncraft/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/motioncraft/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/motioncraft
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill motioncraft --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install motioncraft`
+- Default Prompt: `Use $motioncraft to design a project-specific, accessible, GPU-composited motion system with a motion intent map, tokens, reduced-motion variants, and browser verification.`
+- Resources: 1 references, 1 scripts, 5 assets
+- Description: Design, audit, and implement project-specific accessible interface motion systems using motion psychology, product archetypes, animation tokens, micro-interactions, route transitions, scroll storytelling, gesture feedback, springs, easing, reduced-motion variants, and performance repair. Use when Codex needs to make a web or app interface improve responsiveness and clarity; when choosing or reviewing Motion, Framer Motion, GSAP, Lenis, React Spring, CSS transitions, WAAPI, View Transitions, scroll-linked effects, hover, tap, drag, command-copy success, loading states, layout transitions, motion tokens, or animation quality; or when fixing generic motion, jank, accessibility failures, scroll hijacking, mobile motion issues, or unverified animation work.
+
+### pdf-vector-engine (v0.20.1)
+- Display Name: PDF Vector Engine
+- Category: Agent Workflow
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/pdf-vector-engine/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/pdf-vector-engine/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/pdf-vector-engine
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill pdf-vector-engine --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install pdf-vector-engine`
+- Default Prompt: `Use $pdf-vector-engine to compress, merge, or transform this PDF document into the required target size window without degrading vector text quality or glyph sharpness under high zoom levels.`
+- Resources: 3 references, 5 scripts, 0 assets
+- Description: Vector-preserving PDF tool for stream compression into exact target byte windows (e.g. 1.8-2.0 MB for RBI/statutory portals), lossless PDF merging, page transformations, and high-fidelity rendering without text degradation under 1000% zoom. Use whenever compressing, resizing, merging, or converting PDFs where legal readability, vector sharpness, or strict size budgets are required.
+
+### presscraft (v0.20.2)
+- Display Name: Presscraft
+- Category: Documentation
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/presscraft/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/presscraft/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/presscraft
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill presscraft --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install presscraft`
+- Default Prompt: `Use $presscraft to transform this document into a formatted PDF with macOS code windows, custom typography, page-scaling checks, and verbatim source checks.`
+- Resources: 3 references, 5 scripts, 9 assets
+- Description: Transform Markdown, HTML, and code into formatted PDFs with cognitive readability ergonomics, AST-driven macOS code windows, semantic highlighting, page-scaling checks, and verbatim source checks. Use when asked to convert markdown to PDF, export HTML to PDF, compile documents, design books, storybooks, reports, or technical whitepapers.
+
+### readable-pdf (v0.20.2)
+- Display Name: Readable PDF
+- Category: Documentation
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/readable-pdf/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/readable-pdf/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/readable-pdf
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill readable-pdf --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install readable-pdf`
+- Default Prompt: `Use $readable-pdf to turn this document into a readable A4 PDF with balanced Bionic reading and semantic background highlighting of the important things.`
+- Resources: 1 references, 3 scripts, 1 assets
+- Description: Turn any Markdown document into a readable A4 PDF with balanced Bionic reading and semantic background highlighting of the important things such as equations, definitions, key results and cautions. Use whenever generating a PDF that a reader must understand fast, including explainers, question papers, legal guides, cheat sheets and briefs.
+
+### rti-filer (v0.1.0)
+- Display Name: Universal RTI Filer
+- Category: Legal & Compliance
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/rti-filer/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/rti-filer/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/rti-filer
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill rti-filer --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install rti-filer`
+- Default Prompt: `Use $rti-filer to draft a verified Initial RTI (Section 6(1)) or First Appeal (Section 19(1)) with portal-compliant text and an under-1-MB selectable vector PDF.`
+- Resources: 3 references, 4 scripts, 1 assets
+- Description: Draft, verify, and compile filing-ready Initial RTI applications (Section 6(1), including Section 7(1) 48-hour Life and Liberty provisos) and First Appeals (Section 19(1)) against any Indian public authority under Section 2(h) across rtionline.gov.in, all 28 state and 8 UT RTI portals, and offline postal authorities. Supports Zero-Document autonomous public-record research, uploaded evidence with Gmail print-view links, handwritten signature flattening, Second Brain lifecycle tracking, Indian legal verification, voice-matched prose, and signed under-1-MB selectable vector PDFs. Use whenever preparing an Initial RTI or First Appeal against any Central Ministry, NHAI, PSU, regulatory body, municipal corporation, panchayat, state department, collectorate, police unit, university, court administration, or utility.
+- Scope Note: Drafting and PDF formatting aid only; verify authority jurisdiction and facts before filing.
+
+### rti-second-appeal (v0.1.0)
+- Display Name: Universal RTI Second Appeal
+- Category: Legal & Compliance
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/rti-second-appeal/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/rti-second-appeal/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/rti-second-appeal
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill rti-second-appeal --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install rti-second-appeal`
+- Default Prompt: `Use $rti-second-appeal to prepare a 460-to-490-word Second Appeal or Section 18 Complaint, Sec_Appl.pdf (PDF 1.4), and Regulation 10 advance-service email.`
+- Resources: 3 references, 4 scripts, 3 assets
+- Description: Draft, verify, and assemble Second Appeals (Section 19(3)) and Complaints (Section 18(1)) under Rule 8 of the RTI Rules, 2012 and Regulation 10 of the CIC Management Regulations, 2007 for dss.cic.gov.in (Central Information Commission) and all State Information Commissions across any Indian public authority under Section 2(h). Enforces the auto-fetch First Appeal Registration Number protocol, 460 to 490 word NIC ASCII portal gate, zero-new-queries maintainability lock, Sec_Appl.pdf (strict PDF 1.4 under 4.5 MB) with Part 1 plain signature vs Part 2 dated Self-Attested external proofs, advance-service emails, Second Brain lineage tracking, and Indian legal verification.
+- Scope Note: Drafting and PDF formatting aid only; verify all appeal records before submission.
+
+### score2md (v0.20.1)
+- Display Name: score2md
+- Category: Music Conversion
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/score2md/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/score2md/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/score2md
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill score2md --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install score2md`
+- Default Prompt: `Use $score2md to convert my music source into a verified Markdown ABC file, using the audio/YouTube preflight guard before transcription.`
+- Resources: 2 references, 12 scripts, 1 assets
+- Description: Deterministically convert music sources into one playable Markdown ABC file with verification and resource-saving media preflight. Use when Codex needs to convert MusicXML, MXL, XML, ABC, MIDI, PDF sheet music, score images, audio, video, or YouTube links into Markdown-safe ABC notation while preserving symbolic notes, rests, chords, RH/LH piano voices, tempo, key, meter, ties, grace notes, repeats, and verification reports.
+
+### skill-ship (v0.20.2)
+- Display Name: Skill Ship
+- Category: Release Readiness
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/skill-ship/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/skill-ship/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/skill-ship
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill skill-ship --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install skill-ship`
+- Default Prompt: `Use $skill-ship to audit this skill, make it marketplace-compliant, and publish it to imsovikde/souvik-skills with a verified commit.`
+- Resources: 1 references, 2 scripts, 0 assets
+- Description: Ship any agent skill into the imsovikde/souvik-skills marketplace end to end. Use when the user wants to publish, upload, add, or release a skill to their marketplace; audit or verify whether a skill folder is marketplace-compliant; scaffold a brand-new skill; or adopt a third-party skill into the repository by stripping telemetry, analytics, outbound network calls, and vendor-specific wiring so it becomes a self-contained personal skill. Handles the full repository protocol without needing prior session context: structure, per-skill plugin manifests, every marketplace surface (Claude Code, Cowork, Codex, Antigravity, npm), the Next.js catalog, branch and pull-request flow, owner-only attribution with no AI co-author trailers, verified merges, and the release-please to npm publish chain.
+
+### universal-video-downloader (v0.20.1)
+- Display Name: Universal Video Downloader
+- Category: Agent Workflow
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/universal-video-downloader/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/universal-video-downloader/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/universal-video-downloader
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill universal-video-downloader --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install universal-video-downloader`
+- Default Prompt: `Use $universal-video-downloader to inspect, probe, and download this media stream in the selected quality.`
+- Resources: 3 references, 4 scripts, 0 assets
+- Description: Universal multi-quality video and media stream downloader supporting YouTube, Vimeo, Twitch, and direct public HLS/DASH/HTML5 streams with REA-style evidence probing, multi-resolution selection (4K/2160p, 1440p, 1080p, 720p, audio-only MP3), lossless stream merging, archive resume tracking, and conditional 18+ verification for adult content. Use when asked to probe, inspect, analyze, or download any publicly accessible video, playlist, or media stream across any website or direct URL.
+- Scope Note: Authorized use only: respect platform Terms of Service, copyright rules, rate limits, and 18+ age restrictions.
+
+### wpcraft (v0.20.2)
+- Display Name: WPCraft
+- Category: Interface Motion
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/wpcraft/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/wpcraft/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/wpcraft
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill wpcraft --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install wpcraft`
+- Default Prompt: `Use $wpcraft to transform this WordPress site into a custom, motion-engineered experience with FSE block themes, canvas physics, and WordPress Site Editor compatibility.`
+- Resources: 4 references, 1 scripts, 4 assets
+- Description: Customize any WordPress site into a custom, motion-engineered web experience using Full Site Editing (FSE) block themes (like Frost) while preserving WordPress Site Editor compatibility. Use when asked to deeply customize WordPress without bloat, build or clone artistic websites (like shwn.design) into WordPress, implement WebGL/Canvas physics, SVG gooey morphing navigations, custom theme.json design tokens, dynamic typography switchers, squircle Bento grids, and Web Audio synthesis via WP-CLI and the WordPress REST API.
+- Scope Note: Authorized use only: run REST API and WP-CLI mutations strictly on WordPress sites you own or administer.

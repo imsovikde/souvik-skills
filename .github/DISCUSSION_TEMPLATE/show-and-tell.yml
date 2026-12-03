@@ -1,0 +1,20 @@
+title: "[Show and Tell] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share how you used Souvik Skills in your repository, CI pipeline, or agent setup.
+  - type: input
+    id: skills-used
+    attributes:
+      label: Skills used
+      placeholder: "Example: apex-bug-hunter, merge-gate, readable-pdf"
+    validations:
+      required: true
+  - type: textarea
+    id: showcase-summary
+    attributes:
+      label: What you built or automated
+      description: Share your workflow, configuration notes, or links to public examples (never include private tokens or personal data).
+    validations:
+      required: true
