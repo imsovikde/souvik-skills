@@ -203,6 +203,46 @@ class DelinkScriptTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("--rename-from and --rename-to", result.stderr)
 
+    def test_package_json_homepage_rewrites_only_github_hosts(self):
+        gh_project = self.make_project()
+        pkg = json.loads((gh_project / "package.json").read_text(encoding="utf-8"))
+        pkg["homepage"] = "https://github.com/original-owner/old-project"
+        (gh_project / "package.json").write_text(json.dumps(pkg, indent=2) + "\n", encoding="utf-8")
+
+        res_gh = self.run_script(
+            "reset",
+            gh_project,
+            "--rename-from",
+            "old-project",
+            "--rename-to",
+            "fresh-gh",
+            "--yes",
+        )
+        self.assertEqual(res_gh.returncode, 0, res_gh.stderr + res_gh.stdout)
+        out_gh = json.loads((self.temp_dir / "fresh-gh" / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(out_gh["homepage"], "https://github.com/imsovikde/fresh-gh")
+
+        ext_root = self.temp_dir / "ext-sub"
+        ext_root.mkdir()
+        ext_project = ext_root / "old-project"
+        shutil.copytree(self.make_project(), ext_project, symlinks=True)
+        ext_pkg = json.loads((ext_project / "package.json").read_text(encoding="utf-8"))
+        ext_pkg["homepage"] = "https://example.com/?ref=github.com"
+        (ext_project / "package.json").write_text(json.dumps(ext_pkg, indent=2) + "\n", encoding="utf-8")
+
+        res_ext = self.run_script(
+            "reset",
+            ext_project,
+            "--rename-from",
+            "old-project",
+            "--rename-to",
+            "fresh-ext",
+            "--yes",
+        )
+        self.assertEqual(res_ext.returncode, 0, res_ext.stderr + res_ext.stdout)
+        out_ext = json.loads((ext_root / "fresh-ext" / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(out_ext["homepage"], "https://example.com/?ref=github.com")
+
 
 if __name__ == "__main__":
     unittest.main()

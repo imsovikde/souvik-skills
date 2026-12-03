@@ -129,7 +129,7 @@ Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `descript
 - Resources: 1 references, 2 scripts, 1 assets
 - Description: Scaffold or update a project's root CLAUDE.md with a concise repo snapshot and hard commit rules: author identity locked to the real repository owner, no AI co-author or session trailers, and every commit verified (GitHub-merge signing for cloud sessions, local GPG/SSH signing otherwise). Use when a user asks to set up, generate, initialize, or refresh a project's CLAUDE.md, wants commits attributed only to their own GitHub account with no Claude or AI attribution, wants every commit to show GitHub's Verified badge, or asks to apply "the same CLAUDE.md setup" used in another project.
 
-### delink-github (v0.20.2)
+### delink-github (v0.20.4)
 - Display Name: Delink GitHub
 - Category: Repository Safety
 - Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/delink-github/SKILL.md

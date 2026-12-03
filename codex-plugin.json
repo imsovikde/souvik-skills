@@ -35,7 +35,7 @@
     },
     {
       "name": "delink-github",
-      "version": "0.20.2",
+      "version": "0.20.4",
       "path": "skills/delink-github",
       "manifest": "skills/delink-github/SKILL.md",
       "agent": "skills/delink-github/agents/openai.yaml"
