@@ -81,7 +81,7 @@ The repository ships a static Next.js 16 marketplace deployed to Vercel and Clou
 - `/skills/<skill-name>`: dedicated detail page, install selector, and source links for each skill
 - `/install`: full cross-agent install matrix
 - `/docs`: repository standards and live catalog inventory
-- `/motion`: motion tokens and copy-feedback showcase
+- `/motion`: motion tokens and interactive copy feedback
 - `/llms.txt` and `/llms-full.txt`: machine-readable AEO documentation feeds
 
 Run the site locally:
