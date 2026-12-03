@@ -1,0 +1,4 @@
+interface:
+  display_name: "GH Max"
+  short_description: "Maximize GitHub surfaces with AEO, security, and visual craft"
+  default_prompt: "Use $gh-max to audit and maximize this repository across AEO/SEO discovery, token-locked Hero and Social Preview assets, Wiki, Discussions, Copilot agents, security workflows, and metadata."

@@ -28,7 +28,7 @@ Notes for AI agents:
 - [Quickstart Gist](https://gist.github.com/imsovikde/ec3045388caec01b6a0a2a42705a6738): Copyable cross-agent install and listing script.
 - [Skill Starter Template Gist](https://gist.github.com/imsovikde/09e7d7fcd0796539f58749e3e534d22a): Minimal compliant SKILL.md, openai.yaml, and plugin.json template.
 
-## Agent Skills Catalog (28 Skills)
+## Agent Skills Catalog (29 Skills)
 - [Anti-Gravity Skill Installer (agy-skill-installer v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/agy-skill-installer/SKILL.md): Category Agent Workflow. Install, validate, and provision agent skills for Anti-Gravity IDE with complete file checks.
 - [Apex Bug Hunter (apex-bug-hunter v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/apex-bug-hunter/SKILL.md): Category Bug Hunting & Review. Run 8-pass differential pull request reviews, AST blast-radius checks, and targeted fixes.
 - [Ars (ars v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/ars/SKILL.md): Category Interface Motion. Master-artist creative direction across all media: screen, writing, motion, sound, spatial.
@@ -41,6 +41,7 @@ Notes for AI agents:
 - [Exam Predictor (exam-predictor v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/exam-predictor/SKILL.md): Category Exam Preparation. Rank candidate study questions from previous year papers, textbooks, and blueprints without guaranteeing exam questions.
 - [Financial RTI Filer (financial-rti-filer v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/financial-rti-filer/SKILL.md): Category Legal & Compliance. Initial RTI and First Appeal drafting, verification, and under-1-MB PDF packaging for RBI and PSU banks.
 - [Gemini Skill Packager (gemini-skill-packager v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gemini-skill-packager/SKILL.md): Category Agent Workflow. Transpile, sanitize, validate, and package agent skills into ZIP bundles meeting gemini.google.com upload limits.
+- [GH Max (gh-max v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gh-max/SKILL.md): Category Release Readiness. Maximize every GitHub surface with AEO-first docs, token-locked anti-slop visuals, Wiki/Discussions/Agents setup, and security workflows.
 - [GH Ready (gh-ready v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gh-ready/SKILL.md): Category Release Readiness. Make repositories SEO, package, release, and trust ready.
 - [Indian Legal Writer & Verifier (indian-legal-verification v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/indian-legal-verification/SKILL.md): Category Legal & Compliance. Draft and check formal emails, notices, and complaints citing Indian statutory frameworks as a drafting aid.
 - [Local Systematic Verification OCR (local-systematic-verification-ocr v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/local-systematic-verification-ocr/SKILL.md): Category Documentation. Transcribe non-OCR PDFs and mathematical document images with 12-level multi-engine OCR checks.

@@ -631,6 +631,29 @@
         "indian-law",
         "pdf"
       ]
+    },
+    {
+      "name": "gh-max",
+      "source": "./skills/gh-max",
+      "description": "Audit and maximize every GitHub repository surface across Code, Issues, Pull requests, Agents, Actions, Projects, Wiki, Discussions, Security and quality, About, Topics, and Companion Gists with AEO-first docs, token-locked anti-slop visuals, and honest checks.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/gh-max",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Release Readiness",
+      "tags": [
+        "github",
+        "aeo",
+        "seo",
+        "security",
+        "social-preview",
+        "copilot",
+        "wiki"
+      ]
     }
   ]
 }

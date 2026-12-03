@@ -24,7 +24,7 @@ npx -y @imsovikde/skills list --json
 # Install a single skill into a custom directory and replace any prior copy
 npx -y @imsovikde/skills install gh-ready --dest ./tmp/skills --force
 
-# Install all 28 skills into the active Codex home directory
+# Install all 29 skills into the active Codex home directory
 npx -y @imsovikde/skills install all --force
 ```
 

@@ -4,7 +4,7 @@
 
 ## Repository Overview
 
-Souvik Skills packages 28 self-contained AI agent skills for Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot.
+Souvik Skills packages 29 self-contained AI agent skills for Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot.
 Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `description` YAML frontmatter), `agents/openai.yaml`, `.claude-plugin/plugin.json`, and `CHANGELOG.md`.
 
 ## Authorized Scope And Intended Use
@@ -179,6 +179,18 @@ Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `descript
 - Default Prompt: `Use $gemini-skill-packager to transpile, validate, and package this skill into a compliant ZIP archive for gemini.google.com.`
 - Resources: 3 references, 4 scripts, 0 assets
 - Description: Transpile, sanitize, validate, and package any agent skill into a compliant ZIP bundle for gemini.google.com. Use when preparing skills for Gemini Apps upload, fixing upload rejections, converting Claude or Codex skills to Gemini, or packaging custom skills.
+
+### gh-max (v0.1.0)
+- Display Name: GH Max
+- Category: Release Readiness
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/gh-max/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/gh-max/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/gh-max
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill gh-max --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install gh-max`
+- Default Prompt: `Use $gh-max to audit and maximize this repository across AEO/SEO discovery, token-locked Hero and Social Preview assets, Wiki, Discussions, Copilot agents, security workflows, and metadata.`
+- Resources: 4 references, 5 scripts, 3 assets
+- Description: Audit and maximize every GitHub repository surface across Code, Issues, Pull requests, Agents, Actions, Projects, Wiki, Discussions, Security and quality, About, Topics, and Companion Gists with AEO-first docs, token-locked anti-slop visuals, and honest checks.
 
 ### gh-ready (v0.20.2)
 - Display Name: GH Ready

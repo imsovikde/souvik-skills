@@ -1,6 +1,6 @@
 # Souvik Skills
 
-Install 28 self-contained AI agent skills across Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with one CLI.
+Install 29 self-contained AI agent skills across Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with one CLI.
 
 [![CI](https://github.com/imsovikde/souvik-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/imsovikde/souvik-skills/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/imsovikde/souvik-skills/actions/workflows/codeql.yml/badge.svg)](https://github.com/imsovikde/souvik-skills/actions/workflows/codeql.yml)
@@ -13,7 +13,7 @@ Install 28 self-contained AI agent skills across Claude Code, OpenAI Codex, Curs
 
 ## What is Souvik Skills?
 
-Souvik Skills is a public catalog of 28 modular AI agent skills built around the `SKILL.md` standard and maintained by [Souvik Dey](https://github.com/imsovikde). Developers and coding agents install individual skills or the full catalog into Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot without embedded analytics or tracking beacons. Each skill folder carries its own `SKILL.md` instructions, `agents/openai.yaml` metadata, `.claude-plugin/plugin.json` manifest, independent SemVer history, and optional deterministic scripts or references.
+Souvik Skills is a public catalog of 29 modular AI agent skills built around the `SKILL.md` standard and maintained by [Souvik Dey](https://github.com/imsovikde). Developers and coding agents install individual skills or the full catalog into Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot without embedded analytics or tracking beacons. Each skill folder carries its own `SKILL.md` instructions, `agents/openai.yaml` metadata, `.claude-plugin/plugin.json` manifest, independent SemVer history, and optional deterministic scripts or references.
 
 Machine-readable indexes are published at [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt), and citation metadata lives in [`CITATION.cff`](CITATION.cff).
 
@@ -22,13 +22,13 @@ Machine-readable indexes are published at [`llms.txt`](llms.txt) and [`llms-full
 Prerequisites are Node.js `>= 20.9.0` for the CLI and static site, plus Python `3.12+` for Python-backed skills (OCR, PDF processing, music score conversion, exam prediction, and RTI workflows). Replace `<skill-name>` with any folder under `skills/`, and replace `<agent>` with `claude-code`, `codex`, `cursor`, `gemini-cli`, `opencode`, `antigravity`, or `github-copilot`.
 
 ```bash
-# 1. List all 28 packaged skills and their independent versions
+# 1. List all 29 packaged skills and their independent versions
 npx -y @imsovikde/skills list
 
 # 2. Install one skill into the current project (cross-agent CLI)
 npx -y skills add imsovikde/souvik-skills --skill gh-ready --agent codex
 
-# 3. Install all 28 skills into Codex (~/.codex/skills or $CODEX_HOME/skills)
+# 3. Install all 29 skills into Codex (~/.codex/skills or $CODEX_HOME/skills)
 npx -y @imsovikde/skills install all
 ```
 
@@ -116,6 +116,7 @@ Souvik Skills requires no runtime secrets or `.env` file for local development, 
 | `exam-predictor` | Rank candidate study questions from previous year papers, textbooks, and blueprints with SETTER scoring and a questions-only PDF output. |
 | `financial-rti-filer` | Draft, format, and compile Initial RTIs (Section 6(1)) and First Appeals (Section 19(1)) for RBI and PSU banks on `rtionline.gov.in` under 1 MB. |
 | `gemini-skill-packager` | Transpile, sanitize, validate, and package agent skills into ZIP bundles meeting gemini.google.com upload limits. |
+| `gh-max` | Audit and maximize every GitHub repository surface with AEO-first documentation, token-locked anti-slop visuals, Copilot agents, Wiki, Discussions, and security workflows. |
 | `gh-ready` | Prepare repositories for GitHub release with README product structure, AEO/SEO metadata, CI, CodeQL, Dependabot, community files, and npm provenance. |
 | `indian-legal-verification` | Analyze correspondence histories and draft structured emails, notices, and complaints citing Indian statutory provisions as a drafting aid. |
 | `local-systematic-verification-ocr` | Transcribe non-OCR PDFs and mathematical document images with 12-level multi-engine cross-checking (PaddleOCR, RapidOCR, Tesseract). |
@@ -144,6 +145,7 @@ npx -y skills add imsovikde/souvik-skills --skill agy-skill-installer --agent <a
 npx -y skills add imsovikde/souvik-skills --skill ars --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill claude-md-init --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill delink-github --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill gh-max --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill gh-ready --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill magento-team-lead --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill motioncraft --agent <agent>
@@ -177,6 +179,7 @@ npx -y skills add imsovikde/souvik-skills --skill agy-skill-installer --agent <a
 npx -y skills add imsovikde/souvik-skills --skill ars --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill claude-md-init --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill delink-github --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill gh-max --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill gh-ready --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill magento-team-lead --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill motioncraft --agent <agent> -g
@@ -210,6 +213,7 @@ npx -y skills use imsovikde/souvik-skills@agy-skill-installer | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@ars | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@claude-md-init | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@delink-github | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@gh-max | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@gh-ready | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@magento-team-lead | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@motioncraft | <agent-cli>
@@ -251,6 +255,7 @@ Then install any skill you want:
 /plugin install ars@souvik-skills
 /plugin install claude-md-init@souvik-skills
 /plugin install delink-github@souvik-skills
+/plugin install gh-max@souvik-skills
 /plugin install gh-ready@souvik-skills
 /plugin install magento-team-lead@souvik-skills
 /plugin install motioncraft@souvik-skills
@@ -304,6 +309,7 @@ npx @imsovikde/skills install agy-skill-installer
 npx @imsovikde/skills install ars
 npx @imsovikde/skills install claude-md-init
 npx @imsovikde/skills install delink-github
+npx @imsovikde/skills install gh-max
 npx @imsovikde/skills install gh-ready
 npx @imsovikde/skills install magento-team-lead
 npx @imsovikde/skills install motioncraft
@@ -355,6 +361,7 @@ Use $ars to review this interface with geometric grid alignment, value staging, 
 Use $agy-skill-installer to validate YAML frontmatter, run security checks, and install this skill into Anti-Gravity IDE.
 Use $claude-md-init to create or update this project's CLAUDE.md with a repo snapshot and owner-only, verified-commit rules.
 Use $delink-github to preview and isolate a copied repository by removing inherited Git history, GitHub workflows, and stale metadata before adding a fresh license.
+Use $gh-max to audit and maximize this repository across AEO/SEO discovery, token-locked Hero and Social Preview assets, Wiki, Discussions, Copilot agents, security workflows, and metadata.
 Use $gh-ready to add AEO metadata, community files, CI checks, and release automation to this GitHub repository.
 Use $magento-team-lead to lead this Adobe Commerce implementation review.
 Use $motioncraft to design an accessible motion system for this interface with a motion intent map, CSS tokens, and reduced-motion variants.
@@ -386,7 +393,7 @@ Use $cbse-exam-predictor to rank candidate CBSE Class 11 or 12 study questions f
 
 ### How does Souvik Skills keep per-skill versions isolated?
 
-`scripts/sync-skill-versions.mjs` computes a SHA-256 content hash of each `skills/<skill-name>/` directory (excluding `CHANGELOG.md` and self-referential version fields) and stores the baseline in `skill-versions.lock.json`. Editing a single skill bumps only that skill's `plugin.json`, `CHANGELOG.md`, and catalog entry while leaving the other 27 skills unchanged.
+`scripts/sync-skill-versions.mjs` computes a SHA-256 content hash of each `skills/<skill-name>/` directory (excluding `CHANGELOG.md` and self-referential version fields) and stores the baseline in `skill-versions.lock.json`. Editing a single skill bumps only that skill's `plugin.json`, `CHANGELOG.md`, and catalog entry while leaving the other 28 skills unchanged.
 
 ### How can I author a compliant skill for this repository?
 

@@ -73,6 +73,12 @@
       "fileCount": 10,
       "updatedAt": "2026-12-02"
     },
+    "gh-max": {
+      "version": "0.1.0",
+      "contentSha256": "290567e1a3938a1118840424b5f8944cf4038785f653888cb9d6ec05a5f155c7",
+      "fileCount": 15,
+      "updatedAt": "2026-12-03"
+    },
     "gh-ready": {
       "version": "0.20.2",
       "contentSha256": "f88440a850b15416a48a4a0d21059f335c7219ce265f497e2d87827369e76e0f",

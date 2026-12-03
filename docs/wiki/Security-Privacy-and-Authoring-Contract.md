@@ -17,7 +17,7 @@ Skills do not embed analytics SDKs or background telemetry beacons. Skills that 
 
 ## What author rules govern every new or updated skill?
 
-All 28 skill folders follow a unified structural contract verified by `npm run validate:skills`. Review [`guidance.md`](https://github.com/imsovikde/souvik-skills/blob/main/guidance.md) and [`NAMING.md`](https://github.com/imsovikde/souvik-skills/blob/main/NAMING.md) before scaffolding a folder, or copy the starter layout from [skill-md-starter.md](https://gist.github.com/imsovikde/09e7d7fcd0796539f58749e3e534d22a).
+All 29 skill folders follow a unified structural contract verified by `npm run validate:skills`. Review [`guidance.md`](https://github.com/imsovikde/souvik-skills/blob/main/guidance.md) and [`NAMING.md`](https://github.com/imsovikde/souvik-skills/blob/main/NAMING.md) before scaffolding a folder, or copy the starter layout from [skill-md-starter.md](https://gist.github.com/imsovikde/09e7d7fcd0796539f58749e3e534d22a).
 
 | Rule | Exact Specification Verified by `validate-skills.cjs` |
 | --- | --- |
