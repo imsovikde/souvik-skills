@@ -16,7 +16,7 @@ OpenAI Codex indexes `SKILL.md` frontmatter and `agents/openai.yaml` metadata at
 
 ## Why do PDF, OCR, music, exam, or RTI skills ask for Python packages?
 
-Core CLI commands and the static Next.js site require only Node.js `>= 20.9.0`, while domain utilities inside 18 skills execute Python `3.12+` scripts. When running local test suites or calling Python-backed skills directly, install the exact bounded CI packages (`pypdf>=7.0,<8`, `pillow>=11.0,<14`, `pypdfium2>=5.0,<6`) and check the target skill's `references/` folder for specialized optional dependencies (such as OCR engines or FFmpeg).
+Core CLI commands and the static Next.js site require only Node.js `>= 20.9.0`, while domain utilities inside 19 skills execute Python `3.12+` scripts. When running local test suites or calling Python-backed skills directly, install the exact bounded CI packages (`pypdf>=7.0,<8`, `pillow>=11.0,<14`, `pypdfium2>=5.0,<6`) and check the target skill's `references/` folder for specialized optional dependencies (such as OCR engines or FFmpeg).
 
 ## Why did pull request CI fail on `sync-skill-versions.mjs --check`?
 
@@ -24,7 +24,7 @@ Any edit under `skills/<skill-name>/` changes that skill's computed SHA-256 cont
 
 ## Why does editing root docs or `app/` files not bump skill versions?
 
-Version isolation (`scripts/sync-skill-versions.mjs`) hashes files strictly inside `skills/<skill-name>/` and ignores top-level documentation, workflows, CLI binaries, and `app/` UI modules. Root changes flow through Conventional Commits into root `@imsovikde/skills` releases managed by Release Please rather than bumping all 30 skills needlessly.
+Version isolation (`scripts/sync-skill-versions.mjs`) hashes files strictly inside `skills/<skill-name>/` and ignores top-level documentation, workflows, CLI binaries, and `app/` UI modules. Root changes flow through Conventional Commits into root `@imsovikde/skills` releases managed by Release Please rather than bumping all 31 skills needlessly.
 
 ## Why does GitHub commit signing stall on Windows terminals?
 

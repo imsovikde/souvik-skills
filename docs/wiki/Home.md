@@ -1,6 +1,6 @@
 # Souvik Skills Wiki
 
-Souvik Skills (`@imsovikde/skills`) is a public catalog of 30 self-contained AI agent skills built around the `SKILL.md` specification and maintained by [Souvik Dey](https://github.com/imsovikde) under the MIT license. Using Node.js (`>= 20.9.0`) and optional Python (`3.12+`) scripts, developers install individual skills or the entire catalog across Claude Code, OpenAI Codex, Cursor, Gemini CLI, Antigravity, OpenCode, and GitHub Copilot without embedded analytics or tracking beacons. The same repository also builds a static Next.js 16 web marketplace deployed to Vercel and Cloudflare Pages.
+Souvik Skills (`@imsovikde/skills`) is a public catalog of 31 self-contained AI agent skills built around the `SKILL.md` specification and maintained by [Souvik Dey](https://github.com/imsovikde) under the MIT license. Using Node.js (`>= 20.9.0`) and optional Python (`3.12+`) scripts, developers install individual skills or the entire catalog across Claude Code, OpenAI Codex, Cursor, Gemini CLI, Antigravity, OpenCode, and GitHub Copilot without embedded analytics or tracking beacons. The same repository also builds a static Next.js 16 web marketplace deployed to Vercel and Cloudflare Pages.
 
 > [!IMPORTANT]
 > Authorized scope and intended use: Skills that automate browser diagnostics (`browser-triage`), global IDE installs (`agy-skill-installer`), WordPress REST and WP-CLI writes (`wpcraft`), public media probing (`universal-video-downloader`), repository git history isolation (`delink-github`), exam question ranking (`exam-predictor`, `cbse-exam-predictor`), or Indian statutory drafting (`indian-legal-verification`, `financial-rti-filer`, `cic-second-appeal`, `rti-filer`, `rti-second-appeal`) belong strictly on systems, repositories, sites, public streams, and personal or authorized filings you own or are permitted to manage. Follow platform Terms of Service, copyright restrictions, rate limits, and third-party `LICENSE` or `NOTICE` terms; legal and exam skills act as drafting and study aids rather than formal legal counsel or guaranteed exam predictions. Read [`SECURITY.md`](https://github.com/imsovikde/souvik-skills/blob/main/SECURITY.md) before automating external targets.
@@ -21,7 +21,7 @@ flowchart LR
 
 ## Which agent harnesses and platforms are supported?
 
-All 30 skills share the portable `SKILL.md` format, while root manifests and the cross-agent `skills` CLI map each folder onto native agent directories declared in [`lib/agents.js`](https://github.com/imsovikde/souvik-skills/blob/main/lib/agents.js). Node.js runs the CLI installer and Next.js build across Linux, macOS, and Windows; Python `3.12+` runs only when executing Python-backed skill scripts.
+All 31 skills share the portable `SKILL.md` format, while root manifests and the cross-agent `skills` CLI map each folder onto native agent directories declared in [`lib/agents.js`](https://github.com/imsovikde/souvik-skills/blob/main/lib/agents.js). Node.js runs the CLI installer and Next.js build across Linux, macOS, and Windows; Python `3.12+` runs only when executing Python-backed skill scripts.
 
 | Harness | Project Directory | CLI Identifier | Global or Marketplace Path |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ Choose a starting page based on your role and task. Beginners installing a singl
 | Reader Role | Recommended Page | What You Will Learn |
 | --- | --- | --- |
 | First-time user or coding-agent operator | [Getting Started](Getting-Started.md) | Prerequisites, 60-second installation commands, and how to run skills locally without secrets. |
-| Developer picking a workflow | [Skill Catalog and Capabilities](Skill-Catalog-and-Capabilities.md) | Complete breakdown of all 30 skills, live versions, runtime engines, and resource layouts. |
+| Developer picking a workflow | [Skill Catalog and Capabilities](Skill-Catalog-and-Capabilities.md) | Complete breakdown of all 31 skills, live versions, runtime engines, and resource layouts. |
 | CLI automator or multi-agent integrator | [CLI and Cross-Agent Install Reference](CLI-and-Cross-Agent-Install-Reference.md) | Exact flags (`--dest`, `--force`, `--json`), `CODEX_HOME` resolution, and per-agent install templates. |
 | Systems or release engineer | [Architecture and Versioning Engine](Architecture-and-Versioning-Engine.md) | SHA-256 tree hashing in `skill-versions.lock.json`, isolated per-skill SemVer bumps, and Next.js `lib/skills.js`. |
 | Security auditor or skill author | [Security, Privacy, and Authoring Contract](Security-Privacy-and-Authoring-Contract.md) | Frontmatter rules, PII regex blocks, CodeQL matrix, artifact attestations, and signed commits. |

@@ -1,0 +1,4 @@
+interface:
+  display_name: "My Ralph Loop"
+  short_description: "Second Brain-infused autonomous execution loop with intent deduction, context rotation, circuit breakers, and hard verification"
+  default_prompt: "Use $my-ralph-loop to recall Second Brain context, deduce the full goal from my prompt and repo files, plan atomic tasks, and run an iterative verification loop until all checks pass."

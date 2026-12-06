@@ -121,6 +121,12 @@
       "fileCount": 10,
       "updatedAt": "2026-12-02"
     },
+    "my-ralph-loop": {
+      "version": "0.1.0",
+      "contentSha256": "d3bb0b4203ed2832dc7cc8522793467741443a1a024730b0bbc6e8089823d6bb",
+      "fileCount": 9,
+      "updatedAt": "2026-12-06"
+    },
     "pdf-vector-engine": {
       "version": "0.20.1",
       "contentSha256": "68f82e8300df79c62f6184027891fc6785a2e855db62294e456e7e5fa954110e",

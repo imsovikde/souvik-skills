@@ -1,12 +1,12 @@
 # Skill Catalog and Capabilities
 
-Souvik Skills ships 30 self-contained agent skills across nine functional categories inferred dynamically by `lib/skills.js`. Across the catalog, 18 skills include Python (`3.12+`) automation scripts, 14 include Node.js/JavaScript helpers (4 use both Python and Node.js), and 2 (`brand-naming`, `magento-team-lead`) ship pure prompt and reference specifications.
+Souvik Skills ships 31 self-contained agent skills across nine functional categories inferred dynamically by `lib/skills.js`. Across the catalog, 19 skills include Python (`3.12+`) automation scripts, 14 include Node.js/JavaScript helpers (4 use both Python and Node.js), and 2 (`brand-naming`, `magento-team-lead`) ship pure prompt and reference specifications.
 
 ## How are skills grouped across the catalog?
 
 | Category (`lib/skills.js`) | Count | Skills Included | Primary Output Artifacts |
 | --- | --- | --- | --- |
-| Agent Workflow | 5 | `agy-skill-installer`, `browser-triage`, `gemini-skill-packager`, `pdf-vector-engine`, `universal-video-downloader` | Installed skill directories, ZIP bundles, calibrated PDFs, verified media downloads |
+| Agent Workflow | 6 | `agy-skill-installer`, `browser-triage`, `gemini-skill-packager`, `my-ralph-loop`, `pdf-vector-engine`, `universal-video-downloader` | Installed skill directories, ZIP bundles, loop plans/handoffs, calibrated PDFs, verified media downloads |
 | Bug Hunting & Review | 3 | `apex-bug-hunter`, `merge-gate`, `pr-pilot` | Differential PR audits, queue triage waves, head-SHA CI locks, tri-state verdicts |
 | Brand Strategy & Visual Identity | 2 | `brand-naming`, `logocraft` | Scored naming matrices, crisp SVG marks, favicons, monochrome variants |
 | Commerce Leadership | 1 | `magento-team-lead` | Magento Open Source and Adobe Commerce architecture reviews |
@@ -42,6 +42,7 @@ Every version, resource count, and runtime in the table below reflects the curre
 | [`magento-team-lead`](https://souvik-skills.vercel.app/skills/magento-team-lead/) | `0.20.1` | Commerce Leadership | Instructions | 1 ref | Lead Magento Open Source and Adobe Commerce architecture reviews and release planning. |
 | [`merge-gate`](https://souvik-skills.vercel.app/skills/merge-gate/) | `0.20.2` | Bug Hunting & Review | Node.js | 4 refs, 2 scripts | Run pre-merge branch audits against `main` with AST blast-radius and security checks. |
 | [`motioncraft`](https://souvik-skills.vercel.app/skills/motioncraft/) | `0.20.1` | Interface Motion | Node.js | 1 ref, 1 script, 5 assets | Build GPU-composited motion systems with intent maps, CSS tokens, and reduced-motion fallbacks. |
+| [`my-ralph-loop`](https://souvik-skills.vercel.app/skills/my-ralph-loop/) | `0.1.0` | Agent Workflow | Python `3.12+` | 3 refs, 2 scripts, 1 asset | Second Brain recall, intent deduction, smart-zone handoffs, circuit breakers, and hard verification loops. |
 | [`pdf-vector-engine`](https://souvik-skills.vercel.app/skills/pdf-vector-engine/) | `0.20.1` | Agent Workflow | Python `3.12+` | 3 refs, 5 scripts | Compress vector PDFs into target byte windows and merge files while keeping crisp text. |
 | [`pr-pilot`](https://souvik-skills.vercel.app/skills/pr-pilot/) | `0.1.0` | Bug Hunting & Review | Python `3.12+` | 2 refs, 2 scripts | Triage PR queues, run Safety+Productivity and head-SHA CI gates, grill conflicts, and Draft blocked PRs. |
 | [`presscraft`](https://souvik-skills.vercel.app/skills/presscraft/) | `0.20.2` | Documentation | Node.js | 3 refs, 5 scripts, 9 assets | Convert Markdown, HTML, and code into formatted PDFs with typography and wrap verification. |
