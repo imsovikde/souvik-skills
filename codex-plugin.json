@@ -221,6 +221,13 @@
       "path": "skills/pr-pilot",
       "manifest": "skills/pr-pilot/SKILL.md",
       "agent": "skills/pr-pilot/agents/openai.yaml"
+    },
+    {
+      "name": "my-ralph-loop",
+      "version": "0.1.0",
+      "path": "skills/my-ralph-loop",
+      "manifest": "skills/my-ralph-loop/SKILL.md",
+      "agent": "skills/my-ralph-loop/agents/openai.yaml"
     }
   ]
 }

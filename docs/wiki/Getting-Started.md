@@ -4,7 +4,7 @@ This guide walks new users through installing skills in under 60 seconds and hel
 
 ## What prerequisites do you need?
 
-Node.js `>= 20.9.0` (`engines.node` in [`package.json`](https://github.com/imsovikde/souvik-skills/blob/main/package.json)) is required to run the `@imsovikde/skills` CLI, run validation checks, and build the static Next.js marketplace. Python `3.12+` is required only if you run the 18 skills backed by `.py` scripts (such as PDF compression, OCR, music conversion, exam prediction, browser storage triage, GitHub surface auditing, PR orchestration, or Indian RTI workflows) or run the full local `npm test` suite, which expects `pypdf`, `pillow`, and `pypdfium2`.
+Node.js `>= 20.9.0` (`engines.node` in [`package.json`](https://github.com/imsovikde/souvik-skills/blob/main/package.json)) is required to run the `@imsovikde/skills` CLI, run validation checks, and build the static Next.js marketplace. Python `3.12+` is required only if you run the 19 skills backed by `.py` scripts (such as PDF compression, OCR, music conversion, exam prediction, browser storage triage, GitHub surface auditing, PR orchestration, autonomous loop state tracking, or Indian RTI workflows) or run the full local `npm test` suite, which expects `pypdf`, `pillow`, and `pypdfium2`.
 
 | Workload | Required Runtime | Extra Packages | Secrets Needed |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ Node.js `>= 20.9.0` (`engines.node` in [`package.json`](https://github.com/imsov
 
 ## How do I install a skill in under 60 seconds?
 
-First-time users can list every skill, install one skill for their coding agent, or install all 30 skills for OpenAI Codex in three commands without cloning the repository. Wait until Codex restarts after installing skills so it reloads `SKILL.md` frontmatter and `agents/openai.yaml` metadata.
+First-time users can list every skill, install one skill for their coding agent, or install all 31 skills for OpenAI Codex in three commands without cloning the repository. Wait until Codex restarts after installing skills so it reloads `SKILL.md` frontmatter and `agents/openai.yaml` metadata.
 
 ```bash
 # 1. Inspect available skill names and current versions
@@ -24,7 +24,7 @@ npx -y @imsovikde/skills list
 # 2. Install one skill into a project directory (replace <agent> with codex, claude-code, cursor, gemini-cli, opencode, antigravity, or github-copilot)
 npx -y skills add imsovikde/souvik-skills --skill gh-ready --agent codex
 
-# 3. Install all 30 skills globally into Codex (~/.codex/skills or %USERPROFILE%\.codex\skills)
+# 3. Install all 31 skills globally into Codex (~/.codex/skills or %USERPROFILE%\.codex\skills)
 npx -y @imsovikde/skills install all --force
 ```
 
@@ -68,7 +68,7 @@ Look closely at what each command covers in practice:
 - `npm run validate:skills` checks frontmatter syntax, `openai.yaml`, PII leaks, and README/manifest parity.
 - `npm run skills:check` compares computed SHA-256 folder digests against `skill-versions.lock.json`.
 - `npm test` chains `validate:skills`, `test:versioning`, and 23 skill-specific Node.js and Python test/audit scripts.
-- `npm run build` outputs the 42 static routes plus XML, text, and image files into `out/`.
+- `npm run build` outputs the 43 static routes plus XML, text, and image files into `out/`.
 - `npm pack --dry-run` verifies the exact tarball payload (`package.json` `files` array) before any release.
 
 ## How does the local web marketplace run without secrets?

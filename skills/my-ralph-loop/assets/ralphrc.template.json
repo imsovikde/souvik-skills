@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "max_iterations": 20,
+  "max_calls_per_hour": 100,
+  "max_tokens_per_hour": 0,
+  "timeout_minutes": 15,
+  "rotate_at_percent": 40,
+  "rotate_at_tokens": 0,
+  "min_turns_between_rotations": 3,
+  "max_rotations": 20,
+  "cb_no_progress_threshold": 3,
+  "cb_same_error_threshold": 5,
+  "cb_test_only_threshold": 3,
+  "cb_permission_denial_threshold": 2,
+  "cb_output_decline_threshold": 70,
+  "cb_cooldown_minutes": 30,
+  "cb_stale_rotations_threshold": 2,
+  "optional_sections": [
+    "Optional",
+    "Future",
+    "Future Enhancements",
+    "Nice to Have"
+  ],
+  "default_provider": "claude",
+  "allow_self_reported_progress_outside_git": true
+}

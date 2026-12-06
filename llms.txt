@@ -28,7 +28,7 @@ Notes for AI agents:
 - [Quickstart Gist](https://gist.github.com/imsovikde/ec3045388caec01b6a0a2a42705a6738): Copyable cross-agent install and listing script.
 - [Skill Starter Template Gist](https://gist.github.com/imsovikde/09e7d7fcd0796539f58749e3e534d22a): Minimal compliant SKILL.md, openai.yaml, and plugin.json template.
 
-## Agent Skills Catalog (30 Skills)
+## Agent Skills Catalog (31 Skills)
 - [Anti-Gravity Skill Installer (agy-skill-installer v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/agy-skill-installer/SKILL.md): Category Agent Workflow. Install, validate, and provision agent skills for Anti-Gravity IDE with complete file checks.
 - [Apex Bug Hunter (apex-bug-hunter v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/apex-bug-hunter/SKILL.md): Category Bug Hunting & Review. Run 8-pass differential pull request reviews, AST blast-radius checks, and targeted fixes.
 - [Ars (ars v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/ars/SKILL.md): Category Interface Motion. Master-artist creative direction across all media: screen, writing, motion, sound, spatial.
@@ -49,6 +49,7 @@ Notes for AI agents:
 - [Magento Team Lead (magento-team-lead v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/magento-team-lead/SKILL.md): Category Commerce Leadership. Lead Magento delivery and reviews.
 - [Merge Gate (merge-gate v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/merge-gate/SKILL.md): Category Bug Hunting & Review. Pre-flight production merge gatekeeper for pull requests and branches.
 - [Motioncraft (motioncraft v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/motioncraft/SKILL.md): Category Interface Motion. Project-specific accessible motion systems.
+- [My Ralph Loop (my-ralph-loop v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/my-ralph-loop/SKILL.md): Category Agent Workflow. Second Brain-infused autonomous execution loop with intent deduction, smart-zone handoffs, circuit breakers, and hard verification backpressure.
 - [PDF Vector Engine (pdf-vector-engine v0.20.1)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/pdf-vector-engine/SKILL.md): Category Agent Workflow. Compress vector PDFs into target byte windows and merge documents while keeping vector text readable.
 - [PR Pilot (pr-pilot v0.1.0)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/pr-pilot/SKILL.md): Category Bug Hunting & Review. Triage PR queues, enforce Safety and Productivity and exact head-SHA CI locks, grill conflicts, and Draft blocked PRs.
 - [Presscraft (presscraft v0.20.2)](https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/presscraft/SKILL.md): Category Documentation. Structured Markdown-to-PDF publication engine.

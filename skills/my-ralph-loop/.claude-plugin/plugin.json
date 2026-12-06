@@ -1,0 +1,22 @@
+{
+  "name": "my-ralph-loop",
+  "version": "0.1.0",
+  "description": "Autonomous Second Brain-infused execution loop combining silent dictation repair and intent deduction for sparse prompts, smart-zone fresh-context handoffs, 3-state circuit breakers, dual-condition exit gates, and hard verification backpressure. Use when running persistent iterative coding, research, or writing tasks, recovering stalled loops, or building verified multi-step workflows that refuse to stop until checks pass.",
+  "author": {
+    "name": "Souvik Dey",
+    "email": "imsovikde@gmail.com"
+  },
+  "homepage": "https://souvik-skills.vercel.app/skills/my-ralph-loop",
+  "repository": "https://github.com/imsovikde/souvik-skills",
+  "license": "MIT",
+  "keywords": [
+    "ralph-loop",
+    "autonomous-agent",
+    "second-brain",
+    "intent-deduction",
+    "context-rotation",
+    "circuit-breaker",
+    "verification-backpressure",
+    "antigravity"
+  ]
+}
