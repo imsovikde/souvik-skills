@@ -2,6 +2,21 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.23.0](https://github.com/imsovikde/souvik-skills/compare/v0.22.0...v0.23.0) (2026-12-06)
+
+
+### Features
+
+* add my-ralph-loop skill for Second Brain execution loops ([#103](https://github.com/imsovikde/souvik-skills/issues/103)) ([9a7b821](https://github.com/imsovikde/souvik-skills/commit/9a7b821f47573a66c2dad7543ec608c2785b9b33))
+* add pr-pilot skill for PR queue triage and CI-gated merges ([#102](https://github.com/imsovikde/souvik-skills/issues/102)) ([04ef757](https://github.com/imsovikde/souvik-skills/commit/04ef757f3e6f287170c5ed7cb645e7b86c949829))
+* **gh-max:** add full-surface GitHub maximizer skill ([#101](https://github.com/imsovikde/souvik-skills/issues/101)) ([a278aed](https://github.com/imsovikde/souvik-skills/commit/a278aed83955aab78ff033c61aa8aedd80caa393))
+* maximize GitHub AEO/SEO, security, Copilot, and community surfaces ([#83](https://github.com/imsovikde/souvik-skills/issues/83)) ([fe1d6c9](https://github.com/imsovikde/souvik-skills/commit/fe1d6c902b3646a4b96b2771a00891d8dc3546eb))
+
+
+### Bug Fixes
+
+* **security:** resolve CodeQL URL check and npm audit alerts ([#99](https://github.com/imsovikde/souvik-skills/issues/99)) ([6540573](https://github.com/imsovikde/souvik-skills/commit/65405734ecf64d5526f52f1bf46cfadb7b953a98))
+
 ## [0.22.0](https://github.com/imsovikde/souvik-skills/compare/v0.21.0...v0.22.0) (2026-12-02)
 
 
