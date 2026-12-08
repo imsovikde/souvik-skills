@@ -52,6 +52,8 @@
     "scripts/sync-skill-versions.mjs",
     "skills/*/SKILL.md",
     "skills/*/CHANGELOG.md",
+    "skills/*/LICENSE",
+    "skills/*/THIRD-PARTY-NOTICES.md",
     "skills/*/.claude-plugin/plugin.json",
     "skills/*/agents/openai.yaml",
     "skills/*/assets/**",
