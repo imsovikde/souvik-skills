@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.24.1](https://github.com/imsovikde/souvik-skills/compare/v0.24.0...v0.24.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* include skill LICENSE and THIRD-PARTY-NOTICES.md in npm package ([#111](https://github.com/imsovikde/souvik-skills/issues/111)) ([7735265](https://github.com/imsovikde/souvik-skills/commit/77352657e3350d26a405f8154790042bc168619c))
+
 ## [0.24.0](https://github.com/imsovikde/souvik-skills/compare/v0.23.0...v0.24.0) (2026-12-08)
 
 
