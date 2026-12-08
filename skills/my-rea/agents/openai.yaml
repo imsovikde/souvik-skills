@@ -1,0 +1,4 @@
+interface:
+  display_name: "My REA"
+  short_description: "Second Brain-infused reverse engineering with live REA MCP and an offline Python workbench"
+  default_prompt: "Use $my-rea to recall Second Brain context, inspect the target artifact with live REA tools or the offline workbench, track typed obligations and unknowns, and enforce closed-loop behavioral verification."

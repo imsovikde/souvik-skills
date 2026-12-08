@@ -127,6 +127,12 @@
       "fileCount": 9,
       "updatedAt": "2026-12-06"
     },
+    "my-rea": {
+      "version": "0.1.0",
+      "contentSha256": "ef7754919ce70f040ff9ad211d5f4d6897b3c018755b444cf2969b4deef80112",
+      "fileCount": 19,
+      "updatedAt": "2026-12-08"
+    },
     "pdf-vector-engine": {
       "version": "0.20.1",
       "contentSha256": "68f82e8300df79c62f6184027891fc6785a2e855db62294e456e7e5fa954110e",
