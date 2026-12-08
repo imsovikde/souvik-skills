@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.24.0](https://github.com/imsovikde/souvik-skills/compare/v0.23.0...v0.24.0) (2026-12-08)
+
+
+### Features
+
+* add my-rea skill for Second Brain reverse engineering loops ([#109](https://github.com/imsovikde/souvik-skills/issues/109)) ([2b2f2e1](https://github.com/imsovikde/souvik-skills/commit/2b2f2e12d0cbc268479e6a8ead21a8f1a12dc110))
+
 ## [0.23.0](https://github.com/imsovikde/souvik-skills/compare/v0.22.0...v0.23.0) (2026-12-06)
 
 
