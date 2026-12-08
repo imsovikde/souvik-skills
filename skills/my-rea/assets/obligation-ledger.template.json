@@ -1,0 +1,65 @@
+{
+  "$schema": "https://rea.tools/schemas/obligation-ledger.template.json",
+  "project": "target-project-slug",
+  "target": {
+    "name": "target-artifact-name",
+    "path": "path/to/target",
+    "sha256": "<64-hex-sha256>",
+    "format": "pe|elf|macho|zip|apk|asar|pyc|wasm|gguf|esp32|sqlite|har|js"
+  },
+  "status": "open",
+  "coverage": {
+    "status": "complete",
+    "limitations": []
+  },
+  "obligations": [
+    {
+      "obligation_id": "obl-entry-bootstrap",
+      "title": "Characterize entrypoint, transport initialization, and config parsing",
+      "application_layer": "cli",
+      "required": true,
+      "status": "unowned",
+      "source_state": "candidate",
+      "owner": null,
+      "verifier": null,
+      "oracle": {
+        "structural": "file offset or symbol match",
+        "literal": "exact constant, mask, or struct field values verified",
+        "behavioral": "differential or runtime capture check"
+      },
+      "authority_references": [],
+      "diagnostics": [],
+      "residual_unknown_ids": [],
+      "revision": 1
+    }
+  ],
+  "unknowns": [],
+  "valid_statuses": [
+    "unowned",
+    "characterized",
+    "implemented",
+    "verified",
+    "contradicted",
+    "blocked",
+    "out-of-scope",
+    "unknown"
+  ],
+  "valid_application_layers": [
+    "cli",
+    "protocol",
+    "electron",
+    "persistence",
+    "process",
+    "runtime",
+    "packaging",
+    "native-abi",
+    "application",
+    "other"
+  ],
+  "valid_source_states": [
+    "candidate",
+    "observed",
+    "reviewed",
+    "unknown"
+  ]
+}

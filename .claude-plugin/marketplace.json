@@ -702,6 +702,30 @@
         "verification-backpressure",
         "antigravity"
       ]
+    },
+    {
+      "name": "my-rea",
+      "source": "./skills/my-rea",
+      "description": "Second Brain-infused reverse-engineering workflow for native binaries, Electron ASAR bundles, JavaScript web apps, Android APKs, firmware images, bytecode, and traffic captures. Runs live REA MCP or CLI tooling alongside an offline Python evidence workbench, typed obligation ledgers, multi-lens specialist briefs, and closed-loop behavioral verification.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/my-rea",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Agent Workflow",
+      "tags": [
+        "reverse-engineering",
+        "rea",
+        "second-brain",
+        "obligation-ledger",
+        "binary-analysis",
+        "asar",
+        "apk",
+        "offline-workbench"
+      ]
     }
   ]
 }

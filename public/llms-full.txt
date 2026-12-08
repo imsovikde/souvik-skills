@@ -4,7 +4,7 @@
 
 ## Repository Overview
 
-Souvik Skills packages 31 self-contained AI agent skills for Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot.
+Souvik Skills packages 32 self-contained AI agent skills for Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot.
 Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `description` YAML frontmatter), `agents/openai.yaml`, `.claude-plugin/plugin.json`, and `CHANGELOG.md`.
 
 ## Authorized Scope And Intended Use
@@ -288,6 +288,18 @@ Each skill under `skills/<skill-name>/` carries `SKILL.md` (`name` and `descript
 - Default Prompt: `Use $my-ralph-loop to recall Second Brain context, deduce the full goal from my prompt and repo files, plan atomic tasks, and run an iterative verification loop until all checks pass.`
 - Resources: 3 references, 2 scripts, 1 assets
 - Description: Autonomous Second Brain-infused execution loop combining silent dictation repair and intent deduction for sparse prompts, smart-zone fresh-context handoffs, 3-state circuit breakers, dual-condition exit gates, and hard verification backpressure. Use when running persistent iterative coding, research, or writing tasks, recovering stalled loops, or building verified multi-step workflows that refuse to stop until checks pass.
+
+### my-rea (v0.1.0)
+- Display Name: My REA
+- Category: Agent Workflow
+- Raw SKILL.md: https://raw.githubusercontent.com/imsovikde/souvik-skills/main/skills/my-rea/SKILL.md
+- Web Page: https://souvik-skills.vercel.app/skills/my-rea/
+- Source Tree: https://github.com/imsovikde/souvik-skills/tree/main/skills/my-rea
+- Project Install: `npx -y skills add imsovikde/souvik-skills --skill my-rea --agent <agent>`
+- Codex CLI Install: `npx @imsovikde/skills install my-rea`
+- Default Prompt: `Use $my-rea to recall Second Brain context, inspect the target artifact with live REA tools or the offline workbench, track typed obligations and unknowns, and enforce closed-loop behavioral verification.`
+- Resources: 11 references, 2 scripts, 1 assets
+- Description: Second Brain-infused reverse-engineering workflow for native binaries, Electron ASAR bundles, JavaScript web apps, Android APKs, firmware images, bytecode, and traffic captures. Runs live REA MCP or CLI tooling alongside an offline Python evidence workbench, typed obligation ledgers, multi-lens specialist briefs, and closed-loop behavioral verification.
 
 ### pdf-vector-engine (v0.20.1)
 - Display Name: PDF Vector Engine
