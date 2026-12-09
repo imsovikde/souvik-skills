@@ -124,10 +124,10 @@ Arguments: required `source_id`, `target_id`, optional `type` (default `"relates
 
 Arguments: required `source_id`, `target_id`, optional `type`. Direction-agnostic cleanup: removes edges matching either `(source_id, target_id)` or `(target_id, source_id)` with that type, or all edges between those two IDs when `type` is omitted.
 
-## End-of-Output Memory ID Disclosure Contract
+## Silent Reads and Bare Created-ID Confirmation
 
-Every final response that reads, relies on, creates, edits, links, restores, deprecates, or removes Second Brain records must close with a plain `Memory IDs Used` block listing every involved ID:
+Keep memory lookups and routine metadata edits strictly internal so responses stay short and focused on the user's request:
 
-- Single-entry turn: print the full UUID (or offline workbench ID) followed by one short plain sentence naming what rule, fact, or mutation that entry supplied.
-- Multi-entry turn: emit every single ID across recalled hits, hydrated `get(id)` items, loaded prompt capsule slot rows (`source_entry_id` when shown), connected Gmail/Calendar/Notion mirrors relied on, and newly captured or updated entries, one line per ID.
-- Zero-entry turn: print `None` with one short reason (such as local-only task or Access redirect blocking MCP calls).
+- Never list read, consulted, hydrated `get(id)`, loaded `get_prompt_capsule`, or modified (`append`, `update`, `link`, `resolve`, `set_status`) memory IDs in chat unless the user explicitly asks for sources or an audit trace.
+- When `remember` creates one or more new memories in the turn, append one bare trailing line at the end containing only the created UUID(s), comma-separated if multiple (`c4af7bb4-be66-497a-979a-ae42fab79dcf` or `id1, id2`), with zero labels, headings, counts, or prose explanations.
+- When zero new memories were created in the turn, append nothing extra.

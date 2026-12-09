@@ -47,9 +47,13 @@ When auditing what was true on a historical date `T`:
 3. Entries marked wrong/deprecated later (`valid_until == valid_from` or closed on retraction) are never ranked above valid matches; up to 3 (`AS_OF_BELIEFS_MAX = 3`) appear separately below actually-true results flagged with retraction dates so analysts distinguish true past state from mistaken historical beliefs.
 4. Any historical version that was under quarantine hold at `T` (unless its exact text was later approved and released) is automatically redacted (`asOfHeld`). If `T` predates `versionsSince` or `VERSION_KEEP` pruned intermediate versions, inspect `notRecordedBefore` and `pruned` markers honestly without filling missing intervals by guessing.
 
-## Seven-Stage Project History Reconstruction Playbook
+## Token-Light Startup vs Full Project History Reconstruction
 
-Run these seven stages sequentially when handed an unfamiliar or long-running project slug:
+Avoid wasting prompt tokens by matching read depth cleanly to the task:
+
+- Normal session start runs silently once per chat: call `get_prompt_capsule` (`core`, plus `project` when the slug is known) and one focused rule/failure `recall` (`hops: 0`), hydrating `[truncated ...]` hits with `get(id)` only when relied upon and keeping all retrieved context internal unless directly relevant.
+- Do not repeat capsule, `list_projects`, or `list_recent` calls on follow-up turns unless context compacts or the topic switches projects.
+- Run the full seven-stage reconstruction below strictly when onboarding an unfamiliar project, auditing historical decisions, or explicitly asked for complete project history:
 
 1. Resolve scope by running `list_projects(include_archived=true)` and `list_teams()`. Confirm the exact `project` slug, check whether personal and company layers both hold records for that slug, and check whether `get_prompt_capsule(kind="project", project_id="<slug>")` already maintains `current-state`, `decisions`, and `open-questions`.
 2. Pull live operational queues with `brief(project="<slug>")` to read immediate due dates, `decisions_due`, `owed_by`/`owed_to` commitments, stale claims, pending insights, and recent AI tool edit group keys.

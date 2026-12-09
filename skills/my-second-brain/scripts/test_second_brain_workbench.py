@@ -323,23 +323,31 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
         self.assertIn("gmail", causal_gmail["mirror_lift"]["matched_source_terms"])
 
     def test_memory_id_disclosure_verifier(self) -> None:
-        valid_reply = (
+        id_a = "17af9fa0-a5b7-4872-9aa6-6a650619e13a"
+        id_b = "c4af7bb4-be66-497a-979a-ae42fab79dcf"
+        single_reply = f"Updated config.\n\n{id_a}"
+        ok_single = sbw.lint_disclosures(single_reply, expected_ids=[id_a])
+        self.assertTrue(ok_single["ok"], str(ok_single))
+        self.assertEqual(ok_single["disclosed_ids"], [id_a])
+
+        multi_reply = f"Updated config and logged handoff.\n\n{id_a}, {id_b}"
+        ok_multi = sbw.lint_disclosures(multi_reply, expected_ids=[id_a, id_b])
+        self.assertTrue(ok_multi["ok"], str(ok_multi))
+        self.assertEqual(ok_multi["disclosed_ids"], [id_a, id_b])
+
+        verbose_reply = (
             "Updated config.\n\n"
             "Memory IDs Used\n"
-            "- 17af9fa0-a5b7-4872-9aa6-6a650619e13a: Prior session handoff confirming branch rules.\n"
-            "- ff57a106-7643-4972-8336-d30f4ea714c7: Core operating principles loaded at session start.\n"
+            f"- {id_a}: Prior session handoff confirming branch rules.\n"
         )
-        ok_res = sbw.lint_disclosures(
-            valid_reply,
-            expected_ids=["17af9fa0-a5b7-4872-9aa6-6a650619e13a", "ff57a106-7643-4972-8336-d30f4ea714c7"],
-        )
-        self.assertTrue(ok_res["ok"])
-        self.assertEqual(len(ok_res["disclosed"]), 2)
+        bad_verbose = sbw.lint_disclosures(verbose_reply, expected_ids=[id_a])
+        self.assertFalse(bad_verbose["ok"])
 
-        missing_id = sbw.lint_disclosures(
-            valid_reply,
-            expected_ids=["17af9fa0-a5b7-4872-9aa6-6a650619e13a", "00000000-0000-0000-0000-000000000000"],
-        )
+        readonly_clean = "Checked local files and tests passed."
+        self.assertTrue(sbw.lint_disclosures(readonly_clean, expected_ids=[], expect_zero=True)["ok"])
+        self.assertFalse(sbw.lint_disclosures(single_reply, expected_ids=[], expect_zero=True)["ok"])
+
+        missing_id = sbw.lint_disclosures(single_reply, expected_ids=[id_a, id_b])
         self.assertFalse(missing_id["ok"])
 
         cli_check = subprocess.run(
@@ -349,15 +357,31 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
                 str(SKILL_ROOT / "scripts" / "second_brain_workbench.py"),
                 "check-disclosures",
                 "--text",
-                valid_reply,
+                multi_reply,
                 "--expected-ids",
-                "17af9fa0-a5b7-4872-9aa6-6a650619e13a,ff57a106-7643-4972-8336-d30f4ea714c7",
+                f"{id_a},{id_b}",
             ],
             capture_output=True,
             text=True,
             check=False,
         )
         self.assertEqual(cli_check.returncode, 0, cli_check.stdout + cli_check.stderr)
+
+        cli_zero = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(SKILL_ROOT / "scripts" / "second_brain_workbench.py"),
+                "check-disclosures",
+                "--text",
+                readonly_clean,
+                "--expect-zero",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(cli_zero.returncode, 0, cli_zero.stdout + cli_zero.stderr)
 
     def test_managed_mirror_append_update_undo_guards(self) -> None:
         brain = sbw.OfflineBrain(Path(tempfile.mkdtemp()) / ".sb")

@@ -548,6 +548,8 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
     line_count = len(skill_text.splitlines())
     if line_count >= 500:
         errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 500 lines.")
+    if not gemini_bundle and line_count >= 100:
+        errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 100 lines for lean context loading.")
 
     fm, _body, fm_errors = parse_markdown_frontmatter(skill_text)
     errors.extend([f"SKILL.md: {e}" for e in fm_errors])
@@ -618,7 +620,7 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
             errors.append(f"Documentation missing coverage for MCP tool '{tool_name}'.")
 
     required_concepts = (
-        ("Memory IDs Used", "Mandatory closing Memory IDs Used disclosure contract"),
+        ("Silent Focus", "Silent read protocol and bare created-UUID output rule"),
         ("content.slice(0, 500)", "500-character classifyEntry capture window"),
         ("email-gmail", "Gmail integration provider contract"),
         ("calendar-google", "Calendar integration provider contract"),
@@ -751,49 +753,57 @@ def analyze_classifier_window(text: str, expected_kind: str | None = None) -> di
     }
 
 
-def lint_disclosures(text: str, expected_ids: list[str] | None = None) -> dict[str, Any]:
-    """Verify closing Memory IDs Used block discloses every referenced memory ID with an explanation."""
+def lint_disclosures(text: str, expected_ids: list[str] | None = None, expect_zero: bool = False) -> dict[str, Any]:
+    """Verify bare trailing created-UUID line without verbose headers, prose, or leaked read IDs."""
     errors: list[str] = []
     warnings: list[str] = []
-    block_match = re.search(
-        r"(?:^|\n)(?:#+\s*|(?:\*\*))?Memory IDs?(?: Used| Disclosed)(?:\*\*)?:?[ \t]*\n([\s\S]+)$",
-        text,
-        re.IGNORECASE,
+
+    if re.search(r"(?:^|\n)(?:#+\s*|\*\*)?Memory IDs?(?: Used| Disclosed)\b", text, re.IGNORECASE):
+        errors.append("Verbose Memory IDs block is prohibited; emit only bare newly created UUIDs on one trailing line.")
+
+    non_empty = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    tail = non_empty[-1] if non_empty else ""
+    uuid_or_id_re = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.IGNORECASE)
+    local_id_re = re.compile(r"^(?:sb-[A-Za-z0-9_-]{6,}|[A-Za-z0-9_-]{12,})$")
+    parts = [p.strip().strip("`") for p in tail.split(",") if p.strip()]
+    expected_set = set(expected_ids or [])
+
+    tail_looks_like_ids = bool(parts) and all(
+        uuid_or_id_re.match(p) or p in expected_set or (local_id_re.match(p) and ("-" in p or "_" in p))
+        for p in parts
     )
-    if not block_match:
-        errors.append("Missing closing 'Memory IDs Used' section at the end of output.")
-        return {"ok": False, "disclosed": [], "none_declared": False, "errors": errors, "warnings": warnings}
+    disclosed_ids = parts if tail_looks_like_ids else []
 
-    section = block_match.group(1).strip()
-    disclosed: list[dict[str, str]] = []
-    seen_ids: list[str] = []
-    none_declared = False
-    line_re = re.compile(r"^\s*(?:[-*]|\d+\.)?\s*`?([0-9a-f]{8}-[0-9a-f-]{27}|[A-Za-z0-9][A-Za-z0-9_-]{7,})`?\s*:\s*(.+?)\s*$")
-    for raw_line in section.splitlines():
-        line = raw_line.strip()
-        if not line:
-            continue
-        if re.match(r"^(?:[-*]\s*)?None\b", line, re.IGNORECASE):
-            none_declared = True
-            continue
-        m = line_re.match(line)
-        if m:
-            mid, desc = m.group(1), m.group(2)
-            disclosed.append({"id": mid, "explanation": desc})
-            seen_ids.append(mid)
-            if len(desc.strip()) < 6:
-                errors.append(f"Memory ID '{mid}' needs a meaningful short explanation.")
+    if re.search(r"^[-\*\d.\s`]*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\s*:", tail, re.IGNORECASE):
+        errors.append("Per-ID explanation text is prohibited; emit bare comma-separated UUID(s) only.")
 
-    if expected_ids:
-        if none_declared:
-            errors.append("Disclosed 'None' while expected memory IDs were provided.")
-        missing = [eid for eid in expected_ids if eid not in seen_ids]
-        if missing:
-            errors.append(f"Missing expected memory ID(s) in closing disclosure: {missing}")
-    elif not disclosed and not none_declared:
-        errors.append("Closing Memory IDs Used section must list every memory ID or state 'None' with a reason.")
+    if expect_zero:
+        if disclosed_ids:
+            errors.append(f"Zero-write turn must not emit trailing memory IDs: {disclosed_ids}")
+    elif expected_ids is not None:
+        if not expected_ids:
+            if disclosed_ids:
+                errors.append(f"Zero expected IDs yet trailing IDs found: {disclosed_ids}")
+        else:
+            if not disclosed_ids:
+                errors.append("Missing single bare trailing line of created memory UUID(s).")
+            else:
+                missing = [eid for eid in expected_ids if eid not in disclosed_ids]
+                extra = [did for did in disclosed_ids if did not in expected_set]
+                if missing:
+                    errors.append(f"Missing created memory ID(s) in trailing line: {missing}")
+                if extra:
+                    errors.append(f"Unexpected or read-only memory ID(s) leaked in trailing line: {extra}")
+    elif not disclosed_ids:
+        errors.append("Expected a single bare trailing line of created memory UUID(s) or pass --expect-zero.")
 
-    return {"ok": len(errors) == 0, "disclosed": disclosed, "none_declared": none_declared, "errors": errors, "warnings": warnings}
+    return {
+        "ok": len(errors) == 0,
+        "disclosed_ids": disclosed_ids,
+        "count": len(disclosed_ids),
+        "errors": errors,
+        "warnings": warnings,
+    }
 
 
 def lint_recall_payload(payload: dict[str, Any]) -> dict[str, Any]:
@@ -2144,6 +2154,7 @@ def build_parser() -> argparse.ArgumentParser:
     s_cd.add_argument("--text-file", type=Path)
     s_cd.add_argument("--text")
     s_cd.add_argument("--expected-ids", default="")
+    s_cd.add_argument("--expect-zero", action="store_true")
 
     s_vp = sub.add_parser("verify-prose")
     s_vp.add_argument("target", type=Path)
@@ -2195,7 +2206,7 @@ def main() -> int:
             print(json.dumps({"ok": False, "errors": ["Provide --text-file or --text."]}, indent=2))
             return 1
         expected = [x.strip() for x in args.expected_ids.split(",") if x.strip()] if args.expected_ids else None
-        res = lint_disclosures(raw_text, expected_ids=expected)
+        res = lint_disclosures(raw_text, expected_ids=expected, expect_zero=args.expect_zero)
         print(json.dumps(res, indent=2))
         return 0 if res["ok"] else 1
 

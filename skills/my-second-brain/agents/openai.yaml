@@ -1,4 +1,4 @@
 interface:
   display_name: "My Second Brain"
-  short_description: "Cross-agent Second Brain MCP manual with rule lookup, classifier text shaping, Gmail/Calendar/Notion connections, ID disclosure, and Python fallback."
-  default_prompt: "Use $my-second-brain to extract all Second Brain project rules and prompt capsules before work, query Gmail/Calendar/Notion and live connectors, shape classifier-ready memories, disclose every used memory ID at the end, and record session handoffs."
+  short_description: "Token-light Second Brain MCP manual with silent reads, classifier shaping, Gmail/Calendar/Notion lift recall, and bare created-UUID confirmation."
+  default_prompt: "Use $my-second-brain to read project rules silently, shape classifier-ready memories, check Gmail/Calendar/Notion sources cleanly, focus directly on my task, and emit only newly created memory UUIDs on one bare trailing line."
