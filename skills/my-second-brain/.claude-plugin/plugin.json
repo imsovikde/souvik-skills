@@ -1,0 +1,10 @@
+{
+  "name": "my-second-brain",
+  "version": "0.1.0",
+  "description": "Operate any authorized Second Brain Cloudflare MCP server directly across all 20 tools with human-written prose, complete project history retrieval, causal graph edges, prompt capsules, team layer isolation, and offline Python fallback. Use when recalling persistent memory, writing canonical entries or structured session handoffs, managing temporal facts and standing rules, reconstructing project timelines, or configuring connected Second Brain clients.",
+  "author": {
+    "name": "Souvik Dey",
+    "email": "imsovikde@gmail.com"
+  },
+  "license": "MIT"
+}
