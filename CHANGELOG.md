@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.27.1](https://github.com/imsovikde/souvik-skills/compare/v0.27.0...v0.27.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* replace stealth phrasing in my-second-brain v0.3.1 for Gemini security scan ([#119](https://github.com/imsovikde/souvik-skills/issues/119)) ([1e27efc](https://github.com/imsovikde/souvik-skills/commit/1e27efc5015b92a916b609b2e8b5618d8c557345))
+
 ## [0.27.0](https://github.com/imsovikde/souvik-skills/compare/v0.26.0...v0.27.0) (2026-12-09)
 
 
