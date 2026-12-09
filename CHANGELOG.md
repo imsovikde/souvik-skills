@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.27.0](https://github.com/imsovikde/souvik-skills/compare/v0.26.0...v0.27.0) (2026-12-09)
+
+
+### Features
+
+* upgrade my-second-brain v0.3.0 for silent reads and bare UUID output ([#117](https://github.com/imsovikde/souvik-skills/issues/117)) ([87773a2](https://github.com/imsovikde/souvik-skills/commit/87773a20ea1dc60fc5685bfead6716713c5e96ff))
+
 ## [0.26.0](https://github.com/imsovikde/souvik-skills/compare/v0.25.0...v0.26.0) (2026-12-09)
 
 
