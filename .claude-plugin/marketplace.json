@@ -730,8 +730,8 @@
     {
       "name": "my-second-brain",
       "source": "./skills/my-second-brain",
-      "description": "Operate any authorized Second Brain Cloudflare MCP server across all 20 tools with direct human prose, pre-work rule lookup, classifier-aware capture text, Gmail and Calendar and Notion integrations, complete project history lookup, causal graph edges, prompt capsules, team sharing, mandatory memory ID disclosure, and offline Python fallback. Use when recalling persistent project rules or history, connecting Gmail or Calendar or Notion sources, shaping memory text for background classification, writing canonical entries or handoffs, maintaining prompt capsules, or configuring Second Brain clients.",
-      "version": "0.2.0",
+      "description": "Operate any authorized Second Brain Cloudflare MCP server silently across all 20 tools using token-light rule lookup, 500-char classifier text shaping, Gmail/Calendar/Notion mirror source-lift recall, prompt capsules, bare trailing created-UUID confirmation, and offline Python fallback. Use when recalling project rules, connecting Gmail/Calendar/Notion sources, shaping capture text for background classification, writing handoffs, maintaining capsules, or configuring Second Brain clients.",
+      "version": "0.3.0",
       "author": {
         "name": "Souvik Dey",
         "email": "imsovikde@gmail.com"

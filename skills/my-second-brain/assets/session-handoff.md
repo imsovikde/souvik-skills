@@ -43,15 +43,10 @@ State open questions, unmeasured production timing, or unresolved edge cases cle
 Next step: `<exact next file, command, or review item>`.
 Blockers: `<none, or exact failing command and error text>`.
 
-## Memory IDs Disclosed
-
-List every memory ID consulted, relied upon, created, updated, or linked during the session (emit all IDs when multiple apply):
-
-- `<uuid-or-local-id>`: short one-line explanation of what this entry provided or changed.
-
 ## Graph Linking Checklist after Capture
 
-1. Link this handoff entry (`source_id`) to the project anchor entry (`target_id`) with type `part_of_project`.
+1. Link this handoff entry (`source_id`) to any project anchor entry (`target_id`) with type `part_of_project`.
 2. If this work resolved a failure entry, link `source_id` (handoff) to `target_id` (failure) with type `caused_by`.
 3. If continuing an earlier handoff, ensure both entries carry `kind:episodic` before linking `source_id` to `target_id` with type `follows`.
 4. Close any completed commitment or due item using `resolve(id, action="done")` or `resolve(id, action="outcome", result=...)`.
+5. In the final chat reply to the user, emit ONLY the newly created `remember` UUID on one trailing bare line (`<uuid>`), leaving read or updated IDs silent.
