@@ -235,6 +235,13 @@
       "path": "skills/my-rea",
       "manifest": "skills/my-rea/SKILL.md",
       "agent": "skills/my-rea/agents/openai.yaml"
+    },
+    {
+      "name": "my-second-brain",
+      "version": "0.1.0",
+      "path": "skills/my-second-brain",
+      "manifest": "skills/my-second-brain/SKILL.md",
+      "agent": "skills/my-second-brain/agents/openai.yaml"
     }
   ]
 }

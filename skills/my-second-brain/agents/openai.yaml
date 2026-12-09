@@ -1,0 +1,4 @@
+interface:
+  display_name: "My Second Brain"
+  short_description: "Cross-agent Second Brain MCP manual, complete history recall, graph links, capsules, human writing rules, and offline Python fallback."
+  default_prompt: "Use $my-second-brain to inspect my Second Brain via live MCP tools or the offline Python workbench, recall full project context, write clear human prose memories, maintain causal graph links and prompt capsules, and record structured session handoffs."

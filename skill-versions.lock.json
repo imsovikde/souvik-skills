@@ -133,6 +133,12 @@
       "fileCount": 19,
       "updatedAt": "2026-12-08"
     },
+    "my-second-brain": {
+      "version": "0.1.0",
+      "contentSha256": "d99d260d97e035e1e5abf08fe92b7ebebeef5b9cff37f0c6cf5d4eff51c1c4f3",
+      "fileCount": 15,
+      "updatedAt": "2026-12-09"
+    },
     "pdf-vector-engine": {
       "version": "0.20.1",
       "contentSha256": "68f82e8300df79c62f6184027891fc6785a2e855db62294e456e7e5fa954110e",

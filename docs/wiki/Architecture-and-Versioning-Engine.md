@@ -63,6 +63,6 @@ The web application (`app/`) uses [`next.config.mjs`](https://github.com/imsovik
 | Static Build Artifact | Source Module | Output Behavior |
 | --- | --- | --- |
 | Home (`/`), JSON-LD (`SoftwareSourceCode` + `FAQPage`) | `app/page.jsx` | Ranks top 3 featured skills by `resourceCount` dynamically from `getSkills()` |
-| Catalog (`/skills`) & Per-Skill (`/skills/<skill-name>`) | `app/skills/page.jsx`, `app/skills/[skillName]/page.jsx` | Emits 32 static detail routes (`generateStaticParams`) with full Markdown sections and source URLs |
+| Catalog (`/skills`) & Per-Skill (`/skills/<skill-name>`) | `app/skills/page.jsx`, `app/skills/[skillName]/page.jsx` | Emits 33 static detail routes (`generateStaticParams`) with full Markdown sections and source URLs |
 | Install Matrix (`/install`), Docs (`/docs`), Motion (`/motion`) | `app/install/page.jsx`, `app/docs/page.jsx`, `app/motion/page.jsx` | Cross-agent interactive command builders, AEO feed links, and CSS motion feedback tokens |
 | Search & AEO Exports (`/robots.txt`, `/sitemap.xml`, `/llms*.txt`, `/og-image.png`) | `app/robots.js`, `app/sitemap.js`, `public/` | Exposes crawl rules, exact skill `lastModified` dates from `updatedAt`, `1280x640` OpenGraph card, and AEO markdown indexes |

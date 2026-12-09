@@ -1,0 +1,58 @@
+{
+  "schema": "prompt-capsule-blueprint.v1",
+  "budget_max_serialized_chars": 12000,
+  "required_status_tag": "status:canonical",
+  "update_invariant": "Passing any capsule:* or capsule-slot:* tag to update() replaces both namespaces. Always send the full desired tag array alongside updated content.",
+  "core": {
+    "base_tag": "capsule:core",
+    "slots_in_order": [
+      {
+        "slot": "identity",
+        "tag": "capsule-slot:identity",
+        "purpose": "Role, technical focus, primary languages, and active hardware or workspace constraints.",
+        "example_content": "Staff developer working primarily in TypeScript, Python 3.12+, and Cloudflare Workers on Windows."
+      },
+      {
+        "slot": "preferences",
+        "tag": "capsule-slot:preferences",
+        "purpose": "Communication style, code style, response length, and formatting rules.",
+        "example_content": "Write plain, direct technical prose with exact paths, commands, and exit codes. Avoid marketing adjectives, em dashes, and speculative claims."
+      },
+      {
+        "slot": "constraints",
+        "tag": "capsule-slot:constraints",
+        "purpose": "Hard safety, privacy, security, git attribution, and tool-use boundaries.",
+        "example_content": "Never commit secrets or personal identifiers to public skills. Sign commits with the owner SSH key without Co-Authored-By trailers."
+      },
+      {
+        "slot": "principles",
+        "tag": "capsule-slot:principles",
+        "purpose": "Engineering heuristics, verification standards, and prioritization rules.",
+        "example_content": "Verify every claim by running tests after final edits. Report Verified, Unverified, and Unknown boundaries separately."
+      }
+    ]
+  },
+  "project": {
+    "base_tag_pattern": "capsule:project:<slug>",
+    "slots_in_order": [
+      {
+        "slot": "current-state",
+        "tag": "capsule-slot:current-state",
+        "purpose": "Active branch, shipped milestones, live deployments, and test health for the named project.",
+        "example_content": "Branch feat/example is synced with passing local build and waiting on CI checks."
+      },
+      {
+        "slot": "decisions",
+        "tag": "capsule-slot:decisions",
+        "purpose": "Settled architecture choices so assistants stop re-proposing rejected paths.",
+        "example_content": "Store offline state in stdlib Python JSON and Markdown ledgers rather than introducing external runtime packages."
+      },
+      {
+        "slot": "open-questions",
+        "tag": "capsule-slot:open-questions",
+        "purpose": "Unresolved tradeoffs or external blockers waiting for explicit confirmation.",
+        "example_content": "Confirm whether team insights should default to weekly cadence on shared company projects."
+      }
+    ]
+  }
+}

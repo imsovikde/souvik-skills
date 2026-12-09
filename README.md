@@ -1,6 +1,6 @@
 # Souvik Skills
 
-Install 32 self-contained AI agent skills across Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with one CLI.
+Install 33 self-contained AI agent skills across Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot with one CLI.
 
 [![CI](https://github.com/imsovikde/souvik-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/imsovikde/souvik-skills/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/imsovikde/souvik-skills/actions/workflows/codeql.yml/badge.svg)](https://github.com/imsovikde/souvik-skills/actions/workflows/codeql.yml)
@@ -13,7 +13,7 @@ Install 32 self-contained AI agent skills across Claude Code, OpenAI Codex, Curs
 
 ## What is Souvik Skills?
 
-Souvik Skills is a public catalog of 32 modular AI agent skills built around the `SKILL.md` standard and maintained by [Souvik Dey](https://github.com/imsovikde). Developers and coding agents install individual skills or the full catalog into Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot without embedded analytics or tracking beacons. Each skill folder carries its own `SKILL.md` instructions, `agents/openai.yaml` metadata, `.claude-plugin/plugin.json` manifest, independent SemVer history, and optional deterministic scripts or references.
+Souvik Skills is a public catalog of 33 modular AI agent skills built around the `SKILL.md` standard and maintained by [Souvik Dey](https://github.com/imsovikde). Developers and coding agents install individual skills or the full catalog into Claude Code, OpenAI Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and GitHub Copilot without embedded analytics or tracking beacons. Each skill folder carries its own `SKILL.md` instructions, `agents/openai.yaml` metadata, `.claude-plugin/plugin.json` manifest, independent SemVer history, and optional deterministic scripts or references.
 
 Machine-readable indexes are published at [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt), and citation metadata lives in [`CITATION.cff`](CITATION.cff).
 
@@ -22,13 +22,13 @@ Machine-readable indexes are published at [`llms.txt`](llms.txt) and [`llms-full
 Prerequisites are Node.js `>= 20.9.0` for the CLI and static site, plus Python `3.12+` for Python-backed skills (OCR, PDF processing, music score conversion, exam prediction, PR orchestration, and RTI workflows). Replace `<skill-name>` with any folder under `skills/`, and replace `<agent>` with `claude-code`, `codex`, `cursor`, `gemini-cli`, `opencode`, `antigravity`, or `github-copilot`.
 
 ```bash
-# 1. List all 32 packaged skills and their independent versions
+# 1. List all 33 packaged skills and their independent versions
 npx -y @imsovikde/skills list
 
 # 2. Install one skill into the current project (cross-agent CLI)
 npx -y skills add imsovikde/souvik-skills --skill gh-ready --agent codex
 
-# 3. Install all 32 skills into Codex (~/.codex/skills or $CODEX_HOME/skills)
+# 3. Install all 33 skills into Codex (~/.codex/skills or $CODEX_HOME/skills)
 npx -y @imsovikde/skills install all
 ```
 
@@ -66,7 +66,7 @@ Every skill lives once inside `skills/<skill-name>/` using the shared `SKILL.md`
 | --- | --- |
 | Independent per-skill SemVer | `scripts/sync-skill-versions.mjs` hashes each `skills/<name>/` tree against `skill-versions.lock.json` so edits bump only the modified skill. |
 | Hygiene and secret scanning | `npm run validate:skills` blocks missing manifests, name drift, leaked tokens, local machine paths, and stale catalog lines. |
-| Automated script tests | 26 test and audit scripts run in `npm test`, covering Node.js and Python tooling. |
+| Automated script tests | 27 test and audit scripts run in `npm test`, covering Node.js and Python tooling. |
 | Signed and attested delivery | Maintainer commits and default-branch merges use signed verification, and npm releases publish with OIDC provenance and artifact attestations. |
 | Static marketplace and AEO feeds | Next.js `output: "export"` builds [`souvik-skills.vercel.app`](https://souvik-skills.vercel.app) and [`souvik-skills.pages.dev`](https://souvik-skills.pages.dev) with `llms.txt`, `sitemap.xml`, and JSON-LD. |
 
@@ -126,6 +126,7 @@ Souvik Skills requires no runtime secrets or `.env` file for local development, 
 | `motioncraft` | Design, audit, and implement accessible, GPU-composited interface motion systems with motion intent maps, tokens, and reduced-motion variants. |
 | `my-ralph-loop` | Run a Second Brain-infused execution loop with silent dictation repair, smart-zone fresh-context handoffs, 3-state circuit breakers, dual exit gates, and verification backpressure. |
 | `my-rea` | Run Second Brain-infused reverse engineering across native binaries, Electron ASAR bundles, JS web apps, APKs, and firmware with live REA MCP/CLI or an offline Python workbench and typed obligation ledgers. |
+| `my-second-brain` | Operate Second Brain Cloudflare MCP directly across all 20 tools with human prose rules, full project history retrieval, causal graph edges, prompt capsules, team layer isolation, and offline Python fallback. |
 | `pdf-vector-engine` | Compress vector PDFs into target byte windows, merge documents cleanly, and keep text readable at high zoom levels. |
 | `pr-pilot` | Triage PR queues, audit Dependabot and fork diffs, run Safety and Productivity gates with exact headRefOid CI locks, grill conflicts, and Draft blocked PRs. |
 | `presscraft` | Convert Markdown, HTML, and code into structured PDFs with macOS code windows, typography control, and page-scaling checks. |
@@ -176,6 +177,7 @@ npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <a
 npx -y skills add imsovikde/souvik-skills --skill pr-pilot --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill my-ralph-loop --agent <agent>
 npx -y skills add imsovikde/souvik-skills --skill my-rea --agent <agent>
+npx -y skills add imsovikde/souvik-skills --skill my-second-brain --agent <agent>
 ```
 
 ### Global
@@ -213,6 +215,7 @@ npx -y skills add imsovikde/souvik-skills --skill cbse-exam-predictor --agent <a
 npx -y skills add imsovikde/souvik-skills --skill pr-pilot --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill my-ralph-loop --agent <agent> -g
 npx -y skills add imsovikde/souvik-skills --skill my-rea --agent <agent> -g
+npx -y skills add imsovikde/souvik-skills --skill my-second-brain --agent <agent> -g
 ```
 
 ### Try Once
@@ -250,6 +253,7 @@ npx -y skills use imsovikde/souvik-skills@cbse-exam-predictor | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@pr-pilot | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@my-ralph-loop | <agent-cli>
 npx -y skills use imsovikde/souvik-skills@my-rea | <agent-cli>
+npx -y skills use imsovikde/souvik-skills@my-second-brain | <agent-cli>
 ```
 
 ## Claude Code Marketplace
@@ -295,6 +299,7 @@ Then install any skill you want:
 /plugin install pr-pilot@souvik-skills
 /plugin install my-ralph-loop@souvik-skills
 /plugin install my-rea@souvik-skills
+/plugin install my-second-brain@souvik-skills
 ```
 
 Refresh to the latest catalog after new skills ship:
@@ -352,6 +357,7 @@ npx @imsovikde/skills install cbse-exam-predictor
 npx @imsovikde/skills install pr-pilot
 npx @imsovikde/skills install my-ralph-loop
 npx @imsovikde/skills install my-rea
+npx @imsovikde/skills install my-second-brain
 ```
 
 Install every skill:
@@ -408,13 +414,14 @@ Use $cbse-exam-predictor to rank candidate CBSE Class 11 or 12 study questions f
 Use $pr-pilot to audit all open pull requests (or PR #N), run the Dual Safety and Productivity gate with exact headRefOid CI checks, convert blocked PRs to Draft instead of closing them, and merge verified clean PRs into main.
 Use $my-ralph-loop to recall Second Brain context, deduce the full goal from my prompt and repo files, plan atomic tasks, and run an iterative verification loop until all checks pass.
 Use $my-rea to recall Second Brain context, inspect the target artifact with live REA tools or the offline workbench, track typed obligations and unknowns, and enforce closed-loop behavioral verification.
+Use $my-second-brain to inspect my Second Brain via live MCP tools or the offline Python workbench, recall full project context, write clear human prose memories, maintain causal graph links and prompt capsules, and record structured session handoffs.
 ```
 
 ## Frequently Asked Questions
 
 ### How does Souvik Skills keep per-skill versions isolated?
 
-`scripts/sync-skill-versions.mjs` computes a SHA-256 content hash of each `skills/<skill-name>/` directory (excluding `CHANGELOG.md` and self-referential version fields) and stores the baseline in `skill-versions.lock.json`. Editing a single skill bumps only that skill's `plugin.json`, `CHANGELOG.md`, and catalog entry while leaving the other 31 skills unchanged.
+`scripts/sync-skill-versions.mjs` computes a SHA-256 content hash of each `skills/<skill-name>/` directory (excluding `CHANGELOG.md` and self-referential version fields) and stores the baseline in `skill-versions.lock.json`. Editing a single skill bumps only that skill's `plugin.json`, `CHANGELOG.md`, and catalog entry while leaving the other 32 skills unchanged.
 
 ### How can I author a compliant skill for this repository?
 

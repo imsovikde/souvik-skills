@@ -7,7 +7,7 @@ Concise guide for Claude and other AI coding agents working in this repository. 
 - Brand: Souvik Skills. Owner: Souvik Dey (GitHub `imsovikde`).
 - Repository: `imsovikde/souvik-skills`. NPM package: `@imsovikde/skills`. License: MIT.
 - Marketplace sites: `https://souvik-skills.vercel.app` (mirror: `https://souvik-skills.pages.dev`).
-- Skills: 32 self-contained skill folders under `skills/<name>/` (each containing `SKILL.md`, `agents/openai.yaml`, `.claude-plugin/plugin.json`, `CHANGELOG.md`, and optional `references/`, `scripts/`, and `assets/`). Run `node bin/souvik-skills.cjs list` or inspect `skills/` rather than hard-coding skill names.
+- Skills: 33 self-contained skill folders under `skills/<name>/` (each containing `SKILL.md`, `agents/openai.yaml`, `.claude-plugin/plugin.json`, `CHANGELOG.md`, and optional `references/`, `scripts/`, and `assets/`). Run `node bin/souvik-skills.cjs list` or inspect `skills/` rather than hard-coding skill names.
 - Static Next.js (`output: "export"`) marketplace built from `skills/` at build time via `lib/skills.js`.
 - Automation: `skill-version-sync.yml` (independent per-skill SemVer tags and releases), `release-please.yml` (root bundle versioning and changelog), `npm-publish.yml` (npm and GitHub Packages publishing with provenance and artifact attestations), `ci.yml`, `codeql.yml`, `dependency-review.yml`, and `dependabot.yml`.
 

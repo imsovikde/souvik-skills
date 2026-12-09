@@ -726,6 +726,21 @@
         "apk",
         "offline-workbench"
       ]
+    },
+    {
+      "name": "my-second-brain",
+      "source": "./skills/my-second-brain",
+      "description": "Operate any authorized Second Brain Cloudflare MCP server directly across all 20 tools with human-written prose, complete project history retrieval, causal graph edges, prompt capsules, team layer isolation, and offline Python fallback. Use when recalling persistent memory, writing canonical entries or structured session handoffs, managing temporal facts and standing rules, reconstructing project timelines, or configuring connected Second Brain clients.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Souvik Dey",
+        "email": "imsovikde@gmail.com"
+      },
+      "homepage": "https://souvik-skills.vercel.app/skills/my-second-brain",
+      "repository": "https://github.com/imsovikde/souvik-skills",
+      "license": "MIT",
+      "category": "Agent Workflow",
+      "tags": []
     }
   ]
 }
