@@ -49,4 +49,4 @@ Blockers: `<none, or exact failing command and error text>`.
 2. If this work resolved a failure entry, link `source_id` (handoff) to `target_id` (failure) with type `caused_by`.
 3. If continuing an earlier handoff, ensure both entries carry `kind:episodic` before linking `source_id` to `target_id` with type `follows`.
 4. Close any completed commitment or due item using `resolve(id, action="done")` or `resolve(id, action="outcome", result=...)`.
-5. In the final chat reply to the user, emit ONLY the newly created `remember` UUID on one trailing bare line (`<uuid>`), leaving read or updated IDs silent.
+5. In the final chat reply to the user, append ONLY the newly created `remember` UUID on one trailing bare line (`<uuid>`), omitting read or updated IDs.

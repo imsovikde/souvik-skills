@@ -126,7 +126,7 @@ Souvik Skills requires no runtime secrets or `.env` file for local development, 
 | `motioncraft` | Design, audit, and implement accessible, GPU-composited interface motion systems with motion intent maps, tokens, and reduced-motion variants. |
 | `my-ralph-loop` | Run a Second Brain-infused execution loop with silent dictation repair, smart-zone fresh-context handoffs, 3-state circuit breakers, dual exit gates, and verification backpressure. |
 | `my-rea` | Run Second Brain-infused reverse engineering across native binaries, Electron ASAR bundles, JS web apps, APKs, and firmware with live REA MCP/CLI or an offline Python workbench and typed obligation ledgers. |
-| `my-second-brain` | Operate Second Brain Cloudflare MCP silently across all 20 tools with token-light rule lookup, 500-char classifier text shaping, Gmail/Calendar/Notion lift recall, prompt capsules, bare created-UUID confirmation, and offline Python fallback. |
+| `my-second-brain` | Operate Second Brain Cloudflare MCP across all 20 tools with token-light rule lookup, focused replies without lookup chatter, 500-char classifier text shaping, Gmail/Calendar/Notion lift recall, prompt capsules, bare created-UUID confirmation, and offline Python fallback. |
 | `pdf-vector-engine` | Compress vector PDFs into target byte windows, merge documents cleanly, and keep text readable at high zoom levels. |
 | `pr-pilot` | Triage PR queues, audit Dependabot and fork diffs, run Safety and Productivity gates with exact headRefOid CI locks, grill conflicts, and Draft blocked PRs. |
 | `presscraft` | Convert Markdown, HTML, and code into structured PDFs with macOS code windows, typography control, and page-scaling checks. |
@@ -414,7 +414,7 @@ Use $cbse-exam-predictor to rank candidate CBSE Class 11 or 12 study questions f
 Use $pr-pilot to audit all open pull requests (or PR #N), run the Dual Safety and Productivity gate with exact headRefOid CI checks, convert blocked PRs to Draft instead of closing them, and merge verified clean PRs into main.
 Use $my-ralph-loop to recall Second Brain context, deduce the full goal from my prompt and repo files, plan atomic tasks, and run an iterative verification loop until all checks pass.
 Use $my-rea to recall Second Brain context, inspect the target artifact with live REA tools or the offline workbench, track typed obligations and unknowns, and enforce closed-loop behavioral verification.
-Use $my-second-brain to read project rules silently, shape classifier-ready memories, check Gmail/Calendar/Notion sources cleanly, focus directly on my task, and emit only newly created memory UUIDs on one bare trailing line.
+Use $my-second-brain to check project rules before acting, focus replies directly on my task without extra lookup chatter, shape classifier-ready memories, check Gmail/Calendar/Notion sources cleanly, and emit only newly created memory UUIDs on one bare trailing line.
 ```
 
 ## Frequently Asked Questions

@@ -51,7 +51,7 @@ When auditing what was true on a historical date `T`:
 
 Avoid wasting prompt tokens by matching read depth cleanly to the task:
 
-- Normal session start runs silently once per chat: call `get_prompt_capsule` (`core`, plus `project` when the slug is known) and one focused rule/failure `recall` (`hops: 0`), hydrating `[truncated ...]` hits with `get(id)` only when relied upon and keeping all retrieved context internal unless directly relevant.
+- Normal session start runs once per chat: call `get_prompt_capsule` (`core`, plus `project` when the slug is known) and one focused rule/failure `recall` (`hops: 0`), hydrating `[truncated ...]` hits with `get(id)` only when relied upon and keeping replies focused on the user's request without narrating lookups.
 - Do not repeat capsule, `list_projects`, or `list_recent` calls on follow-up turns unless context compacts or the topic switches projects.
 - Run the full seven-stage reconstruction below strictly when onboarding an unfamiliar project, auditing historical decisions, or explicitly asked for complete project history:
 

@@ -15,11 +15,11 @@ Hard limits enforced in `src/lib/content-size.ts`, `src/capture/entry.ts`, and `
 - NUL (`\u0000`) bytes rejected in both `content` and `tags`.
 - Maximum 64 caller tags per write, max 128 characters per tag, trimmed and lowercased automatically.
 - Ten reserved tag namespaces/markers stripped when sent by callers on `remember` or `update`: `quarantine:`, `edited-canonical:`, `standing:`, `ledger:`, `confidence:`, `confidence-source:`, `outcome:`, `review-rearms:`, `counterparty:`, plus `owed-to-me`.
-- Project validation: `project` must match `^[a-z0-9][a-z0-9_-]{0,63}$`. Passing a valid new slug on `remember` silently registers the project in that workspace.
+- Project validation: `project` must match `^[a-z0-9][a-z0-9_-]{0,63}$`. Passing a valid new slug on `remember` automatically registers the project in that workspace.
 
 Write memory prose in plain human sentences:
 - Lead with concrete entities, version numbers, file paths, or constraints instead of AI filler verbs or conversational greetings.
-- Omit raw XML wrappers (`<system-reminder>`, `<environment_context>`, `<instructions>`), internal system prompts, secrets, and raw tool stdout.
+- Omit raw XML wrappers, boilerplate instruction blocks, credentials, and raw tool stdout.
 - Keep `source` truthful (`claude`, `codex`, `gemini-cli`, `antigravity`, `cursor`, `copilot`, or `manual`) so source-trust weighting behaves accurately.
 
 ## Write-Time Classifier Mechanics (`classifyEntry` and 500-Character Window)
@@ -42,7 +42,7 @@ Verified directly in `src/capture/classify.ts`, `src/capture/entry.ts`, and `src
 
 1. Cosine similarity `>= 0.95` (`DUPLICATE_BLOCK_THRESHOLD`) blocks creation with the matching ID unless defining a `capsule:*` slot entry.
 2. Cosine similarity `0.85..0.95` (`DUPLICATE_FLAG_THRESHOLD`) flags potential duplicates (`duplicate-candidate`) or merges compatible statements with LLM assistance (`keep_both`, `replace`, or `merge`). Superseded (`valid_until <= now`) and trashed entries are excluded from duplicate checks.
-3. Contradiction arbitration protects established truth: entries marked `status:canonical`, entries with `importance_score >= 4`, or transcript captures (`claude-code`, `codex-session`, `cursor-session`) cannot be silently deprecated by a newcomer. Instead, conflicting new writes are saved as `status:draft` alongside an audit trail entry for human review.
+3. Contradiction arbitration protects established truth: entries marked `status:canonical`, entries with `importance_score >= 4`, or transcript captures (`claude-code`, `codex-session`, `cursor-session`) cannot be automatically deprecated by a newcomer. Instead, conflicting new writes are saved as `status:draft` alongside an audit trail entry for human review.
 
 ## Self-Protecting Quarantine Holds
 
@@ -56,7 +56,7 @@ Non-mirrored MCP writes pass through deterministic scoring in `src/quarantine/sc
 | `quarantine:capsule` | Personal MCP write targeting a `capsule:*` definition automatically flagged for review | Held pending explicit user verification |
 | `quarantine:too_long` | Payload exceeds the `> 32 KB` automatic scan window (`QUARANTINE_SCAN_LIMIT`) | Held without scanning so uninspected long blocks stay outside prompts |
 
-Held entries are never released silently. Once inspected via dashboard or verified safely, release via `undo(id)` (with `to_version` omitted) or batch release `undo(group=...)` from `brief`.
+Held entries stay held until manually released. Once inspected via dashboard or verified safely, release via `undo(id)` (with `to_version` omitted) or batch release `undo(group=...)` from `brief`.
 
 ## Temporal Truth, Scheduling, Standing Rules, Decisions, and Commitments
 

@@ -238,7 +238,7 @@
     },
     {
       "name": "my-second-brain",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "path": "skills/my-second-brain",
       "manifest": "skills/my-second-brain/SKILL.md",
       "agent": "skills/my-second-brain/agents/openai.yaml"

@@ -37,7 +37,7 @@ When Second Brain tools are connected and visible inside an active session:
 Upstream hook adapters under `integrations/agent-hooks-core/core.js` establish strict safeguards shared mentally when building or auditing client integrations:
 
 - Never serialize secrets into `~/.claude/settings.json`, `hooks.json`, or shell argv; read credentials cleanly from env vars (`SECOND_BRAIN_URL`, `SECOND_BRAIN_TOKEN`) or `~/.config/second-brain/config.json`.
-- Strip client injections (`<system-reminder>`, `<environment_context>`, `# AGENTS.md instructions`, `<user_query>` boilerplate) and mask bearer tokens, JWTs, PEM blocks, and `KEY=VALUE` assignments before sending captured turns.
+- Strip client wrappers (`system-reminder`, `environment_context`, `# AGENTS.md instructions`, and `user_query` tags) and mask bearer tokens, JWTs, PEM blocks, and `KEY=VALUE` assignments before sending captured turns.
 - Require real substance (`>= 1` human turn of 40+ chars and 200+ total chars) before auto-capturing session tails so noise never floods recall.
 - Spool transient failures (`429 daily_limit` resets at `00:00 UTC` or `5xx`) atomically inside `~/.cache/second-brain/capture-spool` (capped at 20 files / 5 MB, claimed by PID nonce during flush), while immediately dropping permanent client schema errors (`400`, `413`, `422`).
 

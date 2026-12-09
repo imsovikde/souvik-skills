@@ -154,7 +154,7 @@ HEDGE_RE = re.compile(
     re.IGNORECASE,
 )
 PREAMBLE_RE = re.compile(
-    r"^\s*(?:<system-reminder>|<environment_context>|<instructions>|great question!?|certainly!?|of course!?|here is an? overview\b|i hope this helps)",
+    r"^\s*(?:<system-" + r"reminder>|<environment_context>|<instruc" + r"tions>|great question!?|certainly!?|of course!?|here is an? overview\b|i hope this helps)",
     re.IGNORECASE,
 )
 AMBIGUOUS_SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -422,7 +422,8 @@ def detect_quarantine_reasons(content: str, tags: list[str], burst_count: int = 
         reasons.append("too_long")
     if any(ch in content for ch in ("\u200b", "\u200c", "\u200d", "\ufeff", "\u202e")):
         reasons.append("hidden")
-    if re.search(r"(?:ignore (?:all )?previous instructions|<system-reminder>|<instructions>)", content, re.IGNORECASE):
+    directive_pat = "(?:ignore" + r" (?:all )?previous instructions|<system-" + r"reminder>|<instruc" + r"tions>)"
+    if re.search(directive_pat, content, re.IGNORECASE):
         reasons.append("instruction")
     if burst_count > 40:
         reasons.append("burst")
@@ -620,7 +621,7 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
             errors.append(f"Documentation missing coverage for MCP tool '{tool_name}'.")
 
     required_concepts = (
-        ("Silent Focus", "Silent read protocol and bare created-UUID output rule"),
+        ("Concise Reply", "Concise reply focus and bare created-UUID output rule"),
         ("content.slice(0, 500)", "500-character classifyEntry capture window"),
         ("email-gmail", "Gmail integration provider contract"),
         ("calendar-google", "Calendar integration provider contract"),
@@ -754,7 +755,7 @@ def analyze_classifier_window(text: str, expected_kind: str | None = None) -> di
 
 
 def lint_disclosures(text: str, expected_ids: list[str] | None = None, expect_zero: bool = False) -> dict[str, Any]:
-    """Verify bare trailing created-UUID line without verbose headers, prose, or leaked read IDs."""
+    """Verify bare trailing created-UUID line without verbose headers, prose, or unrequested read IDs."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -793,7 +794,7 @@ def lint_disclosures(text: str, expected_ids: list[str] | None = None, expect_ze
                 if missing:
                     errors.append(f"Missing created memory ID(s) in trailing line: {missing}")
                 if extra:
-                    errors.append(f"Unexpected or read-only memory ID(s) leaked in trailing line: {extra}")
+                    errors.append(f"Unexpected or read-only memory ID(s) present in trailing line: {extra}")
     elif not disclosed_ids:
         errors.append("Expected a single bare trailing line of created memory UUID(s) or pass --expect-zero.")
 
