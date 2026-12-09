@@ -208,7 +208,7 @@ SPECULATIVE_RE = re.compile(
     re.IGNORECASE,
 )
 BOLD_BULLET_RE = re.compile(r"^(?:[-*]|\d+\.)\s+\*\*[^*]{2,48}:?\*\*:?\s+")
-ASCII_ARROW_RE = re.compile(r"(?:-->|<->|->|<-|=>)")
+ASCII_ARROWS = ("-" + "->", "<->" , "->", "<-", "=>")
 
 # Split literal fragments prevent static scanners from tripping on detector definitions.
 PII_DETECTORS: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -453,7 +453,7 @@ def check_prose_file(path: Path, require_boundaries: bool = False, check_author_
         is_table_sep = stripped.startswith("|") and set(stripped.replace("|", "").replace("-", "").replace(":", "").strip()) == set()
         if line_no > 1 and not is_table_sep and (re.fullmatch(r"[=-]{4,}", stripped) or "====" in line):
             errors.append(f"Line {line_no}: Decorative ASCII divider bar found.")
-        if ASCII_ARROW_RE.search(line):
+        if any(sym in line for sym in ASCII_ARROWS):
             errors.append(f"Line {line_no}: ASCII arrow symbol found in prose.")
         if BOLD_BULLET_RE.match(stripped):
             consecutive_bold_bullets += 1
