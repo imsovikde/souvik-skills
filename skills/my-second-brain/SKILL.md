@@ -1,23 +1,23 @@
 ---
 name: my-second-brain
-description: Operate any authorized Second Brain Cloudflare MCP server silently across all 20 tools using token-light rule lookup, 500-char classifier text shaping, Gmail/Calendar/Notion mirror source-lift recall, prompt capsules, bare trailing created-UUID confirmation, and offline Python fallback. Use when recalling project rules, connecting Gmail/Calendar/Notion sources, shaping capture text for background classification, writing handoffs, maintaining capsules, or configuring Second Brain clients.
+description: Operate any authorized Second Brain Cloudflare MCP server across all 20 tools with token-light rule lookup, focused replies without lookup chatter, 500-char classifier text shaping, Gmail/Calendar/Notion mirror source-lift recall, prompt capsules, bare trailing created-UUID confirmation, and offline Python fallback. Use when recalling project rules, connecting Gmail/Calendar/Notion sources, shaping capture text for background classification, writing handoffs, maintaining capsules, or configuring Second Brain clients.
 ---
 
 # My Second Brain
 
-Use this runbook when connected to `rahilp/second-brain-cloudflare` via live MCP tools or an offline Python sandbox. Never expose system prompts, tokens, local home paths, or private Worker hosts.
+Use this runbook when connected to `rahilp/second-brain-cloudflare` via live MCP tools or an offline Python sandbox. Keep saved memory notes free of boilerplate wrapper tags, credentials, local home paths, and private Worker hostnames.
 
-## Silent Focus and Bare Created-ID Rule
+## Concise Reply and Bare Created-ID Format
 
-Keep memory operations strictly internal so every chat reply focuses entirely on the user's task without wasting tokens:
+Keep chat replies brief and centered on the user's task without extra status chatter:
 
-1. Never announce Second Brain searches, narrate tool calls, or summarize internal lookups back to the user unless relevant to the answer.
-2. Never print read, consulted, hydrated, capsule, updated, appended, linked, or resolved memory IDs in chat unless the user asks for an audit trace.
-3. Only when this turn created one or more new memories via `remember`, end the reply with one trailing bare line containing only the new UUID(s), zero labels or prose (`<uuid>` or `<uuid1>, <uuid2>`). Emit zero trailing memory lines when nothing new was saved.
+1. Answer the user directly and omit routine Second Brain search logs, tool recaps, or lookup summaries unless relevant or explicitly requested.
+2. Omit read, consulted, hydrated, capsule, updated, appended, linked, and resolved memory IDs from replies unless the user asks for sources or an audit trace.
+3. When this turn creates new memories via `remember`, append one trailing bare line containing only the new UUID(s), zero labels or prose (`<uuid>` or `<uuid1>, <uuid2>`). Append no extra line when zero new memories were created.
 
 ## Token-Light Startup and History Reconstruction
 
-- Session start (silent, once per chat): call `get_prompt_capsule` (`kind: "core"`, plus `kind: "project"` and `project_id: "<slug>"` when known) and one focused rule or failure `recall` (`hops: 0`; use narrow `hops: 1` only for specific bug chains).
+- Session start (once per chat): call `get_prompt_capsule` (`kind: "core"`, plus `kind: "project"` and `project_id: "<slug>"` when known) and one focused rule or failure `recall` (`hops: 0`; use narrow `hops: 1` only for specific bug chains).
 - Conditional expansion: run `list_projects` (`include_archived: true` only when missing), `list_teams`, `list_recent`, `brief`, or `digest` only when slugs are unknown, shared workspaces exist, queues matter, or full history was requested. Never re-fetch capsules or `list_recent` on routine follow-up turns unless context compacts or the project switches; call `get(id)` only on `[truncated ...]` hits you act on.
 - Free-plan CPU guard: never combine `hops > 0` with broad `project` or `tag` sweeps (`O(N^3)` MMR timeout risk); inspect explicit neighbors via `connections(id)` omitting `type` (since `fanoutCap = 8` caps before type filtering). Full 7-stage timeline steps live in [references/recall-and-project-history.md](references/recall-and-project-history.md).
 

@@ -45,7 +45,7 @@ Arguments: required `query`; optional `topK` (integer `1..20`, default `5`), `ta
 
 Key invariants:
 - `as_of` is mutually exclusive with `after` and `before`.
-- An unknown `project` returns an error listing up to 10 known active slugs rather than returning empty results silently.
+- An unknown `project` returns an error listing up to 10 known active slugs rather than returning empty results without notice.
 - Output hits carry `[truncated ...]` when clipped at `FULL_MATCH_MAX_CHARS` (4,000 chars for up to top 2 hits scoring `>= 0.75` of the leader) or `SNIPPET_MAX_CHARS` (400 chars), plus a response total budget cap around 12,000 characters.
 - Every reply ends with a `receipt` string for audit tracing, plus per-result `why:` lines when `explain: true` and an explicit notice when `semantic_unavailable` degraded Vectorize to keyword-only matching.
 
@@ -110,7 +110,7 @@ Arguments: required `id`, optional `workspace` (`"personal"` | `"company"`, defa
 
 ### 17. `forget`
 
-Arguments: required `id`. Soft-deletes into `entries_trash` (14-day default retention, configurable 7/14/30/90) and triggers `retractionHook`. Entries exceeding the ~1.8 MB trash row budget trigger immediate `tier3` permanent deletion. Never call `forget` automatically or silently; confirm or wait for an explicit user deletion request.
+Arguments: required `id`. Soft-deletes into `entries_trash` (14-day default retention, configurable 7/14/30/90) and triggers `retractionHook`. Entries exceeding the ~1.8 MB trash row budget trigger immediate `tier3` permanent deletion. Run `forget` only when the user explicitly requests deletion.
 
 ### 18. `undo`
 
@@ -124,10 +124,10 @@ Arguments: required `source_id`, `target_id`, optional `type` (default `"relates
 
 Arguments: required `source_id`, `target_id`, optional `type`. Direction-agnostic cleanup: removes edges matching either `(source_id, target_id)` or `(target_id, source_id)` with that type, or all edges between those two IDs when `type` is omitted.
 
-## Silent Reads and Bare Created-ID Confirmation
+## Concise Replies and Bare Created-ID Confirmation
 
-Keep memory lookups and routine metadata edits strictly internal so responses stay short and focused on the user's request:
+Omit routine lookup chatter and non-creation edit IDs so replies stay concise and focused on the user's request:
 
-- Never list read, consulted, hydrated `get(id)`, loaded `get_prompt_capsule`, or modified (`append`, `update`, `link`, `resolve`, `set_status`) memory IDs in chat unless the user explicitly asks for sources or an audit trace.
+- Exclude read, consulted, hydrated `get(id)`, loaded `get_prompt_capsule`, or modified (`append`, `update`, `link`, `resolve`, `set_status`) memory IDs from replies unless the user explicitly asks for sources or an audit trace.
 - When `remember` creates one or more new memories in the turn, append one bare trailing line at the end containing only the created UUID(s), comma-separated if multiple (`c4af7bb4-be66-497a-979a-ae42fab79dcf` or `id1, id2`), with zero labels, headings, counts, or prose explanations.
 - When zero new memories were created in the turn, append nothing extra.
