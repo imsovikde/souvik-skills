@@ -283,6 +283,99 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
         proc = subprocess.run(cli_args, capture_output=True, text=True, check=False)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
+    def test_classifier_window_and_expected_kind_lint(self) -> None:
+        preamble = "Great question! " + ("Background context sentence. " * 22) + "Rule: always verify builds."
+        warned = sbw.lint_write_payload({"content": preamble}, mode="remember", expected_kind="semantic")
+        self.assertTrue(warned["ok"])
+        self.assertEqual(warned["classifier_preview"]["window_chars"], 500)
+        self.assertGreaterEqual(len(warned["warnings"]), 2)
+
+        clean_ep = sbw.lint_write_payload(
+            {"content": "2026-12-09: Deployed worker release after migrations passed 100% of unit tests."},
+            mode="remember",
+            expected_kind="episodic",
+        )
+        self.assertEqual(clean_ep["classifier_preview"]["predicted_kind"], "episodic")
+        self.assertEqual(clean_ep["warnings"], [])
+
+        hedged = sbw.lint_write_payload(
+            {"content": "Maybe tentative 09/10/2026 deadline for cache swap."},
+            mode="remember",
+        )
+        self.assertEqual(hedged["classifier_preview"]["canonical_signal"], "hedged")
+        self.assertTrue(any("hedging" in w for w in hedged["warnings"]))
+        self.assertTrue(any("09/10/2026" in w for w in hedged["warnings"]))
+
+    def test_recall_source_lift_and_intent_profile(self) -> None:
+        un_lifted = sbw.lint_recall_payload({"query": "List inbox messages and upcoming appointments"})
+        self.assertTrue(un_lifted["ok"])
+        self.assertTrue(un_lifted["mirror_lift"]["source_lift"])
+        self.assertTrue(un_lifted["mirror_lift"]["collapse_lift"])
+
+        needs_lift = sbw.lint_recall_payload({"query": "Upcoming appointments and schedule notes in project"})
+        self.assertTrue(needs_lift["ok"])
+        self.assertFalse(needs_lift["mirror_lift"]["source_lift"])
+        self.assertTrue(any("source_lift" in w for w in needs_lift["warnings"]))
+
+        causal_gmail = sbw.lint_recall_payload({"query": "Why did we switch gmail and calendar sync rules?", "tag": "notion"})
+        self.assertEqual(causal_gmail["intent"], "causal")
+        self.assertTrue(causal_gmail["mirror_lift"]["tag_lift"])
+        self.assertIn("gmail", causal_gmail["mirror_lift"]["matched_source_terms"])
+
+    def test_memory_id_disclosure_verifier(self) -> None:
+        valid_reply = (
+            "Updated config.\n\n"
+            "Memory IDs Used\n"
+            "- 17af9fa0-a5b7-4872-9aa6-6a650619e13a: Prior session handoff confirming branch rules.\n"
+            "- ff57a106-7643-4972-8336-d30f4ea714c7: Core operating principles loaded at session start.\n"
+        )
+        ok_res = sbw.lint_disclosures(
+            valid_reply,
+            expected_ids=["17af9fa0-a5b7-4872-9aa6-6a650619e13a", "ff57a106-7643-4972-8336-d30f4ea714c7"],
+        )
+        self.assertTrue(ok_res["ok"])
+        self.assertEqual(len(ok_res["disclosed"]), 2)
+
+        missing_id = sbw.lint_disclosures(
+            valid_reply,
+            expected_ids=["17af9fa0-a5b7-4872-9aa6-6a650619e13a", "00000000-0000-0000-0000-000000000000"],
+        )
+        self.assertFalse(missing_id["ok"])
+
+        cli_check = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                str(SKILL_ROOT / "scripts" / "second_brain_workbench.py"),
+                "check-disclosures",
+                "--text",
+                valid_reply,
+                "--expected-ids",
+                "17af9fa0-a5b7-4872-9aa6-6a650619e13a,ff57a106-7643-4972-8336-d30f4ea714c7",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(cli_check.returncode, 0, cli_check.stdout + cli_check.stderr)
+
+    def test_managed_mirror_append_update_undo_guards(self) -> None:
+        brain = sbw.OfflineBrain(Path(tempfile.mkdtemp()) / ".sb")
+        try:
+            brain.init()
+            gm = brain.remember(content="Gmail invoice notice", source="email-gmail", project="mail-sync")["id"]
+            self.assertFalse(brain.append(gm, "Extra note")["ok"])
+            self.assertFalse(brain.update(gm, content="Rewritten")["ok"])
+            self.assertFalse(brain.undo(entry_id=gm)["ok"])
+            cal = brain.remember(content="# Sync standup\n2026-12-10", source="calendar-google")["id"]
+            nt = brain.remember(content="# Architecture page", source="notion")["id"]
+            self.assertIn("calendar-google", brain.append(cal, "Change")["error"])
+            self.assertIn("notion", brain.update(nt, content="Edit")["error"])
+        finally:
+            import shutil
+
+            shutil.rmtree(brain.root.parent, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()
