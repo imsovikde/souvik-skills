@@ -84,11 +84,11 @@ Critical rules:
 
 ### 12. `append`
 
-Arguments: required `id`, `addition`; optional `volatility`, `when`, `when_kind`. Rejects empty additions, mirrored external entries (Notion, Google/Outlook/iCloud Calendar, Mail), and resulting bodies exceeding `131,072` UTF-8 bytes. Preserves original text, stamps `[Update <Mon D, YYYY>]: <addition>`, keeps prior `volatility` when omitted, and clears `stale:as-of` without stripping `rolled-up`.
+Arguments: required `id`, `addition`; optional `volatility`, `when`, `when_kind`. Rejects empty additions, active mirrored external entries owned by any connected provider (`isManagedMirror`: `notion`, `calendar-google`, `calendar-outlook`, `calendar-icloud`, `email-gmail`, `email-icloud`), and resulting bodies exceeding `131,072` UTF-8 bytes. Preserves original text, stamps `[Update <Mon D, YYYY>]: <addition>`, keeps prior `volatility` when omitted, and clears `stale:as-of` without stripping `rolled-up`.
 
 ### 13. `update`
 
-Arguments: required `id`; optional `content`, `tags`, `volatility`, `valid_from`, `valid_until` (nullable ISO/date to clear an end bound).
+Arguments: required `id`; optional `content`, `tags`, `volatility`, `valid_from`, `valid_until` (nullable ISO/date to clear an end bound). Rejects active managed mirrors (`isManagedMirror`).
 
 Critical rules verified in `src/mcp/server.ts`:
 - Changing `tags` or `volatility` requires passing `content` alongside them; calling `update` without `content` is valid ONLY for updating `valid_from` or `valid_until`.
@@ -114,7 +114,7 @@ Arguments: required `id`. Soft-deletes into `entries_trash` (14-day default rete
 
 ### 18. `undo`
 
-Arguments: mutually exclusive `id?` (with optional `to_version?` seq) OR `group?` (verbatim string from `brief`). Without `to_version`, calling `undo(id)` on a quarantined entry releases the hold and re-embeds; on a trashed entry, restores it from `entries_trash`. With `to_version`, rolls back content/tags/when and recreates up to 25 merged incoming memories inline. Calling `undo(group=...)` processes paged batches (`UNDO_GROUP_PAGE`) and instructs re-invoking with the same `group` string until `remaining === 0`.
+Arguments: mutually exclusive `id?` (with optional `to_version?` seq) OR `group?` (verbatim string from `brief`). Refuses version rollbacks on active managed mirrors (`isManagedMirror`). Without `to_version`, calling `undo(id)` on a quarantined entry releases the hold and re-embeds; on a trashed entry, restores it from `entries_trash` (emitting a warning if still mirrored and archived upstream). With `to_version`, rolls back content/tags/when and recreates up to 25 merged incoming memories inline. Calling `undo(group=...)` processes paged batches (`UNDO_GROUP_PAGE`) and instructs re-invoking with the same `group` string until `remaining === 0`.
 
 ### 19. `link`
 
@@ -123,3 +123,11 @@ Arguments: required `source_id`, `target_id`, optional `type` (default `"relates
 ### 20. `unlink`
 
 Arguments: required `source_id`, `target_id`, optional `type`. Direction-agnostic cleanup: removes edges matching either `(source_id, target_id)` or `(target_id, source_id)` with that type, or all edges between those two IDs when `type` is omitted.
+
+## End-of-Output Memory ID Disclosure Contract
+
+Every final response that reads, relies on, creates, edits, links, restores, deprecates, or removes Second Brain records must close with a plain `Memory IDs Used` block listing every involved ID:
+
+- Single-entry turn: print the full UUID (or offline workbench ID) followed by one short plain sentence naming what rule, fact, or mutation that entry supplied.
+- Multi-entry turn: emit every single ID across recalled hits, hydrated `get(id)` items, loaded prompt capsule slot rows (`source_entry_id` when shown), connected Gmail/Calendar/Notion mirrors relied on, and newly captured or updated entries, one line per ID.
+- Zero-entry turn: print `None` with one short reason (such as local-only task or Access redirect blocking MCP calls).

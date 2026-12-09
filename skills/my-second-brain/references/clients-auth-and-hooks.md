@@ -40,3 +40,18 @@ Upstream hook adapters under `integrations/agent-hooks-core/core.js` establish s
 - Strip client injections (`<system-reminder>`, `<environment_context>`, `# AGENTS.md instructions`, `<user_query>` boilerplate) and mask bearer tokens, JWTs, PEM blocks, and `KEY=VALUE` assignments before sending captured turns.
 - Require real substance (`>= 1` human turn of 40+ chars and 200+ total chars) before auto-capturing session tails so noise never floods recall.
 - Spool transient failures (`429 daily_limit` resets at `00:00 UTC` or `5xx`) atomically inside `~/.cache/second-brain/capture-spool` (capped at 20 files / 5 MB, claimed by PID nonce during flush), while immediately dropping permanent client schema errors (`400`, `413`, `422`).
+
+## Coordinating Built-In Integrations and Live Workspace Connectors
+
+Second Brain Cloudflare includes six built-in integration providers (`src/integrations/index.ts`, configured under `Settings / Integrations` in the Web Dashboard) alongside external live workspace connectors:
+
+| Provider ID | Setup Credential Inside Second Brain | Sync Window, Limits, and Workspace Behavior |
+| --- | --- | --- |
+| `notion` | Internal Integration Secret (`ntn_...` with Read content shared per page/subtree) | Lists up to 500 shared pages, syncs batches of 5 pages, flattens text blocks 1 level deep (`8,000` chars cap; omits images/files/tables), tracks deletions on complete listings. |
+| `email-gmail` / `email-icloud` | JSON `{email, appPassword}` over IMAP (`imap.gmail.com` / `imap.mail.me.com`) | Read-only append-only INBOX ingest (`7d` initial lookback, `2d` overlap, batches of 5, skips messages `> 1 MB`, drops newsletters and `noreply` senders, trims trailers before `4,000` chars, dedupes last 500 `Message-ID`s). |
+| `calendar-google` / `calendar-outlook` / `calendar-icloud` | Secret iCal `.ics` or `webcal://` feed URL (not OAuth or CalDAV) | Mirrors `[-2d, +30d]`, strips Zoom/Meet/Teams join boilerplate before `4,000` chars, renders UTC timestamps, prunes past recurring instances immediately and one-offs after 180 days. |
+
+Operational rules for agents working across connected environments:
+1. Connecting, changing layer (`mirrorWorkspace`), syncing on demand, or moving existing mirrors (`POST /integrations/:provider/move`) requires admin or tenant owner identity; mirrors land in the owner's configured `personal` or `company` workspace (`mirrorWriteContext`) and rotate one provider per cron run at `:30`.
+2. Active provider entries are read-only in MCP (`isManagedMirror` blocks `append`, `update`, and `undo`). Edit the upstream Notion page or Calendar event directly, or disconnect the provider (keeping entries) to take manual ownership.
+3. Because Second Brain mirrors cap lengths, omit mail attachments/tables/images, and bound time windows (`7d` email lookback / `[-2d, +30d]` calendar), run both Second Brain queries (using source-lift keywords like `gmail`, `calendar`, `notion`, or matching tags) AND active live connectors (`@Gmail`, `@Google Calendar`, `@Google Drive`, live Notion MCP tools) before answering user requests that touch email, scheduling, or Notion workspaces, then write verified outcomes back to Second Brain and list every relied-upon memory ID at the end of your reply.

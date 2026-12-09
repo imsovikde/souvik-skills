@@ -93,15 +93,71 @@ RESOLVE_ACTIONS = (
     "received",
     "stop_standing",
 )
-MIRRORED_SOURCES = (
+MANAGED_MIRROR_PROVIDERS = (
     "notion",
-    "google-calendar",
-    "outlook-calendar",
-    "icloud-calendar",
-    "gcal",
-    "email",
-    "imap",
+    "calendar-google",
+    "calendar-outlook",
+    "calendar-icloud",
+    "email-gmail",
+    "email-icloud",
 )
+MIRRORED_SOURCES = MANAGED_MIRROR_PROVIDERS + (
+    "git-hook",
+    "obsidian",
+)
+CLASSIFY_WINDOW_CHARS = 500
+SOURCE_LIFT_WORDS = frozenset(
+    {
+        "email",
+        "e-mail",
+        "mail",
+        "inbox",
+        "gmail",
+        "outlook",
+        "icloud",
+        "calendar",
+        "meeting",
+        "invite",
+        "event",
+        "notion",
+        "obsidian",
+        "commit",
+        "git",
+        "transcript",
+        "session",
+        "conversation",
+        "chat",
+        "codex",
+        "cursor",
+    }
+)
+SOURCE_LIFT_PHRASES = ("claude code",)
+MIRROR_WRITTEN_TAGS = frozenset({"email", "calendar", "notion"})
+ENUMERATE_RE = re.compile(r"\b(?:all|every|each|list|show|how many|history of)\b", re.IGNORECASE)
+MIRROR_HINT_WORDS_RE = re.compile(
+    r"\b(?:inbox|appointments?|schedule|meetings?|messages?|threads?|pages?|workspace|attachments?|notes?|events?|reminders?)\b",
+    re.IGNORECASE,
+)
+CAUSAL_INTENT_RE = re.compile(r"\b(?:why|reason|decide|decided|chose|choice|changed|change|switched)\b", re.IGNORECASE)
+CHRONOLOGY_INTENT_RE = re.compile(r"\b(?:before|after|then|history|evolution|became)\b", re.IGNORECASE)
+CURRENT_INTENT_RE = re.compile(r"\b(?:current|now|still|latest)\b", re.IGNORECASE)
+CLASSIFIER_EPISODIC_RE = re.compile(
+    r"(?:\b20\d{2}-\d{2}-\d{2}\b|\b(?:session\s+handoff|deployed|merged|fixed|decided|released|failed|incident|rollback|pr\s+#?\d+)\b)",
+    re.IGNORECASE,
+)
+CLASSIFIER_SEMANTIC_RE = re.compile(
+    r"\b(?:rule|constraint|policy|invariant|limit|preference|standard|always|never|requires|forbids|ceiling|budget)\b",
+    re.IGNORECASE,
+)
+HEDGE_RE = re.compile(
+    r"\b(?:maybe|might|tentative|draft|thinking\s+about|not\s+sure|uncertain|placeholder)\b",
+    re.IGNORECASE,
+)
+PREAMBLE_RE = re.compile(
+    r"^\s*(?:<system-reminder>|<environment_context>|<instructions>|great question!?|certainly!?|of course!?|here is an? overview\b|i hope this helps)",
+    re.IGNORECASE,
+)
+AMBIGUOUS_SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
 RESERVED_TAG_PREFIXES = (
     "quarantine:",
     "edited-canonical:",
@@ -561,6 +617,18 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
         if f"`{tool_name}`" not in md_corpus and tool_name not in md_corpus:
             errors.append(f"Documentation missing coverage for MCP tool '{tool_name}'.")
 
+    required_concepts = (
+        ("Memory IDs Used", "Mandatory closing Memory IDs Used disclosure contract"),
+        ("content.slice(0, 500)", "500-character classifyEntry capture window"),
+        ("email-gmail", "Gmail integration provider contract"),
+        ("calendar-google", "Calendar integration provider contract"),
+        ("notion", "Notion integration provider contract"),
+        ("SOURCE_LIFT_WORDS", "Source-lift recall behavior for connected mirrors"),
+    )
+    for token, label in required_concepts:
+        if token not in md_corpus:
+            errors.append(f"Documentation missing required coverage: {label} ('{token}').")
+
     scripts_dir = skill_dir / "scripts"
     if scripts_dir.is_dir():
         for sf in sorted(scripts_dir.rglob("*")):
@@ -585,8 +653,151 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
 # ── Linting Functions ────────────────────────────────────────────────────────
 
 
+def predict_query_intent(query: str) -> str:
+    """Match upstream src/recall/query-profile.ts intent routing."""
+    clean = query.strip()
+    if CAUSAL_INTENT_RE.search(clean):
+        return "causal"
+    if CHRONOLOGY_INTENT_RE.search(clean):
+        return "chronology"
+    if CURRENT_INTENT_RE.search(clean):
+        return "current"
+    return "direct"
+
+
+def inspect_source_lift(query: str, tag: str | None = None) -> dict[str, Any]:
+    """Match upstream src/recall/source-trust.ts source lift and collapse lift triggers."""
+    q_tokens = set(re.findall(r"[a-z0-9-]+", query.lower()))
+    q_lower = query.lower()
+    matched = sorted(t for t in SOURCE_LIFT_WORDS if t in q_tokens)
+    for phrase in SOURCE_LIFT_PHRASES:
+        if phrase in q_lower:
+            matched.append(phrase)
+    tag_lower = (tag or "").strip().lower()
+    tag_matched = bool(
+        tag_lower
+        and (
+            tag_lower in MIRROR_WRITTEN_TAGS
+            or tag_lower in SOURCE_LIFT_WORDS
+            or tag_lower in MIRRORED_SOURCES
+        )
+    )
+    source_lift = bool(matched) or tag_matched
+    collapse_lift = source_lift or bool(ENUMERATE_RE.search(query))
+    return {
+        "source_lift": source_lift,
+        "collapse_lift": collapse_lift,
+        "matched_source_terms": matched,
+        "tag_lift": tag_matched,
+    }
+
+
+def analyze_classifier_window(text: str, expected_kind: str | None = None) -> dict[str, Any]:
+    """Analyze how upstream classifyEntry (content.slice(0, 500)) scores capture text."""
+    window = text[:CLASSIFY_WINDOW_CHARS]
+    warnings: list[str] = []
+    if PREAMBLE_RE.match(window):
+        warnings.append(
+            "Opening text begins with wrapper tags or chatbot preamble inside the 500-char classifier window; front-load the concrete subject and decision instead."
+        )
+
+    ep_hits = len(CLASSIFIER_EPISODIC_RE.findall(window))
+    sem_hits = len(CLASSIFIER_SEMANTIC_RE.findall(window))
+    if ep_hits > sem_hits:
+        predicted_kind = "episodic"
+    elif sem_hits > ep_hits:
+        predicted_kind = "semantic"
+    elif ep_hits > 0:
+        predicted_kind = "mixed"
+    else:
+        predicted_kind = "ambiguous"
+
+    if len(text) > CLASSIFY_WINDOW_CHARS and ep_hits == 0 and sem_hits == 0:
+        warnings.append(
+            "Opening 500 chars lack clear episodic date/event markers or semantic rule signals while text exceeds 500 chars; classifyEntry reads only content[:500]."
+        )
+
+    if expected_kind is not None:
+        if expected_kind not in KIND_VALUES:
+            warnings.append(f"expected_kind '{expected_kind}' should be 'episodic' or 'semantic'.")
+        elif predicted_kind != expected_kind:
+            warnings.append(
+                f"Opening 500 chars signal '{predicted_kind}' rather than expected_kind='{expected_kind}'; refine the first two sentences before saving."
+            )
+
+    hedged = bool(HEDGE_RE.search(window))
+    if hedged:
+        warnings.append(
+            "Opening 500 chars contain hedging terms ('maybe', 'tentative', 'draft', 'not sure'); classifyEntry avoids canonical=true on hedged statements."
+        )
+
+    ambiguous_dates = [
+        m.group(0)
+        for m in AMBIGUOUS_SLASH_DATE_RE.finditer(window)
+        if int(m.group(1)) <= 12 and int(m.group(2)) <= 12 and int(m.group(1)) != int(m.group(2))
+    ]
+    if ambiguous_dates:
+        warnings.append(
+            f"Ambiguous slash date(s) {ambiguous_dates} in content[:500] are skipped by extractUnambiguousDate; use YYYY-MM-DD."
+        )
+
+    return {
+        "window_chars": len(window),
+        "predicted_kind": predicted_kind,
+        "canonical_signal": "hedged" if hedged else "clear",
+        "episodic_signals": ep_hits,
+        "semantic_signals": sem_hits,
+        "warnings": warnings,
+    }
+
+
+def lint_disclosures(text: str, expected_ids: list[str] | None = None) -> dict[str, Any]:
+    """Verify closing Memory IDs Used block discloses every referenced memory ID with an explanation."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    block_match = re.search(
+        r"(?:^|\n)(?:#+\s*|(?:\*\*))?Memory IDs?(?: Used| Disclosed)(?:\*\*)?:?[ \t]*\n([\s\S]+)$",
+        text,
+        re.IGNORECASE,
+    )
+    if not block_match:
+        errors.append("Missing closing 'Memory IDs Used' section at the end of output.")
+        return {"ok": False, "disclosed": [], "none_declared": False, "errors": errors, "warnings": warnings}
+
+    section = block_match.group(1).strip()
+    disclosed: list[dict[str, str]] = []
+    seen_ids: list[str] = []
+    none_declared = False
+    line_re = re.compile(r"^\s*(?:[-*]|\d+\.)?\s*`?([0-9a-f]{8}-[0-9a-f-]{27}|[A-Za-z0-9][A-Za-z0-9_-]{7,})`?\s*:\s*(.+?)\s*$")
+    for raw_line in section.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if re.match(r"^(?:[-*]\s*)?None\b", line, re.IGNORECASE):
+            none_declared = True
+            continue
+        m = line_re.match(line)
+        if m:
+            mid, desc = m.group(1), m.group(2)
+            disclosed.append({"id": mid, "explanation": desc})
+            seen_ids.append(mid)
+            if len(desc.strip()) < 6:
+                errors.append(f"Memory ID '{mid}' needs a meaningful short explanation.")
+
+    if expected_ids:
+        if none_declared:
+            errors.append("Disclosed 'None' while expected memory IDs were provided.")
+        missing = [eid for eid in expected_ids if eid not in seen_ids]
+        if missing:
+            errors.append(f"Missing expected memory ID(s) in closing disclosure: {missing}")
+    elif not disclosed and not none_declared:
+        errors.append("Closing Memory IDs Used section must list every memory ID or state 'None' with a reason.")
+
+    return {"ok": len(errors) == 0, "disclosed": disclosed, "none_declared": none_declared, "errors": errors, "warnings": warnings}
+
+
 def lint_recall_payload(payload: dict[str, Any]) -> dict[str, Any]:
-    """Validate recall query framing, filters, bounds, and Free-plan CPU safety."""
+    """Validate recall query framing, filters, bounds, source lift, and Free-plan CPU safety."""
     errors: list[str] = []
     warnings: list[str] = []
     query = str(payload.get("query", "")).strip()
@@ -628,13 +839,26 @@ def lint_recall_payload(payload: dict[str, Any]) -> dict[str, Any]:
             "Free-plan CPU caution: hops > 0 combined with project or tag invokes memberFirst unbounded vector scan and O(N^3) MMR. Prefer hops=0 on broad sweeps or use connections(id) on top hits."
         )
 
-    return {"ok": len(errors) == 0, "errors": errors, "warnings": warnings}
+    lift_info = inspect_source_lift(query, str(tag) if tag is not None else None)
+    if MIRROR_HINT_WORDS_RE.search(query) and not lift_info["source_lift"]:
+        warnings.append(
+            "Query touches mail, calendar, or workspace concepts without triggering source_lift; include explicit source keywords ('gmail', 'email', 'calendar', 'meeting', 'notion') or matching tag so mirrored hits are not suppressed."
+        )
+
+    return {
+        "ok": len(errors) == 0,
+        "intent": predict_query_intent(query),
+        "mirror_lift": lift_info,
+        "errors": errors,
+        "warnings": warnings,
+    }
 
 
-def lint_write_payload(payload: dict[str, Any], mode: str = "remember") -> dict[str, Any]:
-    """Validate remember, append, or update payload against Worker contracts."""
+def lint_write_payload(payload: dict[str, Any], mode: str = "remember", expected_kind: str | None = None) -> dict[str, Any]:
+    """Validate remember, append, or update payload against Worker and classifyEntry contracts."""
     errors: list[str] = []
     warnings: list[str] = []
+    classifier_preview: dict[str, Any] | None = None
 
     content = payload.get("content")
     addition = payload.get("addition")
@@ -665,6 +889,9 @@ def lint_write_payload(payload: dict[str, Any], mode: str = "remember") -> dict[
             warnings.append("Payload exceeds 32 KB quarantine scan ceiling and will be held as quarantine:too_long.")
         if BANNED_AI_RE.search(text_body) or "\u2014" in text_body or "\u2013" in text_body or " -- " in text_body:
             warnings.append("Content contains AI filler words or em/en/double-hyphen dashes; apply humanizer before saving.")
+        if mode in ("remember", "update"):
+            classifier_preview = analyze_classifier_window(text_body, expected_kind=expected_kind)
+            warnings.extend(classifier_preview["warnings"])
 
     tags = payload.get("tags")
     if tags is not None:
@@ -719,7 +946,12 @@ def lint_write_payload(payload: dict[str, Any], mode: str = "remember") -> dict[
     if special_modes > 1:
         errors.append("standing, decision, and commitments (owed_by/owed_to) are mutually exclusive.")
 
-    return {"ok": len(errors) == 0, "errors": errors, "warnings": warnings}
+    return {
+        "ok": len(errors) == 0,
+        "classifier_preview": classifier_preview,
+        "errors": errors,
+        "warnings": warnings,
+    }
 
 
 def lint_link_payload(payload: dict[str, Any]) -> dict[str, Any]:
@@ -1086,8 +1318,8 @@ class OfflineBrain:
         entry = data["entries"].get(entry_id)
         if not entry:
             return {"ok": False, "error": f"Entry '{entry_id}' not found."}
-        if entry.get("source", "").lower() in MIRRORED_SOURCES:
-            return {"ok": False, "error": f"Entry '{entry_id}' is mirrored from '{entry['source']}' and cannot be modified locally."}
+        if entry.get("source", "").lower() in MANAGED_MIRROR_PROVIDERS:
+            return {"ok": False, "error": f"This memory is synced from {entry['source']}. Edit it in {entry['source']} (the change syncs automatically), or disconnect the {entry['source']} integration to make it editable."}
         now_ms = utc_now_ms()
         new_content = f"{entry['content']}\n\n[Update {fmt_date(now_ms)}]: {addition.strip()}"
         if len(new_content.encode("utf-8")) > MAX_CONTENT_BYTES:
@@ -1134,8 +1366,8 @@ class OfflineBrain:
         entry = data["entries"].get(entry_id)
         if not entry:
             return {"ok": False, "error": f"Entry '{entry_id}' not found."}
-        if entry.get("source", "").lower() in MIRRORED_SOURCES:
-            return {"ok": False, "error": f"Entry '{entry_id}' is mirrored and read-only."}
+        if entry.get("source", "").lower() in MANAGED_MIRROR_PROVIDERS:
+            return {"ok": False, "error": f"This memory is synced from {entry['source']}. Edit it in {entry['source']} (the change syncs automatically), or disconnect the {entry['source']} integration to make it editable."}
 
         now_ms = utc_now_ms()
         if content is not None:
@@ -1256,7 +1488,11 @@ class OfflineBrain:
             data["entries"][entry_id] = tr["entry"]
             self._record_event(data, entry_id, "restored", {"nonce": tr["nonce"]}, now_ms)
             self._save(data)
-            return {"ok": True, "status": "restored", "id": entry_id}
+            out_res: dict[str, Any] = {"ok": True, "status": "restored", "id": entry_id}
+            src = tr["entry"].get("source", "")
+            if str(src).lower() in MANAGED_MIRROR_PROVIDERS:
+                out_res["warning"] = f"Restored entry {entry_id}. {src} still controls sync state, so restore upstream if archived there."
+            return out_res
 
         entry = data["entries"].get(entry_id)
         if not entry:
@@ -1266,6 +1502,9 @@ class OfflineBrain:
             self._record_event(data, entry_id, "released", {}, now_ms)
             self._save(data)
             return {"ok": True, "status": "released", "id": entry_id}
+        if str(entry.get("source", "")).lower() in MANAGED_MIRROR_PROVIDERS:
+            src = entry["source"]
+            return {"ok": False, "error": f"This memory is synced from {src}. Change it in {src}; the change syncs back."}
 
         chain = data["versions"].get(entry_id, [])
         if to_version is not None:
@@ -1892,6 +2131,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s_lw = sub.add_parser("lint-write")
     s_lw.add_argument("--mode", choices=("remember", "append", "update"), default="remember")
+    s_lw.add_argument("--expected-kind", choices=KIND_VALUES)
     s_lw.add_argument("--json-file", type=Path, required=True)
 
     s_ll = sub.add_parser("lint-link")
@@ -1899,6 +2139,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     s_lc = sub.add_parser("lint-capsule")
     s_lc.add_argument("--json-file", type=Path, required=True)
+
+    s_cd = sub.add_parser("check-disclosures")
+    s_cd.add_argument("--text-file", type=Path)
+    s_cd.add_argument("--text")
+    s_cd.add_argument("--expected-ids", default="")
 
     s_vp = sub.add_parser("verify-prose")
     s_vp.add_argument("target", type=Path)
@@ -1928,7 +2173,7 @@ def main() -> int:
         return 0 if res["ok"] else 1
     if args.cmd == "lint-write":
         data = json.loads(args.json_file.read_text(encoding="utf-8"))
-        res = lint_write_payload(data, mode=args.mode)
+        res = lint_write_payload(data, mode=args.mode, expected_kind=args.expected_kind)
         print(json.dumps(res, indent=2))
         return 0 if res["ok"] else 1
     if args.cmd == "lint-link":
@@ -1939,6 +2184,18 @@ def main() -> int:
     if args.cmd == "lint-capsule":
         data = json.loads(args.json_file.read_text(encoding="utf-8"))
         res = lint_capsule_payload(data)
+        print(json.dumps(res, indent=2))
+        return 0 if res["ok"] else 1
+    if args.cmd == "check-disclosures":
+        if args.text_file is not None:
+            raw_text = args.text_file.read_text(encoding="utf-8")
+        elif args.text is not None:
+            raw_text = args.text
+        else:
+            print(json.dumps({"ok": False, "errors": ["Provide --text-file or --text."]}, indent=2))
+            return 1
+        expected = [x.strip() for x in args.expected_ids.split(",") if x.strip()] if args.expected_ids else None
+        res = lint_disclosures(raw_text, expected_ids=expected)
         print(json.dumps(res, indent=2))
         return 0 if res["ok"] else 1
 

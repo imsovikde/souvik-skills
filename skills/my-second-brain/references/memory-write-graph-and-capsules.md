@@ -22,6 +22,20 @@ Write memory prose in plain human sentences:
 - Omit raw XML wrappers (`<system-reminder>`, `<environment_context>`, `<instructions>`), internal system prompts, secrets, and raw tool stdout.
 - Keep `source` truthful (`claude`, `codex`, `gemini-cli`, `antigravity`, `cursor`, `copilot`, or `manual`) so source-trust weighting behaves accurately.
 
+## Write-Time Classifier Mechanics (`classifyEntry` and 500-Character Window)
+
+Verified directly in `src/capture/classify.ts`, `src/capture/entry.ts`, and `src/constants.ts`:
+
+1. Background classification (`classifyEntry`) runs via `ctx.waitUntil` using `LLM_MODEL` (`@cf/meta/llama-4-scout-17b-16e-instruct`, `CLASSIFY_MAX_TOKENS = 80`) and reads **strictly `content.slice(0, 500)`** (`Memory: <first 500 chars>`). Anything placed after character 500 is invisible to automatic importance scoring, kind tagging, and canonical promotion.
+2. Output JSON sets three persistent signals:
+   - `importance` (`1..5`, defaulting to `3` on partial parse or `0` on failure): entries with `importance_score >= 4` become protected targets during duplicate/merge collision checks (`capture/entry.ts`). Put critical decisions, architectural constraints, and primary goals right at the start of `content` so they earn scores `4` or `5`.
+   - `kind` (`"episodic"` vs `"semantic"`): writes `kind:episodic` or `kind:semantic` onto `tags` via `withKind` and passes `kind` straight into `inferEdgesOnWrite` (`classifyThenInfer`). If classification degrades to `kind: null`, typed `decided` and `follows` graph edges cannot be drawn automatically.
+   - `canonical` (`true` or `false`): applies `status:canonical` ONLY when `getStatus(tags) === null` AND the entry carries no `capsule:` tag (capsule definitions remain `status:draft` until explicitly verified canonical by the caller).
+3. Author opening 500 characters intentionally for accurate classification:
+   - For milestones, releases, bug fixes, meetings, and session handoffs (`episodic`), open with an explicit date, action verb, system/project slug, and observed result (example: `SESSION HANDOFF (2026-12-09): Merged PR 14 in example-app after verifying tests exited 0.`).
+   - For durable rules, portal limits, identity facts, and standing architecture constraints (`semantic`), open with declarative present-tense rules rather than chat narration (example: `Rule for example-api: reject HTTP requests without X-Request-Id and cap batch writes at 50 rows.`).
+   - Avoid tentative hedging (`maybe`, `might`, `draft`, `not sure`, `thinking about`) inside confirmed captures, since `classifyEntry` keeps tentative notes `canonical: false`. Also ensure any auto-extracted future date (`2026-12-31`, `Sep 30`) is whitespace-delimited and avoid ambiguous `m/d/yyyy` slash dates when both numbers `<= 12` (`extractUnambiguousDate`).
+
 ## Duplicate Blocking and Contradiction Protection
 
 `checkDuplicateAndContradiction` embeds a bounded sample (up to 1,500 chars; head + middle + tail sampling when longer) and queries up to 5 nearest neighbors in the target workspace only:

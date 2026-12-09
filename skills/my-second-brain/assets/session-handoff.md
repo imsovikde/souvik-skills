@@ -43,6 +43,12 @@ State open questions, unmeasured production timing, or unresolved edge cases cle
 Next step: `<exact next file, command, or review item>`.
 Blockers: `<none, or exact failing command and error text>`.
 
+## Memory IDs Disclosed
+
+List every memory ID consulted, relied upon, created, updated, or linked during the session (emit all IDs when multiple apply):
+
+- `<uuid-or-local-id>`: short one-line explanation of what this entry provided or changed.
+
 ## Graph Linking Checklist after Capture
 
 1. Link this handoff entry (`source_id`) to the project anchor entry (`target_id`) with type `part_of_project`.
