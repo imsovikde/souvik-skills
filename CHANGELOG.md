@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.26.0](https://github.com/imsovikde/souvik-skills/compare/v0.25.0...v0.26.0) (2026-12-09)
+
+
+### Features
+
+* upgrade my-second-brain v0.2.0 with classifier, connections, and ID disclosure ([#115](https://github.com/imsovikde/souvik-skills/issues/115)) ([1464ab9](https://github.com/imsovikde/souvik-skills/commit/1464ab9225d4636b45a72f51a86f39579b045863))
+
 ## [0.25.0](https://github.com/imsovikde/souvik-skills/compare/v0.24.1...v0.25.0) (2026-12-09)
 
 
