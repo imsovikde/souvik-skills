@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.25.0](https://github.com/imsovikde/souvik-skills/compare/v0.24.1...v0.25.0) (2026-12-09)
+
+
+### Features
+
+* add my-second-brain skill for universal Second Brain mastery ([#113](https://github.com/imsovikde/souvik-skills/issues/113)) ([dd0136f](https://github.com/imsovikde/souvik-skills/commit/dd0136ff5c02ba978d2bbdd3fe50bc30b752c8bb))
+
 ## [0.24.1](https://github.com/imsovikde/souvik-skills/compare/v0.24.0...v0.24.1) (2026-12-08)
 
 
