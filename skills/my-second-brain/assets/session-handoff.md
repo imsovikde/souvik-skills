@@ -8,7 +8,7 @@ Tags: handoff, session, <project-slug>
 
 ## Task Summary
 
-State in two or three direct sentences what problem was solved or advanced, why it mattered, and what changed in behavior.
+Open the first 500 characters with a tier-4 or tier-5 cue (`Decision:`, `Durable rule:`, `Goal:`, or explicit `SESSION HANDOFF (YYYY-MM-DD):`) plus the project slug, observed fix, and verification exit code. Keep the total handoff within 1,600 characters (`CHUNK_MAX_CHARS`) when practical, and set `volatility: "state"` or `"durable"` to match permanence.
 
 ## Files Changed
 

@@ -134,10 +134,10 @@
       "updatedAt": "2026-12-08"
     },
     "my-second-brain": {
-      "version": "0.3.1",
-      "contentSha256": "245e7e157dc804e18995aaae5af372ba0dc8c89762198253415a74089e60c0fb",
+      "version": "0.3.5",
+      "contentSha256": "7dee8832534b55564b067b97e344ce6644cb5a817bebbe9516eecf1909e486db",
       "fileCount": 15,
-      "updatedAt": "2026-12-09"
+      "updatedAt": "2026-12-10"
     },
     "pdf-vector-engine": {
       "version": "0.20.1",

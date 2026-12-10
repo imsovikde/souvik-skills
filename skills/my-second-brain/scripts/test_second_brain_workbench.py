@@ -401,6 +401,143 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
 
             shutil.rmtree(brain.root.parent, ignore_errors=True)
 
+    def test_importance_tier_classification_and_chunk_budget(self) -> None:
+        self.assertEqual(sbw.CHUNK_MAX_CHARS, 1600)
+        noise = sbw.classify_importance_tier("ok thanks got it")
+        self.assertEqual(noise["tier"], 0)
+        self.assertEqual(noise["action"], "skip")
+
+        minor = sbw.classify_importance_tier("Note: local scratch port is 8081 during quick smoke check.", volatility="volatile")
+        self.assertIn(minor["tier"], (1, 2))
+        self.assertEqual(minor["estimated_chunks"], 1)
+
+        working = sbw.classify_importance_tier(
+            "2026-12-10: Implemented CSV header validation step for billing export in staging.",
+            volatility="state",
+        )
+        self.assertGreaterEqual(working["tier"], 3)
+
+        critical = sbw.classify_importance_tier(
+            "Decision: always require signed SSH commits on main with zero agent trailers. Invariant holds across all release branches.",
+            volatility="durable",
+            decision="Use signed commits",
+        )
+        self.assertGreaterEqual(critical["tier"], 4)
+        self.assertEqual(critical["estimated_chunks"], 1)
+
+        bulky_text = "Log detail line item. " * 250
+        bulky = sbw.classify_importance_tier(bulky_text)
+        self.assertGreaterEqual(bulky["estimated_chunks"], 3)
+        self.assertTrue(any("1,600" in w or "chunk" in w.lower() for w in bulky["warnings"]))
+
+    def test_write_lint_enforces_importance_lifespan_and_chunk_budget(self) -> None:
+        trivial_lint = sbw.lint_write_payload({"content": "Sounds good, acknowledged."}, mode="remember")
+        self.assertTrue(trivial_lint["ok"])
+        self.assertEqual(trivial_lint["classifier_preview"]["predicted_importance"], 0)
+        self.assertTrue(any("skip" in w.lower() for w in trivial_lint["warnings"]))
+
+        critical_mismatch = sbw.lint_write_payload(
+            {"content": "Updated helper formatting in local branch."},
+            mode="remember",
+            expected_importance=5,
+        )
+        self.assertTrue(critical_mismatch["ok"])
+        warn_blob = " ".join(critical_mismatch["warnings"]).lower()
+        self.assertIn("volatility", warn_blob)
+        self.assertIn("link", warn_blob)
+        self.assertIn("importance", warn_blob)
+
+        multi_chunk = sbw.lint_write_payload(
+            {
+                "content": "Decision: keep D1 migrations strictly reversible. " + ("Extra archive log text. " * 150),
+                "volatility": "durable",
+                "decision": "Keep D1 migrations reversible",
+            },
+            mode="remember",
+            expected_importance=5,
+        )
+        self.assertTrue(multi_chunk["ok"])
+        self.assertGreater(multi_chunk["classifier_preview"]["estimated_chunks"], 1)
+        self.assertTrue(any("chunk" in w.lower() for w in multi_chunk["warnings"]))
+
+    def test_offline_brain_importance_and_indexed_simulation(self) -> None:
+        brain = sbw.OfflineBrain(Path(tempfile.mkdtemp()) / ".sb")
+        try:
+            brain.init()
+            healthy = brain.remember(
+                content="Durable rule: keep database migrations backwards compatible across releases.",
+                project="core-db",
+                volatility="durable",
+                kind="semantic",
+            )
+            self.assertTrue(healthy["ok"])
+            self.assertGreaterEqual(healthy["importance_score"], 4)
+            self.assertTrue(healthy["indexed"])
+
+            exhausted = brain.remember(
+                content="Decision: pause bulk campaign dumps when semantic_unavailable is active.",
+                project="core-db",
+                volatility="durable",
+                quota_exhausted=True,
+            )
+            self.assertTrue(exhausted["ok"])
+            self.assertEqual(exhausted["importance_score"], 0)
+            self.assertFalse(exhausted["indexed"])
+
+            # update restores vector indexing without recomputing importance_score=0 (mirrors upstream).
+            upd = brain.update(exhausted["id"], content="Decision: pause bulk campaign dumps while quota recovers.")
+            self.assertTrue(upd["ok"])
+            self.assertTrue(upd["indexed"])
+            fetched = brain.get(exhausted["id"])
+            self.assertEqual(fetched["entry"]["importance_score"], 0)
+            self.assertTrue(fetched["entry"]["indexed"])
+
+            # quarantine hold (> 32 KB too_long) + undo release indexes vectors while leaving importance_score at 0.
+            held = brain.remember(
+                content="Decision: archive large raw build log. " + ("detail token entry " * 1900),
+                project="core-db",
+                volatility="durable",
+            )
+            self.assertTrue(held["held"])
+            self.assertEqual(held["importance_score"], 0)
+            self.assertFalse(held["indexed"])
+            rel = brain.undo(entry_id=held["id"])
+            self.assertTrue(rel["ok"])
+            rel_entry = brain.get(held["id"])["entry"]
+            self.assertTrue(rel_entry["indexed"])
+            self.assertEqual(rel_entry["importance_score"], 0)
+
+            cli_res = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    str(SKILL_ROOT / "scripts" / "second_brain_workbench.py"),
+                    "lint-write",
+                    "--mode",
+                    "remember",
+                    "--expected-importance",
+                    "5",
+                    "--json-file",
+                    str(self._write_temp_json(brain.root, {"content": "Minor ping note."})),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(cli_res.returncode, 0, cli_res.stdout + cli_res.stderr)
+            parsed = json.loads(cli_res.stdout)
+            self.assertIn("predicted_importance", parsed["classifier_preview"])
+        finally:
+            import shutil
+
+            shutil.rmtree(brain.root.parent, ignore_errors=True)
+
+    @staticmethod
+    def _write_temp_json(folder: Path, obj: dict[str, object]) -> Path:
+        p = folder / "payload.json"
+        p.write_text(json.dumps(obj), encoding="utf-8")
+        return p
+
 
 if __name__ == "__main__":
     unittest.main()

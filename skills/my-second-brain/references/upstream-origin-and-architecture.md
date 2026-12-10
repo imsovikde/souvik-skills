@@ -26,7 +26,8 @@ When live MCP tools are unavailable (for instance in an offline sandbox or behin
 | Capability | Live Cloudflare Worker MCP | Offline Python Workbench (`second_brain_workbench.py`) |
 | --- | --- | --- |
 | Keyword and Phrase Search | D1 FTS5 trigram (`bm25`) and `LIKE` fallback | Exact substring and IDF-weighted token scoring (BM25-style) + recency |
-| Semantic Vector Search | Workers AI `bge-small-en-v1.5` + Vectorize + `bge-reranker-base` | Lexical token + tag + project + alias + kind ranking (no remote model calls) |
+| Semantic Vector Search | Workers AI `bge-small-en-v1.5` + Vectorize (`CHUNK_MAX_CHARS = 1,600`) | Lexical token + tag + project + alias + kind ranking (no remote model calls) |
+| Importance and Index Sim | Llama `classifyEntry` (`0..5`, `10,000` neurons/day) + `vector_ids` | Deterministic `classify_importance_tier` (`0..5`), `vector_ids`, and `--quota-exhausted` mode |
 | Snippet Truncation & `get(id)` | 4,000 / 400 char bounds with 12,000 response budget | Identical 4,000 / 400 char bounds with `[truncated ...]` markers and full `get` |
 | Project Slug Validation | Auto-create on `remember`; known-slug suggestions on read error | Exact regex grammar `^[a-z0-9][a-z0-9_-]{0,63}$`, alias matching, auto-create on `remember` |
 | History and Temporal `as_of` | `entry_versions` diffs + `asOfPredicateSql` + retracted beliefs | Version sequence snapshots, `valid_from`/`valid_until` filtering, retracted belief notes |

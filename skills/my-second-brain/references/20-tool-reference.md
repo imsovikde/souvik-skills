@@ -77,10 +77,11 @@ Write tools mutate D1 state, audit logs, or Vectorize embeddings and require an 
 Arguments: required `content` (non-empty string, hard cap `131,072` UTF-8 bytes, no NUL bytes); optional `tags` (max 64 strings, max 128 chars each, no NUL), `project` (slug `^[a-z0-9][a-z0-9_-]{0,63}$`, auto-created when unknown), `source` (defaults `"claude"` on MCP), `volatility` (`durable`, `state`, `volatile`), `workspace`, `team`, `when` (ISO/date string or ms, default `when_kind: "wake"`), `when_kind` (`due`, `event`, `wake`; requires `when`), `standing` (trigger rule, max 500 chars), `decision` (label), `confidence` (`0.05..0.95`, rounded to 0.05; invalid `0` or `>1` errors), `confidence_source` (`gut`, `evidence`, `advice`), `review_by`, `owed_by` (<=64 chars), `owed_to` (<=64 chars), `valid_from`, `valid_until`.
 
 Critical rules:
+- Initial insert writes `importance_score = 0` and `vector_ids = '[]'` before async `classifyThenInfer` (using `content.slice(0, 500)`) and `scheduleIndex` (`CHUNK_MAX_CHARS = 1,600`); skip tier-0 noise and distill large dumps to protect the `10,000` neurons/day free cap.
 - `standing`, `decision`, and commitments (`owed_by` XOR `owed_to`) are mutually exclusive capture modes.
 - Reserved system prefixes (`quarantine:`, `edited-canonical:`, `standing:`, `ledger:`, `confidence:`, `confidence-source:`, `outcome:`, `review-rearms:`, `counterparty:`, plus `owed-to-me`) are stripped on caller writes and reported back.
 - Near-identical captures (`>= 0.95` cosine similarity, unless defining a `capsule:*` row) are blocked with the matching ID; `0.85..0.95` similarity triggers merge/flag logic.
-- Writes crossing `> 32 KB` scan cap or matching prompt-injection, burst (`> 40` MCP writes in 10 min), or personal capsule guards enter quarantine (`status:draft`, vectors omitted) and return the hold reason.
+- Writes crossing `> 32 KB` scan cap or matching prompt-injection, burst (`> 40` MCP writes in 10 min), or personal capsule guards enter quarantine (`status:draft`, vectors and classification omitted) and return the hold reason.
 
 ### 12. `append`
 
@@ -94,7 +95,7 @@ Critical rules verified in `src/mcp/server.ts`:
 - Changing `tags` or `volatility` requires passing `content` alongside them; calling `update` without `content` is valid ONLY for updating `valid_from` or `valid_until`.
 - Supplying `valid_from` alongside `content` is rejected to prevent rewriting historical content and start validity in one ambiguous step.
 - Passing any `capsule:` or `capsule-slot:` tag inside `tags` strips and replaces BOTH capsule namespaces across that entry (`applyTagReplacement`). Omitting `tags` keeps existing tags intact.
-- Editing a `status:canonical` entry stamps `edited-canonical:YYYY-MM-DD`; editing a `system` row stamps `user-edited`. Re-embedding failures fail closed unless Vectorize itself is offline.
+- Editing a `status:canonical` entry stamps `edited-canonical:YYYY-MM-DD`; editing a `system` row stamps `user-edited`. Re-embedding updates `vector_ids` (`reembedOrDegrade`, failing closed unless Vectorize itself is offline), while leaving `importance_score` unchanged.
 
 ### 14. `set_status`
 
@@ -114,7 +115,7 @@ Arguments: required `id`. Soft-deletes into `entries_trash` (14-day default rete
 
 ### 18. `undo`
 
-Arguments: mutually exclusive `id?` (with optional `to_version?` seq) OR `group?` (verbatim string from `brief`). Refuses version rollbacks on active managed mirrors (`isManagedMirror`). Without `to_version`, calling `undo(id)` on a quarantined entry releases the hold and re-embeds; on a trashed entry, restores it from `entries_trash` (emitting a warning if still mirrored and archived upstream). With `to_version`, rolls back content/tags/when and recreates up to 25 merged incoming memories inline. Calling `undo(group=...)` processes paged batches (`UNDO_GROUP_PAGE`) and instructs re-invoking with the same `group` string until `remaining === 0`.
+Arguments: mutually exclusive `id?` (with optional `to_version?` seq) OR `group?` (verbatim string from `brief`). Refuses version rollbacks on active managed mirrors (`isManagedMirror`). Without `to_version`, calling `undo(id)` on a quarantined entry releases the hold and runs `reembedForRelease` (`vector_ids` updated without calling `classifyEntry`); on a trashed entry, restores it from `entries_trash` (emitting a warning if still mirrored and archived upstream). With `to_version`, rolls back content/tags/when and recreates up to 25 merged incoming memories inline. Calling `undo(group=...)` processes paged batches (`UNDO_GROUP_PAGE`) and instructs re-invoking with the same `group` string until `remaining === 0`.
 
 ### 19. `link`
 

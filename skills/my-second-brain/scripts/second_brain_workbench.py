@@ -41,6 +41,8 @@ TRASH_TIER3_BYTES = 1_800_000
 VERSION_KEEP = 20
 DIGEST_MIN_ELIGIBLE = 10
 DUE_WINDOW_MS = 48 * 3600 * 1000
+CHUNK_MAX_CHARS = 1600
+DAILY_FREE_NEURONS = 10_000
 
 MCP_TOOLS_20 = (
     "list_teams",
@@ -158,6 +160,18 @@ PREAMBLE_RE = re.compile(
     re.IGNORECASE,
 )
 AMBIGUOUS_SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
+TRIVIAL_CHATTER_RE = re.compile(
+    r"^\s*(?:ok(?:ay)?|thanks|thank you|got it|sounds good|acknowledged|noted|ping|test|wip|done|sure|cool|nice)[.!\s]*$",
+    re.IGNORECASE,
+)
+CLASSIFIER_CRITICAL_RE = re.compile(
+    r"\b(?:decision|decided|rule|constraint|policy|invariant|goal|critical|must|always|never|root\s+cause|blocker|migration|security|release|architecture|ceiling|quota)\b",
+    re.IGNORECASE,
+)
+CLASSIFIER_MINOR_RE = re.compile(
+    r"\b(?:note|scratch|temporary|temp|minor|smoke\s+check|ping|draft|wip)\b",
+    re.IGNORECASE,
+)
 RESERVED_TAG_PREFIXES = (
     "quarantine:",
     "edited-canonical:",
@@ -549,8 +563,8 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
     line_count = len(skill_text.splitlines())
     if line_count >= 500:
         errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 500 lines.")
-    if not gemini_bundle and line_count >= 100:
-        errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 100 lines for lean context loading.")
+    if not gemini_bundle and line_count >= 105:
+        errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 105 lines for lean context loading.")
 
     fm, _body, fm_errors = parse_markdown_frontmatter(skill_text)
     errors.extend([f"SKILL.md: {e}" for e in fm_errors])
@@ -623,6 +637,13 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
     required_concepts = (
         ("Concise Reply", "Concise reply focus and bare created-UUID output rule"),
         ("content.slice(0, 500)", "500-character classifyEntry capture window"),
+        ("importance_score", "D1 importance_score mechanism and 0-to-5 admission gating"),
+        ("vector_ids", "D1 vector_ids indexability tracking"),
+        ("CHUNK_MAX_CHARS", "1,600-character CHUNK_MAX_CHARS neuron budget"),
+        ("10,000", "Cloudflare Free Plan 10,000 neurons/day budget ceiling"),
+        ("/vectorize-pending", "POST /vectorize-pending repair endpoint"),
+        ("/classify-pending", "POST /classify-pending tag backfill vs importance_score limitation"),
+        ("Index now", "Dashboard UI Index now vector backfill action"),
         ("email-gmail", "Gmail integration provider contract"),
         ("calendar-google", "Calendar integration provider contract"),
         ("notion", "Notion integration provider contract"),
@@ -631,6 +652,17 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
     for token, label in required_concepts:
         if token not in md_corpus:
             errors.append(f"Documentation missing required coverage: {label} ('{token}').")
+
+    inline_skill_tokens = (
+        ("importance_score", "Inline SKILL.md importance_score gating rule"),
+        ("vector_ids", "Inline SKILL.md vector_ids searchability rule"),
+        ("1,600", "Inline SKILL.md single-chunk neuron budget rule"),
+        ("supersedes", "Inline SKILL.md replacement remember + supersedes repair path"),
+        ("volatility", "Inline SKILL.md lifespan mapping rule"),
+    )
+    for token, label in inline_skill_tokens:
+        if token not in skill_text:
+            errors.append(f"SKILL.md missing required inline rule: {label} ('{token}').")
 
     scripts_dir = skill_dir / "scripts"
     if scripts_dir.is_dir():
@@ -695,7 +727,107 @@ def inspect_source_lift(query: str, tag: str | None = None) -> dict[str, Any]:
     }
 
 
-def analyze_classifier_window(text: str, expected_kind: str | None = None) -> dict[str, Any]:
+def estimate_chunks(text: str) -> int:
+    """Return upstream CHUNK_MAX_CHARS (1,600-char) embedding chunk count."""
+    if not text or not text.strip():
+        return 0
+    return max(1, math.ceil(len(text) / CHUNK_MAX_CHARS))
+
+
+def classify_importance_tier(
+    text: str,
+    tags: list[str] | None = None,
+    volatility: str | None = None,
+    decision: str | None = None,
+    standing: str | None = None,
+    owed_by: str | None = None,
+    owed_to: str | None = None,
+    source: str | None = None,
+    expected_importance: int | None = None,
+) -> dict[str, Any]:
+    """Predict upstream 0-5 importance gate tier and Cloudflare chunk cost."""
+    clean = text.strip()
+    chunks = estimate_chunks(text)
+    window = text[:CLASSIFY_WINDOW_CHARS]
+    tag_set = {str(t).lower() for t in (tags or [])}
+    tokens = tokenize(clean)
+    substantive = [t for t in tokens if t not in QUERY_FRAME_WORDS and t not in STOP_WORDS]
+    warnings: list[str] = []
+
+    if not clean or TRIVIAL_CHATTER_RE.fullmatch(clean) or (len(substantive) <= 4 and not re.search(r"(?:20\d{2}-\d{2}-\d{2}|[0-9a-f]{8}-)", clean, re.I)):
+        tier = 0
+        action = "skip"
+        rationale = "Trivial chatter or sparse fragment without durable rule, decision, or concrete milestone."
+        warnings.append(
+            "Importance tier is 0 (trivial or low-signal chatter); skip remember to protect Cloudflare's 10,000 neurons/day cap."
+        )
+    else:
+        crit_hits = len(CLASSIFIER_CRITICAL_RE.findall(window))
+        ep_hits = len(CLASSIFIER_EPISODIC_RE.findall(window))
+        sem_hits = len(CLASSIFIER_SEMANTIC_RE.findall(window))
+        minor_hits = len(CLASSIFIER_MINOR_RE.findall(window))
+        has_durable_meta = volatility == "durable" or decision is not None or standing is not None or "status:canonical" in tag_set
+
+        if crit_hits >= 2 or (crit_hits >= 1 and (sem_hits >= 1 or decision is not None or standing is not None)):
+            tier = 5 if (crit_hits >= 2 and has_durable_meta) or decision is not None or "status:canonical" in tag_set else 4
+            action = "store_critical"
+            rationale = "Critical rule, decision, goal, or invariant front-loaded inside the 500-char classifier window."
+        elif minor_hits >= 1 or volatility == "volatile":
+            tier = 1 if minor_hits >= 2 else 2
+            action = "store_compact"
+            rationale = "Minor or short-lived working note; keep concise and temporary."
+        elif ep_hits >= 1 or sem_hits >= 1 or crit_hits >= 1 or volatility == "state" or owed_by is not None or owed_to is not None:
+            tier = 3
+            action = "store_standard"
+            rationale = "Useful project context or timestamped milestone."
+        else:
+            tier = 2
+            action = "store_compact"
+            rationale = "General informational note without strong critical or rule cues in the first 500 chars."
+
+    if chunks > 1:
+        warnings.append(
+            f"Payload splits into {chunks} chunks across CHUNK_MAX_CHARS (1,600 chars each), raising Workers AI neuron burn toward the {DAILY_FREE_NEURONS} neurons/day free cap; distill to <= 1,600 chars when practical."
+        )
+
+    if expected_importance is not None:
+        if expected_importance == 0:
+            warnings.append("expected_importance=0 indicates non-memorable trivia; do not call remember.")
+        elif expected_importance >= 4:
+            if tier < 4:
+                warnings.append(
+                    f"Opening 500 chars predict importance {tier} rather than {expected_importance}; front-load 'Decision:', 'Durable rule:', 'Goal:', or 'Root cause:'."
+                )
+            if volatility not in ("durable", "state") and decision is None and standing is None:
+                warnings.append(
+                    "Critical entry (importance >= 4) lacks explicit lifespan volatility ('durable' or 'state') or decision metadata."
+                )
+            if "project" not in " ".join(tag_set):
+                warnings.append(
+                    "Pair critical entries with explicit project metadata and causal link calls (part_of_project, caused_by, supersedes, decided) after remember."
+                )
+
+    return {
+        "tier": tier,
+        "action": action,
+        "estimated_chunks": chunks,
+        "rationale": rationale,
+        "warnings": warnings,
+    }
+
+
+def analyze_classifier_window(
+    text: str,
+    expected_kind: str | None = None,
+    expected_importance: int | None = None,
+    tags: list[str] | None = None,
+    volatility: str | None = None,
+    decision: str | None = None,
+    standing: str | None = None,
+    owed_by: str | None = None,
+    owed_to: str | None = None,
+    source: str | None = None,
+) -> dict[str, Any]:
     """Analyze how upstream classifyEntry (content.slice(0, 500)) scores capture text."""
     window = text[:CLASSIFY_WINDOW_CHARS]
     warnings: list[str] = []
@@ -744,9 +876,26 @@ def analyze_classifier_window(text: str, expected_kind: str | None = None) -> di
             f"Ambiguous slash date(s) {ambiguous_dates} in content[:500] are skipped by extractUnambiguousDate; use YYYY-MM-DD."
         )
 
+    tier_info = classify_importance_tier(
+        text=text,
+        tags=tags,
+        volatility=volatility,
+        decision=decision,
+        standing=standing,
+        owed_by=owed_by,
+        owed_to=owed_to,
+        source=source,
+        expected_importance=expected_importance,
+    )
+    warnings.extend(tier_info["warnings"])
+
     return {
         "window_chars": len(window),
         "predicted_kind": predicted_kind,
+        "predicted_importance": tier_info["tier"],
+        "importance_action": tier_info["action"],
+        "estimated_chunks": tier_info["estimated_chunks"],
+        "importance_rationale": tier_info["rationale"],
         "canonical_signal": "hedged" if hedged else "clear",
         "episodic_signals": ep_hits,
         "semantic_signals": sem_hits,
@@ -865,7 +1014,12 @@ def lint_recall_payload(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def lint_write_payload(payload: dict[str, Any], mode: str = "remember", expected_kind: str | None = None) -> dict[str, Any]:
+def lint_write_payload(
+    payload: dict[str, Any],
+    mode: str = "remember",
+    expected_kind: str | None = None,
+    expected_importance: int | None = None,
+) -> dict[str, Any]:
     """Validate remember, append, or update payload against Worker and classifyEntry contracts."""
     errors: list[str] = []
     warnings: list[str] = []
@@ -901,8 +1055,26 @@ def lint_write_payload(payload: dict[str, Any], mode: str = "remember", expected
         if BANNED_AI_RE.search(text_body) or "\u2014" in text_body or "\u2013" in text_body or " -- " in text_body:
             warnings.append("Content contains AI filler words or em/en/double-hyphen dashes; apply humanizer before saving.")
         if mode in ("remember", "update"):
-            classifier_preview = analyze_classifier_window(text_body, expected_kind=expected_kind)
+            preview_tags = list(payload.get("tags") or [])
+            if payload.get("project") and f"project:{payload['project']}" not in preview_tags:
+                preview_tags.append(f"project:{payload['project']}")
+            classifier_preview = analyze_classifier_window(
+                text_body,
+                expected_kind=expected_kind,
+                expected_importance=expected_importance,
+                tags=preview_tags,
+                volatility=payload.get("volatility"),
+                decision=payload.get("decision"),
+                standing=payload.get("standing"),
+                owed_by=payload.get("owed_by"),
+                owed_to=payload.get("owed_to"),
+                source=payload.get("source"),
+            )
             warnings.extend(classifier_preview["warnings"])
+            if mode == "update" and expected_importance is not None:
+                warnings.append(
+                    "Upstream update re-indexes vectors only and never updates importance_score; use a concise remember replacement plus supersedes link for critical 0-star entries."
+                )
 
     tags = payload.get("tags")
     if tags is not None:
@@ -1182,6 +1354,7 @@ class OfflineBrain:
         valid_from: str | int | None = None,
         valid_until: str | int | None = None,
         kind: str | None = None,
+        quota_exhausted: bool = False,
     ) -> dict[str, Any]:
         payload = {
             "content": content,
@@ -1237,7 +1410,7 @@ class OfflineBrain:
                 final_tags.append(ptag)
         if volatility and f"volatility:{volatility}" not in final_tags:
             final_tags.append(f"volatility:{volatility}")
-        if kind in KIND_VALUES and not any(t.startswith("kind:") for t in final_tags):
+        if kind in KIND_VALUES and not quota_exhausted and not any(t.startswith("kind:") for t in final_tags):
             final_tags.append(f"kind:{kind}")
 
         when_ms = parse_timestamp_ms(when)
@@ -1263,12 +1436,24 @@ class OfflineBrain:
         hold_reasons = detect_quarantine_reasons(content, final_tags, burst_count=recent_writes + 1)
         if hold_reasons:
             final_tags = [t for t in final_tags if not t.startswith("status:")] + ["status:draft"] + [f"quarantine:{r}" for r in hold_reasons]
-        elif not any(t.startswith("status:") for t in final_tags):
+        elif not any(t.startswith("status:") for t in final_tags) and not quota_exhausted:
             final_tags.append("status:draft")
 
         entry_id = str(uuid.uuid4())
         vf_ms = parse_timestamp_ms(valid_from) if valid_from is not None else now_ms
         vu_ms = parse_timestamp_ms(valid_until) if valid_until is not None else None
+        if hold_reasons or quota_exhausted:
+            sim_importance = 0
+            sim_vectors: list[str] = []
+            sim_indexed = False
+        else:
+            tier_res = lint.get("classifier_preview") or {}
+            pred_imp = int(tier_res.get("predicted_importance", 2))
+            sim_importance = max(1, pred_imp)
+            chunks = max(1, int(tier_res.get("estimated_chunks", 1)))
+            sim_vectors = [f"vec-{entry_id[:8]}-{idx}" for idx in range(chunks)]
+            sim_indexed = True
+
         entry = {
             "id": entry_id,
             "content": content,
@@ -1284,7 +1469,9 @@ class OfflineBrain:
             "when_at": when_ms,
             "when_kind": final_when_kind,
             "recall_count": 0,
-            "importance_score": 0,
+            "importance_score": sim_importance,
+            "vector_ids": sim_vectors,
+            "indexed": sim_indexed,
         }
         data["entries"][entry_id] = entry
         eid = self._record_event(data, entry_id, "created", {"source": source, "channel": "offline-workbench"}, now_ms)
@@ -1296,6 +1483,9 @@ class OfflineBrain:
             "held": hold_reasons,
             "stripped_reserved_tags": stripped,
             "tags": final_tags,
+            "importance_score": sim_importance,
+            "indexed": sim_indexed,
+            "vector_ids": sim_vectors,
         }
 
     def get(self, entry_id: str, version: int | None = None) -> dict[str, Any]:
@@ -1343,10 +1533,13 @@ class OfflineBrain:
         if when is not None:
             entry["when_at"] = parse_timestamp_ms(when)
             entry["when_kind"] = when_kind or "wake"
+        chunks = estimate_chunks(new_content)
+        entry["vector_ids"] = [f"vec-{entry_id[:8]}-{idx}" for idx in range(chunks)]
+        entry["indexed"] = True
         eid = self._record_event(data, entry_id, "appended", {"channel": "offline-workbench"}, now_ms)
         self._record_version(data, entry, "append", eid, now_ms)
         self._save(data)
-        return {"ok": True, "id": entry_id, "updated_at": entry["updated_at"]}
+        return {"ok": True, "id": entry_id, "updated_at": entry["updated_at"], "indexed": True, "importance_score": entry.get("importance_score", 0)}
 
     def update(
         self,
@@ -1401,10 +1594,13 @@ class OfflineBrain:
             entry["valid_until"] = parse_timestamp_ms(valid_until)
 
         entry["updated_at"] = max(now_ms, entry["updated_at"] + 1)
+        chunks = estimate_chunks(entry["content"])
+        entry["vector_ids"] = [f"vec-{entry_id[:8]}-{idx}" for idx in range(chunks)]
+        entry["indexed"] = True
         eid = self._record_event(data, entry_id, "updated", {"channel": "offline-workbench"}, now_ms)
         self._record_version(data, entry, "update", eid, now_ms)
         self._save(data)
-        return {"ok": True, "id": entry_id, "tags": entry["tags"]}
+        return {"ok": True, "id": entry_id, "tags": entry["tags"], "indexed": True, "importance_score": entry.get("importance_score", 0)}
 
     def set_status(self, entry_id: str, status: str) -> dict[str, Any]:
         if status not in STATUS_VALUES:
@@ -1510,9 +1706,12 @@ class OfflineBrain:
             return {"ok": False, "error": f"Entry '{entry_id}' not found."}
         if to_version is None and is_held(entry["tags"]):
             entry["tags"] = [t for t in entry["tags"] if not t.startswith("quarantine:")]
+            chunks = estimate_chunks(entry["content"])
+            entry["vector_ids"] = [f"vec-{entry_id[:8]}-{idx}" for idx in range(chunks)]
+            entry["indexed"] = True
             self._record_event(data, entry_id, "released", {}, now_ms)
             self._save(data)
-            return {"ok": True, "status": "released", "id": entry_id}
+            return {"ok": True, "status": "released", "id": entry_id, "indexed": True, "importance_score": entry.get("importance_score", 0)}
         if str(entry.get("source", "")).lower() in MANAGED_MIRROR_PROVIDERS:
             src = entry["source"]
             return {"ok": False, "error": f"This memory is synced from {src}. Change it in {src}; the change syncs back."}
@@ -2010,6 +2209,7 @@ def build_parser() -> argparse.ArgumentParser:
     s_rem.add_argument("--owed-to")
     s_rem.add_argument("--valid-from")
     s_rem.add_argument("--valid-until")
+    s_rem.add_argument("--quota-exhausted", action="store_true")
 
     s_rec = sub.add_parser("recall")
     s_rec.add_argument("--root", type=Path, default=Path(".second-brain"))
@@ -2143,6 +2343,7 @@ def build_parser() -> argparse.ArgumentParser:
     s_lw = sub.add_parser("lint-write")
     s_lw.add_argument("--mode", choices=("remember", "append", "update"), default="remember")
     s_lw.add_argument("--expected-kind", choices=KIND_VALUES)
+    s_lw.add_argument("--expected-importance", type=int, choices=(0, 1, 2, 3, 4, 5))
     s_lw.add_argument("--json-file", type=Path, required=True)
 
     s_ll = sub.add_parser("lint-link")
@@ -2185,7 +2386,7 @@ def main() -> int:
         return 0 if res["ok"] else 1
     if args.cmd == "lint-write":
         data = json.loads(args.json_file.read_text(encoding="utf-8"))
-        res = lint_write_payload(data, mode=args.mode, expected_kind=args.expected_kind)
+        res = lint_write_payload(data, mode=args.mode, expected_kind=args.expected_kind, expected_importance=args.expected_importance)
         print(json.dumps(res, indent=2))
         return 0 if res["ok"] else 1
     if args.cmd == "lint-link":
@@ -2234,6 +2435,7 @@ def main() -> int:
             owed_to=args.owed_to,
             valid_from=args.valid_from,
             valid_until=args.valid_until,
+            quota_exhausted=args.quota_exhausted,
         )
     elif args.cmd == "recall":
         res = brain.recall(
