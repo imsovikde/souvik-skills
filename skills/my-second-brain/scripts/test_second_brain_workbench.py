@@ -566,7 +566,7 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
             no_dec = brain.remember(content="Simple note about build logs.", decision=False, project="core-db")
             self.assertNotIn("ledger:decision", no_dec["tags"])
 
-            # dismiss_insight clears vectors just like set_status deprecated
+            # dismiss_insight clears vectors just like set_status deprecated; metadata-only resolve keeps indexed state
             ins = brain.remember(content="Derived insight pattern across builds.", tags=["auto-insight"], project="core-db")
             self.assertTrue(ins["indexed"])
             dis = brain.resolve(ins["id"], action="dismiss_insight")
@@ -575,6 +575,24 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
             dis_entry = brain.get(ins["id"])["entry"]
             self.assertFalse(dis_entry["indexed"])
             self.assertEqual(dis_entry["vector_ids"], [])
+
+            dep_init = brain.remember(content="Archived deployment procedure.", tags=["status:deprecated"], project="core-db")
+            self.assertTrue(dep_init["ok"])
+            self.assertFalse(dep_init["indexed"])
+            self.assertEqual(dep_init["vector_ids"], [])
+
+            unidx_due = brain.remember(
+                content="Decision: follow up quota recovery once reset clears.",
+                when="2026-12-20",
+                when_kind="due",
+                project="core-db",
+                quota_exhausted=True,
+            )
+            self.assertFalse(unidx_due["indexed"])
+            cleared = brain.resolve(unidx_due["id"], action="clear_date")
+            self.assertTrue(cleared["ok"])
+            self.assertFalse(cleared["indexed"])
+            self.assertFalse(brain.get(unidx_due["id"])["entry"]["indexed"])
 
             cli_res = subprocess.run(
                 [

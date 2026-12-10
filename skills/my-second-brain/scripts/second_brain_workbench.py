@@ -1480,15 +1480,10 @@ class OfflineBrain:
         vu_ms = parse_timestamp_ms(valid_until) if valid_until is not None else None
         if hold_reasons or quota_exhausted:
             sim_importance = 0
-            sim_vectors: list[str] = []
-            sim_indexed = False
         else:
             tier_res = lint.get("classifier_preview") or {}
             pred_imp = int(tier_res.get("predicted_importance", 2))
             sim_importance = max(1, pred_imp)
-            chunks = max(1, int(tier_res.get("estimated_chunks", 1)))
-            sim_vectors = [f"vec-{entry_id[:8]}-{idx}" for idx in range(chunks)]
-            sim_indexed = True
 
         entry = {
             "id": entry_id,
@@ -1506,9 +1501,11 @@ class OfflineBrain:
             "when_kind": final_when_kind,
             "recall_count": 0,
             "importance_score": sim_importance,
-            "vector_ids": sim_vectors,
-            "indexed": sim_indexed,
+            "vector_ids": [],
+            "indexed": False,
         }
+        if not quota_exhausted:
+            self._sync_entry_vectors(entry)
         data["entries"][entry_id] = entry
         eid = self._record_event(data, entry_id, "created", {"source": source, "channel": "offline-workbench"}, now_ms)
         self._record_version(data, entry, "created", eid, now_ms)
@@ -1520,8 +1517,8 @@ class OfflineBrain:
             "stripped_reserved_tags": stripped,
             "tags": final_tags,
             "importance_score": sim_importance,
-            "indexed": sim_indexed,
-            "vector_ids": sim_vectors,
+            "indexed": entry["indexed"],
+            "vector_ids": entry["vector_ids"],
         }
 
     def get(self, entry_id: str, version: int | None = None) -> dict[str, Any]:
@@ -2186,7 +2183,10 @@ class OfflineBrain:
             tags = [t for t in tags if not t.startswith("status:")] + ["status:deprecated"]
 
         entry["tags"] = tags
-        is_idx = self._sync_entry_vectors(entry)
+        if action == "dismiss_insight":
+            is_idx = self._sync_entry_vectors(entry)
+        else:
+            is_idx = bool(entry.get("indexed", False))
         entry["updated_at"] = max(now_ms, entry["updated_at"] + 1)
         self._record_event(data, entry_id, f"resolved:{action}", {"result": result}, now_ms)
         self._save(data)
