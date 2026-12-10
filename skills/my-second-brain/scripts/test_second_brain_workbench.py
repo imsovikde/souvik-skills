@@ -188,9 +188,9 @@ class WorkbenchOfflineStoreTests(unittest.TestCase):
     def test_decisions_resolve_share_and_quarantine_release(self) -> None:
         dec = self.brain.remember(
             content="Ship stdlib Python workbench without third-party dependencies.",
-            decision="stdlib-only",
+            decision=True,
             confidence=0.98,
-            confidence_source="evidence",
+            confidence_source="stated",
             review_by="2026-12-31",
             project="wb",
         )
@@ -403,6 +403,19 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
 
     def test_importance_tier_classification_and_chunk_budget(self) -> None:
         self.assertEqual(sbw.CHUNK_MAX_CHARS, 1600)
+        self.assertEqual(sbw.CHUNK_OVERLAP_CHARS, 200)
+        self.assertEqual(sbw.estimate_chunks("x" * 1600), 1)
+        self.assertEqual(sbw.estimate_chunks("x" * 3200), 3)
+
+        short_durable = sbw.classify_importance_tier("Durable rule: encrypt backups.", volatility="durable")
+        self.assertGreaterEqual(short_durable["tier"], 4)
+        short_rule = sbw.classify_importance_tier("Rule: never disable TLS.", volatility="durable")
+        self.assertGreaterEqual(short_rule["tier"], 4)
+        goal_critical = sbw.classify_importance_tier("Goal: migrate billing worker to D1 before 2026-12-20 in core-api.", volatility="durable")
+        self.assertGreaterEqual(goal_critical["tier"], 4)
+        root_cause = sbw.classify_importance_tier("Root cause: missing index on entries table slowed recall in core-api.", volatility="durable")
+        self.assertGreaterEqual(root_cause["tier"], 4)
+
         noise = sbw.classify_importance_tier("ok thanks got it")
         self.assertEqual(noise["tier"], 0)
         self.assertEqual(noise["action"], "skip")
@@ -435,6 +448,20 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
         self.assertTrue(trivial_lint["ok"])
         self.assertEqual(trivial_lint["classifier_preview"]["predicted_importance"], 0)
         self.assertTrue(any("skip" in w.lower() for w in trivial_lint["warnings"]))
+
+        bad_tags_type = sbw.lint_write_payload({"content": "Rule: never expose credentials.", "tags": 7}, mode="remember")
+        self.assertFalse(bad_tags_type["ok"])
+        self.assertIn("tags must be an array of strings.", bad_tags_type["errors"])
+
+        bad_nan = sbw.lint_write_payload({"content": "Decision: freeze schema.", "decision": True, "confidence": float("nan")}, mode="remember")
+        self.assertFalse(bad_nan["ok"])
+
+        false_flags = sbw.lint_write_payload({"content": "Minor ping note.", "decision": False, "standing": False}, mode="remember")
+        self.assertTrue(false_flags["ok"])
+        self.assertLessEqual(false_flags["classifier_preview"]["predicted_importance"], 2)
+
+        proj_sub = sbw.classify_importance_tier("Decision: enforce signed commits across all repos.", tags=["projection"], volatility="durable", expected_importance=5)
+        self.assertTrue(any("project:" in w for w in proj_sub["warnings"]))
 
         critical_mismatch = sbw.lint_write_payload(
             {"content": "Updated helper formatting in local branch."},
@@ -501,11 +528,41 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
             self.assertTrue(held["held"])
             self.assertEqual(held["importance_score"], 0)
             self.assertFalse(held["indexed"])
+            held_app = brain.append(held["id"], "Appended extra note while still quarantined.")
+            self.assertTrue(held_app["ok"])
+            self.assertFalse(held_app["indexed"])
+            self.assertFalse(brain.get(held["id"])["entry"]["indexed"])
+            held_upd = brain.update(held["id"], content="Decision: compact update still held in quarantine.", tags=["quarantine-test"])
+            self.assertTrue(held_upd["ok"])
+            self.assertFalse(held_upd["indexed"])
             rel = brain.undo(entry_id=held["id"])
             self.assertTrue(rel["ok"])
             rel_entry = brain.get(held["id"])["entry"]
             self.assertTrue(rel_entry["indexed"])
             self.assertEqual(rel_entry["importance_score"], 0)
+            self.assertFalse(any(t.startswith("kind:") for t in held["tags"]))
+
+            # Commit direction parity: owed_by -> owed-to-me (inbound), owed_to -> outbound
+            in_comm = brain.remember(content="Priya promised invoice sign-off by Friday.", owed_by="Priya", project="core-db")
+            self.assertTrue(in_comm["ok"])
+            self.assertIn("owed-to-me", in_comm["tags"])
+            self.assertTrue(brain.resolve(in_comm["id"], action="received")["ok"])
+            out_comm = brain.remember(content="I owe Sam deployment notes by Monday.", owed_to="Sam", project="core-db")
+            self.assertTrue(out_comm["ok"])
+            self.assertNotIn("owed-to-me", out_comm["tags"])
+
+            # Deprecation clears vectors; reactivation restores vectors; blank update content fails
+            self.assertFalse(brain.update(healthy["id"], content="   ")["ok"])
+            self.assertTrue(brain.set_status(healthy["id"], "deprecated")["ok"])
+            dep_entry = brain.get(healthy["id"])["entry"]
+            self.assertFalse(dep_entry["indexed"])
+            self.assertEqual(dep_entry["vector_ids"], [])
+            self.assertTrue(brain.set_status(healthy["id"], "canonical")["ok"])
+            self.assertTrue(brain.get(healthy["id"])["entry"]["indexed"])
+
+            # False decision flag must not write ledger:decision
+            no_dec = brain.remember(content="Simple note about build logs.", decision=False, project="core-db")
+            self.assertNotIn("ledger:decision", no_dec["tags"])
 
             cli_res = subprocess.run(
                 [

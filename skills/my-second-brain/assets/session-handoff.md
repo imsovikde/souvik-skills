@@ -8,7 +8,7 @@ Tags: handoff, session, <project-slug>
 
 ## Task Summary
 
-Open the first 500 characters with a tier-4 or tier-5 cue (`Decision:`, `Durable rule:`, `Goal:`, or explicit `SESSION HANDOFF (YYYY-MM-DD):`) plus the project slug, observed fix, and verification exit code. Keep the total handoff within 1,600 characters (`CHUNK_MAX_CHARS`) when practical, and set `volatility: "state"` or `"durable"` to match permanence.
+Open the first 500 characters with `Decision:`, `Durable rule:`, `Goal:`, or `Root cause:` (targeting tier 4 to 5) or use `SESSION HANDOFF (YYYY-MM-DD):` for routine episodic milestones (tier 3 offline unless paired with a critical decision or rule cue) plus the project slug, observed fix, and verification exit code. Keep the total handoff within 1,600 characters (`CHUNK_MAX_CHARS`) when practical, and set `volatility: "state"` or `"durable"` to match permanence.
 
 ## Files Changed
 

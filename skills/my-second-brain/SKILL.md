@@ -5,11 +5,11 @@ description: Operate any authorized Second Brain Cloudflare MCP server across al
 
 # My Second Brain
 
-Use this runbook when connected to `rahilp/second-brain-cloudflare` via live MCP tools or an offline Python sandbox. Keep saved notes free of wrapper tags, credentials, local home paths, and private Worker hostnames.
+Use this runbook when connected to `rahilp/second-brain-cloudflare` via live MCP tools or an offline Python sandbox. Keep saved notes and local logs free of wrapper tags, credentials, local home paths, and private Worker hostnames.
 
 ## Concise Reply and Bare Created-ID Format
 
-Keep replies direct and focused on the user's request without internal search narration:
+Keep replies direct and centered on the user's request without internal search narration:
 
 1. Answer directly and omit routine Second Brain search logs, tool recaps, or lookup summaries unless relevant or explicitly requested.
 2. Omit read, consulted, hydrated, capsule, updated, appended, linked, and resolved memory IDs unless the user asks for sources or an audit trace.
@@ -23,26 +23,23 @@ Keep replies direct and focused on the user's request without internal search na
 
 ## Zero-to-Five Importance Gate and Neuron Budget
 
-MCP tools accept no numeric `importance` field. Every `remember` inserts `importance_score = 0` and `vector_ids = '[]'`, then triggers asynchronous Llama scoring (`content.slice(0, 500)`) and Vectorize embedding (`CHUNK_MAX_CHARS = 1,600` chars per chunk against Cloudflare's `10,000` neurons/day free cap). Burying key context past char 500 or dumping uncondensed logs exhausts quota and leaves rows unindexed at zero stars.
+MCP tools accept no numeric `importance` field. Every `remember` inserts `importance_score = 0` and `vector_ids = '[]'`, then triggers asynchronous Llama scoring (`content.slice(0, 500)`) and Vectorize embedding (`CHUNK_MAX_CHARS = 1,600` chars per chunk, 200-char overlap, against Cloudflare's `10,000` neurons/day free cap). Burying key context past char 500 or dumping uncondensed logs exhausts quota and leaves rows unindexed at zero stars.
 
-| Tier | Meaning | Write Action | First-500-Char Framing and Budget |
-| --- | --- | --- | --- |
-| `0` | Trivial chatter, duplicate, raw stdout, uncondensed log | Skip `remember` completely | Do not write noise; preserve daily neuron quota. |
-| `1 to 2` | Minor scratch note or temporary reference | Store sparingly (`<= 1,600` chars) | Plain factual summary; pair `volatility: "volatile"` or `"state"`. |
-| `3` | Useful working context, fix note, campaign status | Single `remember` (`<= 1,600` chars) | Put project slug, `YYYY-MM-DD`, and outcome inside chars `0..500`; set `volatility: "state"`. |
-| `4 to 5` | Critical decision, goal, durable rule, architecture invariant, root cause | Concise `remember` (`<= 1,600` chars default) | Open chars `0..500` with `Decision:`, `Durable rule:`, `Goal:`, or `Root cause:`, omit hedging (`maybe`, `tentative`, `draft`), pair `volatility: "durable"` or `decision: true`, and wire causal `link` calls. |
-
-- Distill multi-KB artifacts down to structured `<= 1,600`-character single-chunk summaries by default, and keep total MCP writes below burst limits (`<= 40` per 10 min) and scan caps (`<= 32 KB`).
+- Tier `0` (trivial chatter, duplicate, raw stdout, uncondensed log): skip `remember` completely to save daily quota for durable work.
+- Tiers `1 to 2` (minor scratch note or temporary reference): save sparingly within `<= 1,600` chars (`1` chunk) with `volatility: "volatile"` or `"state"`.
+- Tier `3` (useful working context, fix note, campaign status): single concise `remember` (`<= 1,600` chars) naming project slug, `YYYY-MM-DD`, and outcome inside chars `0..500`, paired with `volatility: "state"`.
+- Tiers `4 to 5` (critical decision, goal, durable rule, architecture invariant, root cause): open chars `0..500` with `Decision:`, `Durable rule:`, `Goal:`, or `Root cause:`, avoid hedging (`maybe`, `tentative`, `draft`) in confirmed captures, pair `volatility: "durable"` or `decision: true`, stay within `<= 1,600` chars by default, and wire causal `link` calls.
+- Keep MCP writes below burst limits (`<= 40` per 10 min) and scan caps (`<= 32 KB`).
 
 ## Lifespan, Causal Links, and Indexability Repair
 
-- Lifespan (`volatility`): set `"durable"` for unchanging rules, goals, and settled decisions (`0.9` recall floor paired with `importance_score >= 4` or `status:canonical`); set `"state"` for current branches, deployments, or open work; set `"volatile"` for short-lived scratch notes (`0.15` floor).
+- Lifespan (`volatility`): set `"durable"` for unchanging rules, goals, and settled decisions (`0.9` recall floor when paired with `importance_score >= 4` or `status:canonical`); set `"state"` for current branches, deployments, or open work; set `"volatile"` for temporary notes (`0.15` floor).
 - Causal links (`link` asserts `source_id` toward `target_id` inside one workspace): attach `part_of_project` to project anchors, `caused_by` to upstream root causes, `supersedes` when replacing outdated guidance, and `decided` or `follows` strictly between `kind:episodic` rows.
-- Diagnosing and repairing zero-star or unindexed rows: missing `kind:*` tags on recent entries or `semantic_unavailable` during `recall` indicate exhausted Workers AI quota or skipped background tasks (`Recalled: 1` can come from FTS5 keyword fallback even when `vector_ids = '[]'`). Note that `update`, `append`, `undo` quarantine release, and `POST /classify-pending` never write `importance_score`. When `semantic_unavailable` fires, halt bulk MCP writes, log pending notes to `.second-brain/`, and warn the user. Repair unindexed vectors via `update` or Dashboard **Index now** (`POST /vectorize-pending`); once quota resets, replace critical zero-scored entries with a concise tier-5 `remember` linked via `supersedes`, or run `set_status` to `"canonical"` to protect recall decay floor.
+- Diagnosing and repairing zero-star or unindexed rows: missing `kind:*` tags on recent entries or `semantic_unavailable` during `recall` indicate exhausted Workers AI quota or skipped background jobs (`Recalled: 1` can come from FTS5 keyword fallback even when `vector_ids = '[]'`). Note that `update`, `append`, `undo` quarantine release, and `POST /classify-pending` never write `importance_score`. When `semantic_unavailable` fires, halt bulk MCP writes, log pending notes to `.second-brain/` (keep gitignored), and warn the user. Once quota resets, fix missing vectors via `update` or Dashboard **Index now** (`POST /vectorize-pending`); for critical zero-scored entries, save a concise reframed tier-5 replacement via `remember` plus `supersedes` when distinct, or run `set_status` to `"canonical"` when `remember` hits a duplicate block (`>= 0.95`) so the `0.9` recall floor holds even though `importance_score` stays `0`.
 
 ## Classifier-Ready Text and Connected Integrations
 
-- Mirror connections (`email-gmail`, `email-icloud`, `calendar-google`, `calendar-outlook`, `calendar-icloud`, `notion`, `git-hook`, `obsidian`): recall demotes mirrors and collapses templates unless `query` contains `SOURCE_LIFT_WORDS` (`gmail`, `email`, `calendar`, `meeting`, `notion`, etc.) or matching `tag` (`project` alone never lifts); add `all`, `every`, or `list` to enumerate full sets.
+- Mirror connections (`email-gmail`, `email-icloud`, `calendar-google`, `calendar-outlook`, `calendar-icloud`, `notion`, `git-hook`, `obsidian`): recall demotes mirrors and collapses templates unless `query` contains `SOURCE_LIFT_WORDS` (`gmail`, `email`, `calendar`, `meeting`, `notion`, etc.) or matching `tag` (`project` alone never lifts); add `all`, `every`, or `list` to disable template collapse (`recall` remains bounded by `topK <= 20`, so larger sets require `list_recent` pagination or live connectors).
 - Mirror limits and live tools: active managed mirrors block `append`, `update`, and `undo`, cap bodies (`4,000` or `8,000` chars), drop attachments and Notion tables/images, and bound sync ranges (`7d` mail, `[-2d, +30d]` calendar). Query live connectors (`@Gmail`, `@Google Calendar`, `@Google Drive`, Notion) alongside Second Brain when gaps matter, then save concise outcomes via `remember`. Full details live in [references/memory-write-graph-and-capsules.md](references/memory-write-graph-and-capsules.md).
 
 ## 20 MCP Tools Routing Summary
@@ -55,13 +52,13 @@ Full schemas live in [references/20-tool-reference.md](references/20-tool-refere
 
 ## Clients and Offline Python Fallback
 
-Run authorized reads and standard writes directly (asking explicit confirmation only for `forget`, recommending **Allow once** in Gemini Web, and falling back cleanly on Access `302` redirects without fabricating tool calls). See [references/clients-auth-and-hooks.md](references/clients-auth-and-hooks.md) and [references/upstream-origin-and-architecture.md](references/upstream-origin-and-architecture.md).
+Run authorized reads and standard writes directly (asking explicit confirmation only for `forget`, recommending **Allow once** in Gemini Web, and falling back cleanly on Access `302` redirects without fabricating tool calls). Keep `.second-brain/` gitignored when storing local notes. See [references/clients-auth-and-hooks.md](references/clients-auth-and-hooks.md) and [references/upstream-origin-and-architecture.md](references/upstream-origin-and-architecture.md).
 
 ```bash
 python -B scripts/second_brain_workbench.py init --root .second-brain
 python -B scripts/second_brain_workbench.py lint-write --mode remember --expected-kind semantic --expected-importance 5 --json-file payload.json
-python -B scripts/second_brain_workbench.py remember --root .second-brain --content "Decision: keep chunks within 1,600 chars." --project core-api --volatility durable --quota-exhausted
+python -B scripts/second_brain_workbench.py remember --root .second-brain --content "Decision: keep chunks within 1,600 chars." --project core-api --volatility durable
 python -B scripts/second_brain_workbench.py check-disclosures --text-file reply.md --expect-zero
 ```
 
-Store offline captures using [assets/offline-memories-template.md](assets/offline-memories-template.md) and [assets/prompt-capsule-blueprint.json](assets/prompt-capsule-blueprint.json).
+Pass `--quota-exhausted` on `remember` only when simulating zero-importance / unindexed Cloudflare quota depletion. Store offline captures using [assets/offline-memories-template.md](assets/offline-memories-template.md) and [assets/prompt-capsule-blueprint.json](assets/prompt-capsule-blueprint.json).
