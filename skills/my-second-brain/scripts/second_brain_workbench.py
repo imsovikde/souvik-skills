@@ -785,6 +785,7 @@ def classify_importance_tier(
         and not has_lead_cue
         and crit_hits == 0
         and sem_hits == 0
+        and ep_hits == 0
         and not has_meta_signal
         and not has_cjk
     ):
@@ -2180,15 +2181,16 @@ class OfflineBrain:
                     return {"ok": False, "error": f"note exceeds {MAX_OUTCOME_NOTE_LEN} chars."}
                 entry["content"] += f"\n\n[Update {fmt_date(now_ms)}]: Outcome ({datetime.now(timezone.utc).strftime('%Y-%m-%d')}): {result}. {note}"
         elif action == "confirm_insight":
-            tags = [t for t in tags if t != "status:draft"] + ["status:canonical"]
+            tags = [t for t in tags if not t.startswith("status:")] + ["status:canonical"]
         elif action == "dismiss_insight":
-            tags = [t for t in tags if t != "status:canonical"] + ["status:deprecated"]
+            tags = [t for t in tags if not t.startswith("status:")] + ["status:deprecated"]
 
         entry["tags"] = tags
+        is_idx = self._sync_entry_vectors(entry)
         entry["updated_at"] = max(now_ms, entry["updated_at"] + 1)
         self._record_event(data, entry_id, f"resolved:{action}", {"result": result}, now_ms)
         self._save(data)
-        return {"ok": True, "id": entry_id, "action": action, "tags": entry["tags"]}
+        return {"ok": True, "id": entry_id, "action": action, "tags": entry["tags"], "indexed": is_idx}
 
     def get_prompt_capsule(self, kind: str, project_id: str | None = None, workspace: str = "personal") -> dict[str, Any]:
         data = self._load()

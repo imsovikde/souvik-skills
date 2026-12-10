@@ -415,6 +415,8 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
         self.assertGreaterEqual(goal_critical["tier"], 4)
         root_cause = sbw.classify_importance_tier("Root cause: missing index on entries table slowed recall in core-api.", volatility="durable")
         self.assertGreaterEqual(root_cause["tier"], 4)
+        short_ep = sbw.classify_importance_tier("Merged core-api PR 14.", volatility="state")
+        self.assertEqual(short_ep["tier"], 3)
 
         noise = sbw.classify_importance_tier("ok thanks got it")
         self.assertEqual(noise["tier"], 0)
@@ -563,6 +565,16 @@ class LinterAndSkillVerificationTests(unittest.TestCase):
             # False decision flag must not write ledger:decision
             no_dec = brain.remember(content="Simple note about build logs.", decision=False, project="core-db")
             self.assertNotIn("ledger:decision", no_dec["tags"])
+
+            # dismiss_insight clears vectors just like set_status deprecated
+            ins = brain.remember(content="Derived insight pattern across builds.", tags=["auto-insight"], project="core-db")
+            self.assertTrue(ins["indexed"])
+            dis = brain.resolve(ins["id"], action="dismiss_insight")
+            self.assertTrue(dis["ok"])
+            self.assertFalse(dis["indexed"])
+            dis_entry = brain.get(ins["id"])["entry"]
+            self.assertFalse(dis_entry["indexed"])
+            self.assertEqual(dis_entry["vector_ids"], [])
 
             cli_res = subprocess.run(
                 [

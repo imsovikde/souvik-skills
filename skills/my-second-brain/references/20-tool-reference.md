@@ -20,7 +20,7 @@ Arguments: `project?`, `workspace?`, `team?`. Returns an operational snapshot wi
 
 - Overdue and next-48h `due` items (excluding ledger decisions).
 - `decisions_due` entries waiting for outcome review, plus calibration statistics once resolved decisions reach `CALIBRATION_MIN_N`.
-- `loops` separated into `"You owe"` (`owed_by`) and `"Owed to you"` (`owed_to` / `owed-to-me`).
+- `loops` separated into `"You owe"` (`owed_to`) and `"Owed to you"` (`owed_by` / `owed-to-me`).
 - Up to 3 standing instructions when scoped by `project`.
 - Up to 2 stale items (`stale:as-of` or `retracted-source`) and up to 1 pending insight.
 - `What AI tools changed` lines with exact `group` strings usable verbatim in `undo(group=...)`.
