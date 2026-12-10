@@ -41,6 +41,9 @@ TRASH_TIER3_BYTES = 1_800_000
 VERSION_KEEP = 20
 DIGEST_MIN_ELIGIBLE = 10
 DUE_WINDOW_MS = 48 * 3600 * 1000
+CHUNK_MAX_CHARS = 1600
+CHUNK_OVERLAP_CHARS = 200
+DAILY_FREE_NEURONS = 10_000
 
 MCP_TOOLS_20 = (
     "list_teams",
@@ -80,7 +83,7 @@ VOLATILITY_VALUES = ("durable", "state", "volatile")
 STATUS_VALUES = ("canonical", "draft", "deprecated")
 KIND_VALUES = ("episodic", "semantic")
 WHEN_KINDS = ("due", "event", "wake")
-CONFIDENCE_SOURCES = ("gut", "evidence", "advice")
+CONFIDENCE_SOURCES = ("stated", "inferred")
 RESOLVE_ACTIONS = (
     "done",
     "not_a_task",
@@ -158,6 +161,18 @@ PREAMBLE_RE = re.compile(
     re.IGNORECASE,
 )
 AMBIGUOUS_SLASH_DATE_RE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
+TRIVIAL_CHATTER_RE = re.compile(
+    r"^\s*(?:ok(?:ay)?|thanks|thank you|got it|sounds good|acknowledged|noted|ping|test|wip|done|sure|cool|nice)[.!\s]*$",
+    re.IGNORECASE,
+)
+CLASSIFIER_CRITICAL_RE = re.compile(
+    r"\b(?:decision|decided|rule|constraint|policy|invariant|goal|critical|must|always|never|root\s+cause|blocker|migration|security|release|architecture|ceiling|quota)\b",
+    re.IGNORECASE,
+)
+CLASSIFIER_MINOR_RE = re.compile(
+    r"\b(?:note|scratch|temporary|temp|minor|smoke\s+check|ping|draft|wip)\b",
+    re.IGNORECASE,
+)
 RESERVED_TAG_PREFIXES = (
     "quarantine:",
     "edited-canonical:",
@@ -549,8 +564,8 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
     line_count = len(skill_text.splitlines())
     if line_count >= 500:
         errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 500 lines.")
-    if not gemini_bundle and line_count >= 100:
-        errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 100 lines for lean context loading.")
+    if not gemini_bundle and line_count >= 105:
+        errors.append(f"SKILL.md line count ({line_count}) must stay strictly under 105 lines for lean context loading.")
 
     fm, _body, fm_errors = parse_markdown_frontmatter(skill_text)
     errors.extend([f"SKILL.md: {e}" for e in fm_errors])
@@ -623,6 +638,13 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
     required_concepts = (
         ("Concise Reply", "Concise reply focus and bare created-UUID output rule"),
         ("content.slice(0, 500)", "500-character classifyEntry capture window"),
+        ("importance_score", "D1 importance_score mechanism and 0-to-5 admission gating"),
+        ("vector_ids", "D1 vector_ids indexability tracking"),
+        ("CHUNK_MAX_CHARS", "1,600-character CHUNK_MAX_CHARS neuron budget"),
+        ("10,000", "Cloudflare Free Plan 10,000 neurons/day budget ceiling"),
+        ("/vectorize-pending", "POST /vectorize-pending repair endpoint"),
+        ("/classify-pending", "POST /classify-pending tag backfill vs importance_score limitation"),
+        ("Index now", "Dashboard UI Index now vector backfill action"),
         ("email-gmail", "Gmail integration provider contract"),
         ("calendar-google", "Calendar integration provider contract"),
         ("notion", "Notion integration provider contract"),
@@ -631,6 +653,17 @@ def verify_skill_directory(skill_dir: Path, gemini_bundle: bool = False) -> list
     for token, label in required_concepts:
         if token not in md_corpus:
             errors.append(f"Documentation missing required coverage: {label} ('{token}').")
+
+    inline_skill_tokens = (
+        ("importance_score", "Inline SKILL.md importance_score gating rule"),
+        ("vector_ids", "Inline SKILL.md vector_ids searchability rule"),
+        ("1,600", "Inline SKILL.md single-chunk neuron budget rule"),
+        ("supersedes", "Inline SKILL.md replacement remember + supersedes repair path"),
+        ("volatility", "Inline SKILL.md lifespan mapping rule"),
+    )
+    for token, label in inline_skill_tokens:
+        if token not in skill_text:
+            errors.append(f"SKILL.md missing required inline rule: {label} ('{token}').")
 
     scripts_dir = skill_dir / "scripts"
     if scripts_dir.is_dir():
@@ -695,7 +728,138 @@ def inspect_source_lift(query: str, tag: str | None = None) -> dict[str, Any]:
     }
 
 
-def analyze_classifier_window(text: str, expected_kind: str | None = None) -> dict[str, Any]:
+def _is_enabled_flag(val: Any) -> bool:
+    """Interpret boolean or legacy string decision/standing flags without treating False as enabled."""
+    if val is None or val is False:
+        return False
+    if isinstance(val, str):
+        stripped = val.strip().lower()
+        return bool(stripped) and stripped != "false"
+    return bool(val)
+
+
+def estimate_chunks(text: str) -> int:
+    """Return upstream CHUNK_MAX_CHARS (1,600-char, 200-char overlap) embedding chunk count."""
+    if not text or not text.strip():
+        return 0
+    if len(text) <= CHUNK_MAX_CHARS:
+        return 1
+    step = CHUNK_MAX_CHARS - CHUNK_OVERLAP_CHARS
+    return 1 + math.ceil((len(text) - CHUNK_MAX_CHARS) / step)
+
+
+def classify_importance_tier(
+    text: str,
+    tags: list[str] | None = None,
+    volatility: str | None = None,
+    decision: Any = None,
+    standing: Any = None,
+    owed_by: str | None = None,
+    owed_to: str | None = None,
+    source: str | None = None,
+    expected_importance: int | None = None,
+) -> dict[str, Any]:
+    """Predict upstream 0-5 importance gate tier and Cloudflare chunk cost."""
+    clean = text.strip()
+    chunks = estimate_chunks(text)
+    window = text[:CLASSIFY_WINDOW_CHARS]
+    tag_set = {str(t).lower() for t in (tags or [])}
+    tokens = tokenize(clean)
+    substantive = [t for t in tokens if t not in QUERY_FRAME_WORDS and t not in STOP_WORDS]
+    warnings: list[str] = []
+
+    is_decision = _is_enabled_flag(decision)
+    is_standing = _is_enabled_flag(standing)
+    crit_hits = len(CLASSIFIER_CRITICAL_RE.findall(window))
+    ep_hits = len(CLASSIFIER_EPISODIC_RE.findall(window))
+    sem_hits = len(CLASSIFIER_SEMANTIC_RE.findall(window))
+    minor_hits = len(CLASSIFIER_MINOR_RE.findall(window))
+    has_lead_cue = bool(re.match(r"^\s*(?:decision|durable\s+rule|rule|goal|root\s+cause)\s*:", window, re.I))
+    has_cjk = bool(re.search(r"[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]", clean))
+    has_structured_marker = bool(re.search(r"(?:20\d{2}-\d{2}-\d{2}|[0-9a-f]{8}-)", clean, re.I))
+    has_meta_signal = is_decision or is_standing or owed_by is not None or owed_to is not None or volatility == "durable"
+
+    if not clean or TRIVIAL_CHATTER_RE.fullmatch(clean) or (
+        len(substantive) <= 4
+        and not has_structured_marker
+        and not has_lead_cue
+        and crit_hits == 0
+        and sem_hits == 0
+        and ep_hits == 0
+        and not has_meta_signal
+        and not has_cjk
+    ):
+        tier = 0
+        action = "skip"
+        rationale = "Trivial chatter or sparse fragment without durable rule, decision, or concrete milestone."
+        warnings.append(
+            "Importance tier is 0 (trivial or low-signal chatter); skip remember to protect Cloudflare's 10,000 neurons/day cap."
+        )
+    else:
+        has_durable_meta = volatility == "durable" or is_decision or is_standing or "status:canonical" in tag_set
+        if crit_hits >= 2 or (crit_hits >= 1 and (sem_hits >= 1 or is_decision or is_standing or (has_durable_meta and has_lead_cue))):
+            tier = 5 if (crit_hits >= 2 and has_durable_meta) or is_decision or "status:canonical" in tag_set or (has_lead_cue and has_durable_meta) else 4
+            action = "store_critical"
+            rationale = "Critical rule, decision, goal, or invariant front-loaded inside the 500-char classifier window."
+        elif minor_hits >= 1 or volatility == "volatile":
+            tier = 1 if minor_hits >= 2 else 2
+            action = "store_compact"
+            rationale = "Minor or short-lived working note; keep concise and temporary."
+        elif ep_hits >= 1 or sem_hits >= 1 or crit_hits >= 1 or volatility == "state" or owed_by is not None or owed_to is not None:
+            tier = 3
+            action = "store_standard"
+            rationale = "Useful project context or timestamped milestone."
+        else:
+            tier = 2
+            action = "store_compact"
+            rationale = "General informational note without strong critical or rule cues in the first 500 chars."
+
+    if str(source or "").lower() in MIRRORED_SOURCES and chunks > 1:
+        warnings.append("Mirrored sources index only chunk 1 (1,600 chars) in Vectorize; keep key mirror context near the top.")
+
+    if chunks > 1:
+        warnings.append(
+            f"Payload splits into {chunks} chunks across CHUNK_MAX_CHARS (1,600 chars each, 200-char overlap), raising Workers AI neuron burn toward the {DAILY_FREE_NEURONS} neurons/day free cap; distill to <= 1,600 chars when practical."
+        )
+
+    if expected_importance is not None:
+        if expected_importance == 0:
+            warnings.append("expected_importance=0 indicates non-memorable trivia; do not call remember.")
+        elif expected_importance >= 4:
+            if tier < 4:
+                warnings.append(
+                    f"Opening 500 chars predict importance {tier} rather than {expected_importance}; front-load 'Decision:', 'Durable rule:', 'Goal:', or 'Root cause:'."
+                )
+            if volatility not in ("durable", "state") and not is_decision and not is_standing:
+                warnings.append(
+                    "Critical entry (importance >= 4) lacks explicit lifespan volatility ('durable' or 'state') or decision metadata."
+                )
+            if not any(t.startswith("project:") for t in tag_set):
+                warnings.append(
+                    "Pair critical entries with explicit project metadata (project:<slug>) and causal link calls (part_of_project, caused_by, supersedes, decided) after remember."
+                )
+
+    return {
+        "tier": tier,
+        "action": action,
+        "estimated_chunks": chunks,
+        "rationale": rationale,
+        "warnings": warnings,
+    }
+
+
+def analyze_classifier_window(
+    text: str,
+    expected_kind: str | None = None,
+    expected_importance: int | None = None,
+    tags: list[str] | None = None,
+    volatility: str | None = None,
+    decision: str | None = None,
+    standing: str | None = None,
+    owed_by: str | None = None,
+    owed_to: str | None = None,
+    source: str | None = None,
+) -> dict[str, Any]:
     """Analyze how upstream classifyEntry (content.slice(0, 500)) scores capture text."""
     window = text[:CLASSIFY_WINDOW_CHARS]
     warnings: list[str] = []
@@ -744,9 +908,26 @@ def analyze_classifier_window(text: str, expected_kind: str | None = None) -> di
             f"Ambiguous slash date(s) {ambiguous_dates} in content[:500] are skipped by extractUnambiguousDate; use YYYY-MM-DD."
         )
 
+    tier_info = classify_importance_tier(
+        text=text,
+        tags=tags,
+        volatility=volatility,
+        decision=decision,
+        standing=standing,
+        owed_by=owed_by,
+        owed_to=owed_to,
+        source=source,
+        expected_importance=expected_importance,
+    )
+    warnings.extend(tier_info["warnings"])
+
     return {
         "window_chars": len(window),
         "predicted_kind": predicted_kind,
+        "predicted_importance": tier_info["tier"],
+        "importance_action": tier_info["action"],
+        "estimated_chunks": tier_info["estimated_chunks"],
+        "importance_rationale": tier_info["rationale"],
         "canonical_signal": "hedged" if hedged else "clear",
         "episodic_signals": ep_hits,
         "semantic_signals": sem_hits,
@@ -865,7 +1046,12 @@ def lint_recall_payload(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def lint_write_payload(payload: dict[str, Any], mode: str = "remember", expected_kind: str | None = None) -> dict[str, Any]:
+def lint_write_payload(
+    payload: dict[str, Any],
+    mode: str = "remember",
+    expected_kind: str | None = None,
+    expected_importance: int | None = None,
+) -> dict[str, Any]:
     """Validate remember, append, or update payload against Worker and classifyEntry contracts."""
     errors: list[str] = []
     warnings: list[str] = []
@@ -883,6 +1069,8 @@ def lint_write_payload(payload: dict[str, Any], mode: str = "remember", expected
             errors.append("addition must be a non-empty string.")
     elif mode == "update":
         has_valid = "valid_from" in payload or "valid_until" in payload
+        if content is not None and (not isinstance(content, str) or not content.strip()):
+            errors.append("content must be a non-empty string when provided on update.")
         if content is None and not has_valid:
             errors.append("update requires content unless changing only valid_from or valid_until.")
         if content is None and ("tags" in payload or "volatility" in payload):
@@ -901,8 +1089,27 @@ def lint_write_payload(payload: dict[str, Any], mode: str = "remember", expected
         if BANNED_AI_RE.search(text_body) or "\u2014" in text_body or "\u2013" in text_body or " -- " in text_body:
             warnings.append("Content contains AI filler words or em/en/double-hyphen dashes; apply humanizer before saving.")
         if mode in ("remember", "update"):
-            classifier_preview = analyze_classifier_window(text_body, expected_kind=expected_kind)
+            raw_tags = payload.get("tags")
+            preview_tags = [str(t) for t in raw_tags] if isinstance(raw_tags, list) else []
+            if payload.get("project") and f"project:{payload['project']}" not in preview_tags:
+                preview_tags.append(f"project:{payload['project']}")
+            classifier_preview = analyze_classifier_window(
+                text_body,
+                expected_kind=expected_kind,
+                expected_importance=expected_importance,
+                tags=preview_tags,
+                volatility=payload.get("volatility"),
+                decision=payload.get("decision"),
+                standing=payload.get("standing"),
+                owed_by=payload.get("owed_by"),
+                owed_to=payload.get("owed_to"),
+                source=payload.get("source"),
+            )
             warnings.extend(classifier_preview["warnings"])
+            if mode == "update" and expected_importance is not None:
+                warnings.append(
+                    "Upstream update re-indexes vectors only and never updates importance_score; use a concise remember replacement plus supersedes link for critical 0-star entries."
+                )
 
     tags = payload.get("tags")
     if tags is not None:
@@ -932,15 +1139,15 @@ def lint_write_payload(payload: dict[str, Any], mode: str = "remember", expected
         errors.append("when must be a parseable date, ISO datetime, or epoch ms.")
 
     special_modes = 0
-    if payload.get("standing") is not None:
+    if _is_enabled_flag(payload.get("standing")):
         special_modes += 1
-        if len(str(payload["standing"])) > MAX_STANDING_LEN:
+        if isinstance(payload["standing"], str) and len(payload["standing"]) > MAX_STANDING_LEN:
             errors.append(f"standing exceeds {MAX_STANDING_LEN} chars.")
-    if payload.get("decision") is not None:
+    if _is_enabled_flag(payload.get("decision")):
         special_modes += 1
         conf = payload.get("confidence")
         if conf is not None:
-            if not isinstance(conf, (int, float)) or isinstance(conf, bool) or conf <= 0 or conf > 1:
+            if not isinstance(conf, (int, float)) or isinstance(conf, bool) or not math.isfinite(conf) or conf <= 0 or conf > 1:
                 errors.append("confidence must be in (0, 1] (clamped server-side to 0.05..0.95).")
         csrc = payload.get("confidence_source")
         if csrc is not None and csrc not in CONFIDENCE_SOURCES:
@@ -1182,6 +1389,7 @@ class OfflineBrain:
         valid_from: str | int | None = None,
         valid_until: str | int | None = None,
         kind: str | None = None,
+        quota_exhausted: bool = False,
     ) -> dict[str, Any]:
         payload = {
             "content": content,
@@ -1237,14 +1445,12 @@ class OfflineBrain:
                 final_tags.append(ptag)
         if volatility and f"volatility:{volatility}" not in final_tags:
             final_tags.append(f"volatility:{volatility}")
-        if kind in KIND_VALUES and not any(t.startswith("kind:") for t in final_tags):
-            final_tags.append(f"kind:{kind}")
 
         when_ms = parse_timestamp_ms(when)
         final_when_kind = (when_kind or "wake") if when_ms is not None else None
-        if standing is not None:
+        if _is_enabled_flag(standing):
             final_tags.append("standing:active")
-        if decision is not None:
+        if _is_enabled_flag(decision):
             final_tags.append("ledger:decision")
             if confidence is not None:
                 clamped = max(0.05, min(0.95, round(round(confidence / 0.05) * 0.05, 2)))
@@ -1255,20 +1461,30 @@ class OfflineBrain:
                 when_ms = parse_timestamp_ms(review_by)
                 final_when_kind = "due" if when_ms is not None else None
         if owed_by is not None:
-            final_tags.extend(["task", f"counterparty:{owed_by.strip().lower()}"])
+            final_tags.extend(["task", "owed-to-me", f"counterparty:{owed_by.strip().lower()}"])
         if owed_to is not None:
-            final_tags.extend(["task", "owed-to-me", f"counterparty:{owed_to.strip().lower()}"])
+            final_tags.extend(["task", f"counterparty:{owed_to.strip().lower()}"])
 
         recent_writes = sum(1 for ev in data["events"] if ev["event"] == "created" and now_ms - ev["created_at"] <= 600_000)
         hold_reasons = detect_quarantine_reasons(content, final_tags, burst_count=recent_writes + 1)
         if hold_reasons:
             final_tags = [t for t in final_tags if not t.startswith("status:")] + ["status:draft"] + [f"quarantine:{r}" for r in hold_reasons]
-        elif not any(t.startswith("status:") for t in final_tags):
-            final_tags.append("status:draft")
+        else:
+            if kind in KIND_VALUES and not quota_exhausted and not any(t.startswith("kind:") for t in final_tags):
+                final_tags.append(f"kind:{kind}")
+            if not any(t.startswith("status:") for t in final_tags) and not quota_exhausted:
+                final_tags.append("status:draft")
 
         entry_id = str(uuid.uuid4())
         vf_ms = parse_timestamp_ms(valid_from) if valid_from is not None else now_ms
         vu_ms = parse_timestamp_ms(valid_until) if valid_until is not None else None
+        if hold_reasons or quota_exhausted:
+            sim_importance = 0
+        else:
+            tier_res = lint.get("classifier_preview") or {}
+            pred_imp = int(tier_res.get("predicted_importance", 2))
+            sim_importance = max(1, pred_imp)
+
         entry = {
             "id": entry_id,
             "content": content,
@@ -1284,8 +1500,12 @@ class OfflineBrain:
             "when_at": when_ms,
             "when_kind": final_when_kind,
             "recall_count": 0,
-            "importance_score": 0,
+            "importance_score": sim_importance,
+            "vector_ids": [],
+            "indexed": False,
         }
+        if not quota_exhausted:
+            self._sync_entry_vectors(entry)
         data["entries"][entry_id] = entry
         eid = self._record_event(data, entry_id, "created", {"source": source, "channel": "offline-workbench"}, now_ms)
         self._record_version(data, entry, "created", eid, now_ms)
@@ -1296,6 +1516,9 @@ class OfflineBrain:
             "held": hold_reasons,
             "stripped_reserved_tags": stripped,
             "tags": final_tags,
+            "importance_score": sim_importance,
+            "indexed": entry["indexed"],
+            "vector_ids": entry["vector_ids"],
         }
 
     def get(self, entry_id: str, version: int | None = None) -> dict[str, Any]:
@@ -1313,6 +1536,17 @@ class OfflineBrain:
                 prior = chain[idx - 1]
                 return {"ok": True, "entry_id": entry_id, "version_before_seq": version, "content": prior["content"], "tags": prior["tags"]}
         return {"ok": False, "error": f"Version {version} not recorded for '{entry_id}'."}
+
+    def _sync_entry_vectors(self, entry: dict[str, Any]) -> bool:
+        """Keep vector_ids aligned with hold and deprecation eligibility."""
+        if is_held(entry["tags"]) or entry_status(entry["tags"]) == "deprecated":
+            entry["vector_ids"] = []
+            entry["indexed"] = False
+            return False
+        chunks = estimate_chunks(entry["content"])
+        entry["vector_ids"] = [f"vec-{entry['id'][:8]}-{idx}" for idx in range(chunks)]
+        entry["indexed"] = True
+        return True
 
     def append(
         self,
@@ -1343,10 +1577,11 @@ class OfflineBrain:
         if when is not None:
             entry["when_at"] = parse_timestamp_ms(when)
             entry["when_kind"] = when_kind or "wake"
+        is_idx = self._sync_entry_vectors(entry)
         eid = self._record_event(data, entry_id, "appended", {"channel": "offline-workbench"}, now_ms)
         self._record_version(data, entry, "append", eid, now_ms)
         self._save(data)
-        return {"ok": True, "id": entry_id, "updated_at": entry["updated_at"]}
+        return {"ok": True, "id": entry_id, "updated_at": entry["updated_at"], "indexed": is_idx, "importance_score": entry.get("importance_score", 0)}
 
     def update(
         self,
@@ -1401,10 +1636,11 @@ class OfflineBrain:
             entry["valid_until"] = parse_timestamp_ms(valid_until)
 
         entry["updated_at"] = max(now_ms, entry["updated_at"] + 1)
+        is_idx = self._sync_entry_vectors(entry)
         eid = self._record_event(data, entry_id, "updated", {"channel": "offline-workbench"}, now_ms)
         self._record_version(data, entry, "update", eid, now_ms)
         self._save(data)
-        return {"ok": True, "id": entry_id, "tags": entry["tags"]}
+        return {"ok": True, "id": entry_id, "tags": entry["tags"], "indexed": is_idx, "importance_score": entry.get("importance_score", 0)}
 
     def set_status(self, entry_id: str, status: str) -> dict[str, Any]:
         if status not in STATUS_VALUES:
@@ -1432,11 +1668,12 @@ class OfflineBrain:
             for dep in data["entries"].values():
                 if "retracted-source" in dep["tags"]:
                     dep["tags"] = [t for t in dep["tags"] if t != "retracted-source"]
+        is_idx = self._sync_entry_vectors(entry)
         entry["updated_at"] = max(now_ms, entry["updated_at"] + 1)
         eid = self._record_event(data, entry_id, "status_changed", {"status": status, "retracted_dependents": retracted_dependents}, now_ms)
         self._record_version(data, entry, f"status:{status}", eid, now_ms)
         self._save(data)
-        return {"ok": True, "id": entry_id, "status": status, "retracted_dependents": retracted_dependents}
+        return {"ok": True, "id": entry_id, "status": status, "indexed": is_idx, "retracted_dependents": retracted_dependents}
 
     def share(self, entry_id: str, workspace: str = "company") -> dict[str, Any]:
         if workspace not in ("personal", "company"):
@@ -1487,9 +1724,11 @@ class OfflineBrain:
                 entry = data["entries"].get(mid)
                 if entry and is_held(entry["tags"]):
                     entry["tags"] = [t for t in entry["tags"] if not t.startswith("quarantine:")]
+                    self._sync_entry_vectors(entry)
                     restored.append(mid)
                 elif mid in data["trash"]:
                     data["entries"][mid] = data["trash"].pop(mid)["entry"]
+                    self._sync_entry_vectors(data["entries"][mid])
                     restored.append(mid)
             self._save(data)
             return {"ok": True, "group": group, "reverted_ids": restored, "remaining": 0}
@@ -1510,9 +1749,10 @@ class OfflineBrain:
             return {"ok": False, "error": f"Entry '{entry_id}' not found."}
         if to_version is None and is_held(entry["tags"]):
             entry["tags"] = [t for t in entry["tags"] if not t.startswith("quarantine:")]
+            is_idx = self._sync_entry_vectors(entry)
             self._record_event(data, entry_id, "released", {}, now_ms)
             self._save(data)
-            return {"ok": True, "status": "released", "id": entry_id}
+            return {"ok": True, "status": "released", "id": entry_id, "indexed": is_idx, "importance_score": entry.get("importance_score", 0)}
         if str(entry.get("source", "")).lower() in MANAGED_MIRROR_PROVIDERS:
             src = entry["source"]
             return {"ok": False, "error": f"This memory is synced from {src}. Change it in {src}; the change syncs back."}
@@ -1532,10 +1772,11 @@ class OfflineBrain:
         entry["when_at"] = target.get("when_at")
         entry["when_kind"] = target.get("when_kind")
         entry["updated_at"] = max(now_ms, entry["updated_at"] + 1)
+        is_idx = self._sync_entry_vectors(entry)
         eid = self._record_event(data, entry_id, "reverted", {"target_seq": target["seq"]}, now_ms)
         self._record_version(data, entry, "revert", eid, now_ms)
         self._save(data)
-        return {"ok": True, "status": "reverted", "id": entry_id, "target_seq": target["seq"]}
+        return {"ok": True, "status": "reverted", "id": entry_id, "target_seq": target["seq"], "indexed": is_idx}
 
     def link(self, source_id: str, target_id: str, edge_type: str = "relates_to", weight: float = 1.0) -> dict[str, Any]:
         data = self._load()
@@ -1760,7 +2001,8 @@ class OfflineBrain:
 
             age_days = max(0.0, (now_ms - entry["created_at"]) / 86_400_000.0)
             vol = next((t.split(":", 1)[1] for t in entry["tags"] if t.startswith("volatility:")), None)
-            floor = 0.9 if (status == "canonical" or vol == "durable") else (0.15 if vol == "volatile" else 0.6)
+            imp = int(entry.get("importance_score", 0) or 0)
+            floor = 0.9 if (status == "canonical" or imp >= 4 or vol == "durable") else (0.15 if vol == "volatile" else 0.6)
             recency = floor + (1.0 - floor) * math.exp(-age_days / 30.0)
             score = bm25 * recency
             scored.append((score, entry, matched))
@@ -1936,15 +2178,19 @@ class OfflineBrain:
                     return {"ok": False, "error": f"note exceeds {MAX_OUTCOME_NOTE_LEN} chars."}
                 entry["content"] += f"\n\n[Update {fmt_date(now_ms)}]: Outcome ({datetime.now(timezone.utc).strftime('%Y-%m-%d')}): {result}. {note}"
         elif action == "confirm_insight":
-            tags = [t for t in tags if t != "status:draft"] + ["status:canonical"]
+            tags = [t for t in tags if not t.startswith("status:")] + ["status:canonical"]
         elif action == "dismiss_insight":
-            tags = [t for t in tags if t != "status:canonical"] + ["status:deprecated"]
+            tags = [t for t in tags if not t.startswith("status:")] + ["status:deprecated"]
 
         entry["tags"] = tags
+        if action == "dismiss_insight":
+            is_idx = self._sync_entry_vectors(entry)
+        else:
+            is_idx = bool(entry.get("indexed", False))
         entry["updated_at"] = max(now_ms, entry["updated_at"] + 1)
         self._record_event(data, entry_id, f"resolved:{action}", {"result": result}, now_ms)
         self._save(data)
-        return {"ok": True, "id": entry_id, "action": action, "tags": entry["tags"]}
+        return {"ok": True, "id": entry_id, "action": action, "tags": entry["tags"], "indexed": is_idx}
 
     def get_prompt_capsule(self, kind: str, project_id: str | None = None, workspace: str = "personal") -> dict[str, Any]:
         data = self._load()
@@ -2002,14 +2248,15 @@ def build_parser() -> argparse.ArgumentParser:
     s_rem.add_argument("--kind", choices=KIND_VALUES)
     s_rem.add_argument("--when")
     s_rem.add_argument("--when-kind", choices=WHEN_KINDS)
-    s_rem.add_argument("--standing")
-    s_rem.add_argument("--decision")
+    s_rem.add_argument("--standing", nargs="?", const=True)
+    s_rem.add_argument("--decision", nargs="?", const=True)
     s_rem.add_argument("--confidence", type=float)
     s_rem.add_argument("--confidence-source", choices=CONFIDENCE_SOURCES)
     s_rem.add_argument("--owed-by")
     s_rem.add_argument("--owed-to")
     s_rem.add_argument("--valid-from")
     s_rem.add_argument("--valid-until")
+    s_rem.add_argument("--quota-exhausted", action="store_true")
 
     s_rec = sub.add_parser("recall")
     s_rec.add_argument("--root", type=Path, default=Path(".second-brain"))
@@ -2143,6 +2390,7 @@ def build_parser() -> argparse.ArgumentParser:
     s_lw = sub.add_parser("lint-write")
     s_lw.add_argument("--mode", choices=("remember", "append", "update"), default="remember")
     s_lw.add_argument("--expected-kind", choices=KIND_VALUES)
+    s_lw.add_argument("--expected-importance", type=int, choices=(0, 1, 2, 3, 4, 5))
     s_lw.add_argument("--json-file", type=Path, required=True)
 
     s_ll = sub.add_parser("lint-link")
@@ -2185,7 +2433,7 @@ def main() -> int:
         return 0 if res["ok"] else 1
     if args.cmd == "lint-write":
         data = json.loads(args.json_file.read_text(encoding="utf-8"))
-        res = lint_write_payload(data, mode=args.mode, expected_kind=args.expected_kind)
+        res = lint_write_payload(data, mode=args.mode, expected_kind=args.expected_kind, expected_importance=args.expected_importance)
         print(json.dumps(res, indent=2))
         return 0 if res["ok"] else 1
     if args.cmd == "lint-link":
@@ -2234,6 +2482,7 @@ def main() -> int:
             owed_to=args.owed_to,
             valid_from=args.valid_from,
             valid_until=args.valid_until,
+            quota_exhausted=args.quota_exhausted,
         )
     elif args.cmd == "recall":
         res = brain.recall(

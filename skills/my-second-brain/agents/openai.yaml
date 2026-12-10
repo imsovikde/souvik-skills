@@ -1,4 +1,4 @@
 interface:
   display_name: "My Second Brain"
-  short_description: "Token-light Second Brain MCP manual with concise task replies, classifier shaping, Gmail/Calendar/Notion lift recall, and bare created-UUID confirmation."
-  default_prompt: "Use $my-second-brain to check project rules before acting, focus replies directly on my task without extra lookup chatter, shape classifier-ready memories, check Gmail/Calendar/Notion sources cleanly, and emit only newly created memory UUIDs on one bare trailing line."
+  short_description: "20-tool Second Brain MCP manual with 0-to-5 importance gating, lifespan shaping, neuron-budget chunking, indexability repair, and bare UUID output."
+  default_prompt: "Use $my-second-brain to check project rules first, gate writes on a 0-to-5 importance scale within 1,600-char chunks, pair lifespan and causal links, repair unindexed entries, check Gmail/Calendar/Notion sources, and emit only newly created UUIDs on one bare trailing line."

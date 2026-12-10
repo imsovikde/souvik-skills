@@ -1,7 +1,7 @@
 {
   "name": "my-second-brain",
-  "version": "0.3.1",
-  "description": "Operate any authorized Second Brain Cloudflare MCP server across all 20 tools with token-light rule lookup, focused replies without lookup chatter, 500-char classifier text shaping, Gmail/Calendar/Notion mirror source-lift recall, prompt capsules, bare trailing created-UUID confirmation, and offline Python fallback. Use when recalling project rules, connecting Gmail/Calendar/Notion sources, shaping capture text for background classification, writing handoffs, maintaining capsules, or configuring Second Brain clients.",
+  "version": "0.3.5",
+  "description": "Operate any authorized Second Brain Cloudflare MCP server across all 20 tools with 0-to-5 importance admission gating, lifespan shaping, 1,600-char neuron-budget chunking, indexability repair, token-light rule lookup, focused replies, 500-char classifier text shaping, Gmail/Calendar/Notion mirror source-lift recall, prompt capsules, bare trailing created-UUID confirmation, and offline Python fallback. Use when recalling project rules, gating or classifying memories, troubleshooting unindexed or zero-importance entries, connecting Gmail/Calendar/Notion sources, writing handoffs, maintaining capsules, or configuring Second Brain clients.",
   "author": {
     "name": "Souvik Dey",
     "email": "imsovikde@gmail.com"

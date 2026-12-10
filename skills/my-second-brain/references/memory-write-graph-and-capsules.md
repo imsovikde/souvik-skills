@@ -27,14 +27,29 @@ Write memory prose in plain human sentences:
 Verified directly in `src/capture/classify.ts`, `src/capture/entry.ts`, and `src/constants.ts`:
 
 1. Background classification (`classifyEntry`) runs via `ctx.waitUntil` using `LLM_MODEL` (`@cf/meta/llama-4-scout-17b-16e-instruct`, `CLASSIFY_MAX_TOKENS = 80`) and reads **strictly `content.slice(0, 500)`** (`Memory: <first 500 chars>`). Anything placed after character 500 is invisible to automatic importance scoring, kind tagging, and canonical promotion.
-2. Output JSON sets three persistent signals:
-   - `importance` (`1..5`, defaulting to `3` on partial parse or `0` on failure): entries with `importance_score >= 4` become protected targets during duplicate/merge collision checks (`capture/entry.ts`). Put critical decisions, architectural constraints, and primary goals right at the start of `content` so they earn scores `4` or `5`.
-   - `kind` (`"episodic"` vs `"semantic"`): writes `kind:episodic` or `kind:semantic` onto `tags` via `withKind` and passes `kind` straight into `inferEdgesOnWrite` (`classifyThenInfer`). If classification degrades to `kind: null`, typed `decided` and `follows` graph edges cannot be drawn automatically.
+2. Output JSON sets three persistent signals (and leaves `importance_score = 0` when Workers AI fails or hits quota):
+   - `importance` (`1..5`, from prompt guidance `1=trivial`, `3=useful context`, `5=critical decision or goal`): writes `importance_score` on initial `remember` only (`src/capture/classify.ts`). Entries reaching `importance_score >= 4` gain collision protection in `capture/entry.ts`, raise recency decay floor to `0.9`, and amplify 1-hop neighbors via `max(imp, maxConnectedImp - 1)` in `src/recall/math.ts`.
+   - `kind` (`"episodic"` vs `"semantic"`): writes `kind:episodic` or `kind:semantic` onto `tags` via `withKind` and passes `kind` straight into `inferEdgesOnWrite` (`classifyThenInfer`). If classification degrades to `kind: null`, automatic semantic edge inference skips cleanly and typed `decided` or `follows` links cannot be drawn.
    - `canonical` (`true` or `false`): applies `status:canonical` ONLY when `getStatus(tags) === null` AND the entry carries no `capsule:` tag (capsule definitions remain `status:draft` until explicitly verified canonical by the caller).
-3. Author opening 500 characters intentionally for accurate classification:
+3. Enforce a 0-to-5 Admission Gate and Cloudflare chunk budget (`CHUNK_MAX_CHARS = 1,600`, `10,000` neurons/day Free Plan cap) before calling `remember`:
+   - Tier `0` (trivial chatter, acknowledgments, raw stdout, uncondensed logs): skip `remember` completely to save Workers AI neurons.
+   - Tiers `1` and `2` (minor scratch notes or temporary observations): store sparingly within `<= 1,600` chars (`1` embedding chunk) with `volatility: "volatile"` or `"state"`.
+   - Tier `3` (useful working context, task progress, concrete fix): keep concise (`<= 1,600` chars default), name the project slug, `YYYY-MM-DD`, and outcome inside chars `0..500`, and pair `volatility: "state"`.
+   - Tiers `4` and `5` (critical decisions, goals, durable rules, invariants, root causes): open chars `0..500` with explicit cues (`Decision:`, `Durable rule:`, `Goal:`, `Root cause:`), avoid hedging, pair `volatility: "durable"` or `decision: true`, stay inside `<= 1,600` chars unless multi-part detail is genuinely required, wire causal `link` calls (`part_of_project`, `caused_by`, `supersedes`, `decided`, `follows`), and apply `status:canonical` once verified.
+4. Author opening 500 characters intentionally for accurate kind and canonical signals:
    - For milestones, releases, bug fixes, meetings, and session handoffs (`episodic`), open with an explicit date, action verb, system/project slug, and observed result (example: `SESSION HANDOFF (2026-12-09): Merged PR 14 in example-app after verifying tests exited 0.`).
    - For durable rules, portal limits, identity facts, and standing architecture constraints (`semantic`), open with declarative present-tense rules rather than chat narration (example: `Rule for example-api: reject HTTP requests without X-Request-Id and cap batch writes at 50 rows.`).
-   - Avoid tentative hedging (`maybe`, `might`, `draft`, `not sure`, `thinking about`) inside confirmed captures, since `classifyEntry` keeps tentative notes `canonical: false`. Also ensure any auto-extracted future date (`2026-12-31`, `Sep 30`) is whitespace-delimited and avoid ambiguous `m/d/yyyy` slash dates when both numbers `<= 12` (`extractUnambiguousDate`).
+   - Avoid tentative hedging (`maybe`, `might`, `draft`, `not sure`, `thinking about`) inside confirmed captures, since `classifyEntry` keeps tentative notes `canonical: false`. Also make sure any auto-extracted future date (`2026-12-31`, `Sep 30`) is whitespace-delimited and avoid ambiguous `m/d/yyyy` slash dates when both numbers `<= 12` (`extractUnambiguousDate`).
+
+## Diagnosing and Repairing Zero-Importance or Unindexed Memories
+
+Verified in `src/capture/entry.ts`, `src/capture/store.ts`, `src/memory/undo.ts`, `src/routes/admin.ts`, and `src/vectorize/pending.ts`:
+
+1. Initial inserts write `importance_score = 0` and `vector_ids = '[]'`, then launch async `classifyThenInfer` and `scheduleIndex`. Exhausting Cloudflare's `10,000` neurons/day cap via multi-KB bulk dumps (6+ chunks per write) leaves rows with `importance_score = 0` (zero filled stars), missing `kind:*` and `status:canonical` tags, zero inferred graph edges, and `vector_ids = '[]'` (`Not searchable by meaning until it's indexed`), while FTS5 keyword fallback can still match them and increment `recall_count` (`Recalled: 1 time`). Separately, bursting past `40` MCP writes in `10` minutes triggers `quarantine:burst`, which sets `status:draft`, skips indexing and classification, and hides entries from all recall (including keyword search) until released via `undo`.
+2. Repair boundaries differ across tools and endpoints:
+   - `update`, `append`, and quarantine release (`undo(id)` calling `reembedForRelease`) synchronously re-embed `vector_ids` (`reembedOrDegrade`), restoring semantic searchability without ever updating `importance_score`.
+   - Dashboard Settings and Board actions call `POST /vectorize-pending` (**Index now**, processing up to `25` past-grace rows per request, alongside nightly `runNightlyVectorizePending` capped at `10` rows / `250` chunks) and `POST /classify-pending` (**Classify now**, backfilling `kind:*` and `status:canonical` tags only, NOT `importance_score`).
+   - When `semantic_unavailable` appears or recent rows miss `kind:*` tags, pause bulk writes onto gitignored `.second-brain/` offline logs and alert the user. Once Workers AI quota recovers, run **Index now** or `update` to index vectors; for critical zero-scored memories, save a concise reframed tier-5 replacement via `remember` linked with `supersedes` when distinct, or run `set_status canonical` if `remember` hits a duplicate block (`>= 0.95`) so the `0.9` recall floor holds even though `importance_score` stays `0`.
 
 ## Duplicate Blocking and Contradiction Protection
 
@@ -64,9 +79,9 @@ Do not conflate historical validity with future schedules or specialized `rememb
 
 1. `valid_from` and `valid_until` record when a real-world fact became true or ended (ISO date, datetime, or Unix ms; never future dates). Use `update(id, valid_until=null)` when reopening a prematurely closed fact window. Note `valid_from` cannot be paired with `content` in the same `update` call.
 2. `when` and `when_kind` (`due`, `event`, default `wake`) set future action anchors rendered in `brief` and hourly push reminders. Unambiguous future dates written in plain content (`2026-09-30`, `Sep 30`) also extract at capture time via free regex, while relative dates (`next Friday`) wait for the bounded nightly model pass (20 calls/night).
-3. `standing` registers a persistent trigger rule (`max 500 chars`, server `STANDING_MAX` cap) automatically surfaced when semantic queries match its embedding vector (and `project` scope when set).
-4. `decision` logs a tracked judgment with `confidence` clamped and rounded to `0.05` across `[0.05, 0.95]`, `confidence_source` (`gut`, `evidence`, `advice`), and `review_by`. Resolve outcomes later using `resolve(id, action="outcome", result="right|wrong|mixed|unknown", note=...)`.
-5. Commitments use `owed_by` (you owe someone, up to 64 chars) OR `owed_to` (counterparty owes you, up to 64 chars, tagged `owed-to-me`). Only `owed-to-me` items accept `resolve(id, action="received")`.
+3. `standing: true` registers a persistent trigger rule (`When <situation>, <what to do or remember>`) automatically surfaced when semantic queries match its embedding vector (and `project` scope when set).
+4. `decision: true` logs a tracked judgment with `confidence` clamped and rounded to `0.05` across `[0.05, 0.95]`, `confidence_source` (`"stated"` or `"inferred"`), and `review_by`. Resolve outcomes later using `resolve(id, action="outcome", result="right|wrong|mixed|unknown", note=...)`.
+5. Commitments use `owed_by` (someone promised you something, tagged `owed-to-me`, up to 64 chars) OR `owed_to` (you promised someone something, up to 64 chars). Only `owed_by` (`owed-to-me`) items accept `resolve(id, action="received")`.
 
 Specialized modes (`standing`, `decision`, and commitments) are mutually exclusive inside a single `remember` call.
 
