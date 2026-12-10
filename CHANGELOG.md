@@ -2,6 +2,13 @@
 
 All notable changes to Souvik Skills are documented here.
 
+## [0.27.2](https://github.com/imsovikde/souvik-skills/compare/v0.27.1...v0.27.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **my-second-brain:** enforce 0-5 importance gate, lifespan shaping, and indexing recovery ([#121](https://github.com/imsovikde/souvik-skills/issues/121)) ([3739311](https://github.com/imsovikde/souvik-skills/commit/37393111f21c8909a00ee8107294989aecdd22f7))
+
 ## [0.27.1](https://github.com/imsovikde/souvik-skills/compare/v0.27.0...v0.27.1) (2026-12-09)
 
 
