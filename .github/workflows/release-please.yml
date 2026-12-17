@@ -60,7 +60,7 @@ jobs:
         run: npm install -g npm@latest
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -126,7 +126,7 @@ jobs:
           scope: "@imsovikde"
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
